@@ -60,3 +60,19 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
     Referrer-Policy = "no-referrer"
+
+# Security headers (HeyCatch SEO audit, Crawlability). The CSP is written
+# around what this site actually loads, verified against the markup:
+#   script  - Google Tag Manager, esm.sh (the HeyCatch SDK module)
+#   connect - in.heycatch.ai (SDK ingest), GTM/GA, same origin
+#   style/font - Google Fonts
+#   frame-ancestors 'none' is the modern X-Frame-Options; both are sent
+#     because the audit checks for the legacy header by name.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://in.heycatch.ai https://esm.sh https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'self' https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com; object-src 'none'; upgrade-insecure-requests"
