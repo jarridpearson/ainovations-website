@@ -175,6 +175,15 @@ img{max-width:100%;display:block}
 .tip-fine a{color:var(--teal-soft);font-weight:800}
 @media(max-width:560px){.amounts{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+    site: 'landing',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'claude-code' }
+  });
+</script>
 </head>
 <body>
 <div class="page">

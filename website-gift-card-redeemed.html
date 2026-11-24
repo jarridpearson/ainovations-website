@@ -35,6 +35,15 @@ p{margin:16px auto 0;max-width:44ch;color:var(--muted);font-size:17px;line-heigh
 a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:850;font-size:16px;text-decoration:none}
 a.primary{background:var(--teal);color:#03212a}
 </style>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+    site: 'landing',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'claude-code' }
+  });
+</script>
 </head>
 <body>
 <main class="card">

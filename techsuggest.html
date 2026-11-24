@@ -191,6 +191,15 @@ img{max-width:100%;display:block}
   "description":"Tell TechSuggest what you need and within 24 hours you get a Good / Better / Best recommendation, the reasoning behind each option, and links to the lowest prices we can find. Free, with no commission and no pressure."
 }
 </script>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+    site: 'landing',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'claude-code' }
+  });
+</script>
 </head>
 <body>
 <div class="page">

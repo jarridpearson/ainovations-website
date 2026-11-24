@@ -779,6 +779,15 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
  ]
 }
 </script>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+    site: 'landing',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'claude-code' }
+  });
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>

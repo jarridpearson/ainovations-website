@@ -40,6 +40,15 @@
   "description":"A program for local aquarium and fish stores to be the recommended local partner for TankMate users in their area."
 }
 </script>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+    site: 'landing',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'claude-code' }
+  });
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
