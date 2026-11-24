@@ -168,9 +168,11 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
   /* brand + CTA + burger must fit one phone row; if the CTA is long the
      whole right-hand group wraps to its own row instead of overflowing. */
   .nav{position:relative;flex-wrap:wrap;row-gap:10px;column-gap:12px}
-  .brand{min-width:0;width:min(210px,46vw)}
+  /* keep the brand and the right-hand group on ONE phone row */
+  .brand{min-width:0;width:auto;flex:0 0 auto}
+  .brand img{max-height:48px;width:auto}
   .nav-right{margin-left:auto}
-  .nav-right a.cta{white-space:nowrap}
+  .nav-right a.cta{white-space:nowrap;min-height:44px}
   .nav-burger{display:inline-flex;flex:0 0 auto}
   .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border:1px solid var(--border);border-radius:18px;background:#07202b;box-shadow:0 18px 44px rgba(0,0,0,.5)}
   .nav-links[data-open="true"]{display:flex}
