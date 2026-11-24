@@ -393,6 +393,27 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
           <a class="tri-c-mail" href="mailto:jp@ainovations.net">jp@ainovations.net</a>
         </div>
       </div>
+      <div class="shots" aria-label="What you end up with">
+        <figure class="shot">
+          <img src="/product-shots/site-live.jpg" width="1353" height="896" loading="lazy" alt="A managed website we built and run, live on its own domain, with the matching phone app beside it." />
+          <figcaption><strong>Rent-a-Site</strong> &mdash; a real site on your own domain, kept working every month.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/product-shots/app-booking.jpg" width="552" height="1196" loading="lazy" alt="A customer booking a recurring weekly visit in a client's own iPhone app, picking the day and the 2:00 PM slot." />
+          <figcaption><strong>Rent-an-App</strong> &mdash; a customer booking and paying in your own app.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/product-shots/crm-year-end.jpg" width="1400" height="829" loading="lazy" alt="The CRM year-end totals screen: revenue collected, deductible total, expenses by category, mileage and receipts on file, ready for an accountant." />
+          <figcaption><strong>Small-Business CRM</strong> &mdash; the year-end totals your accountant asks for, already added up.</figcaption>
+        </figure>
+      </div>
+      <style>
+      .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:30px 0 0}
+      .shot{margin:0;padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--panel)}
+      .shot img{width:100%;height:230px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--border);background:#0b1b2a}
+      .shot figcaption{margin-top:12px;color:var(--muted);font-size:15px;line-height:1.5}
+      .shot figcaption strong{color:#fff}
+      </style>
       <p class="notfor">Not for you if you want to build and maintain it yourself &mdash; <a href="/website-builder-vs-managed-website">that&rsquo;s what Wix is for</a>. This is for owners who want it handled.</p>
       <p class="allplans"><a href="/pricing">See every plan and price &rarr;</a></p>
       <style>
@@ -459,6 +480,7 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
             <div class="badge" style="background:#b4881f">&#128210;</div>
             <div><div class="tag">Business Software</div><h3>Small-Business CRM</h3></div>
           </div>
+          <img src="/product-shots/crm-year-end.jpg" width="1400" height="829" loading="lazy" style="width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid var(--border);margin:0 0 14px" alt="The CRM year-end totals screen showing revenue collected, deductible total and expenses by category." />
           <p>Your customers and your money in one place &mdash; who bought what, what came in, what went out, the processing fees, mileage, and the year-end totals your accountant asks for, with the receipt photographed and attached to the line. Set up around how you actually run before you ever log in.</p>
           <div class="meta">Web &middot; Three tiers &middot; Free read-only accountant login</div>
           <a class="go" href="/small-business-crm">See the CRM &rarr;</a>
@@ -603,8 +625,7 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
     <!-- FOUNDER -->
     <section class="section" id="founder" aria-labelledby="founder-h">
       <div class="founder">
-        <!-- PHOTO SLOT: drop a headshot at /founder.jpg and uncomment the next line.
-        <img class="founder-pic" src="/founder.jpg" alt="Jarrid Pearson, owner of AInovations LLC" /> -->
+        <img class="founder-pic" src="/founder.jpg" width="160" height="160" loading="lazy" alt="Jarrid Pearson, owner of AInovations LLC" />
         <div class="founder-body">
           <p class="kicker">Who you actually deal with</p>
           <h2 id="founder-h">There is no sales team. There is me.</h2>

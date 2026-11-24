@@ -251,7 +251,7 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
     "logo":"https://ainovations.net/ainovationslogo.png",
     "email":"jp@ainovations.net",
     "areaServed":"US",
-    "founder":{"@type":"Person","name":"Jarrid Pearson","jobTitle":"Owner"},
+    "founder":{"@type":"Person","name":"Jarrid Pearson","jobTitle":"Owner","image":"https://ainovations.net/founder.jpg"},
     "sameAs":["https://www.linkedin.com/company/ainovations-llc/","https://www.instagram.com/ainovationsllc/"]
   }
 }
@@ -296,7 +296,15 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
     <section class="hero" aria-labelledby="ah">
       <div class="eyebrow" style="border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.1);color:#ffe3a1">ABOUT AINOVATIONS LLC</div>
       <h1 id="ah">No sales team. <span class="hl">Just the person who builds it.</span></h1>
-      <p class="lead">I&rsquo;m Jarrid Pearson and AInovations LLC is mine. When you email, it comes to me. The person who answers you is the person who builds the thing and keeps it running &mdash; there is no rep in between, and there is no quota.</p>
+      <div class="meblock">
+        <img class="mepic" src="/founder.jpg" width="150" height="150" alt="Jarrid Pearson, owner of AInovations LLC" />
+        <p class="lead" style="margin:0">I&rsquo;m Jarrid Pearson and AInovations LLC is mine. When you email, it comes to me. The person who answers you is the person who builds the thing and keeps it running &mdash; there is no rep in between, and there is no quota.</p>
+      </div>
+      <style>
+      .meblock{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:0 0 22px}
+      .mepic{width:150px;height:150px;border-radius:20px;object-fit:cover;border:1px solid var(--border);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+      @media (max-width:640px){.meblock{grid-template-columns:1fr;gap:16px}.mepic{width:120px;height:120px}}
+      </style>
       <div class="hero-cta">
         <a class="btn btn-gold" href="/pricing">See plans &amp; pricing →</a>
         <a class="btn btn-ghost" href="mailto:jp@ainovations.net">Email me directly</a>
