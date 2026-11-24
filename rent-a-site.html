@@ -216,13 +216,30 @@ img{max-width:100%;display:block}
 .tsave{display:inline-flex;align-items:center;margin:8px 0 0;padding:6px 13px;border-radius:999px;background:rgba(29,200,198,.14);border:1px solid rgba(29,200,198,.42);color:#72e6df;font-size:13px;font-weight:900}
 </style>
 <script type="module">
-  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
-  analytics.init({
-    projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
-    site: 'landing',
-    requestBatching: false,
-    install: { framework: 'web', agent: 'claude-code' }
-  });
+  /* HeyCatch analytics. Production hostnames only - a dev server on
+     localhost was being counted as real traffic, which reads your own
+     refreshes as early signal. */
+  const HC_HOSTS = ['ainovations.net', 'www.ainovations.net'];
+  if (HC_HOSTS.includes(location.hostname)) {
+    const { analytics } = await import('https://esm.sh/@heycatch/sdk@0.8.5');
+    analytics.init({
+      projectKey: 'hck_pk_ytW5dlpyF1FcMWKE0-1A7LKO5FQc98Ft',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' }
+    });
+    /* The funnel ended at pageviews: "Talk to us" left no trace, so every
+       channel was unmeasurable. Each inquiry path now reports an outcome. */
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (!a) return;
+      analytics.trackEvent('inquiry_started', {
+        address: (a.getAttribute('href') || '').replace('mailto:', '').split('?')[0],
+        page: location.pathname,
+        label: (a.innerText || '').trim().slice(0, 60)
+      });
+    }, true);
+  }
 </script>
 </head>
 <body>
