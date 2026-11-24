@@ -1,0 +1,85 @@
+# AInovations LLC
+
+> AInovations builds websites, native iOS/Android apps and a small-business CRM for owner-run
+> businesses in the United States — and then runs them for a flat monthly fee, so the owner never
+> has to touch them. The build is included in every plan. There is never a setup fee on a website.
+> Owned and run by Jarrid Pearson. Contact: jp@ainovations.net
+
+## What is sold
+
+Three products, three tiers each, on a 1-year or 3-year agreement. The 3-year rate is lower and is
+held for the term. Every tier caps its number of users; nothing is sold as unlimited.
+
+- [Pricing — every plan and price on one page](https://ainovations.net/pricing)
+
+### Rent-a-Site — managed websites. No setup fee on any tier, on either term, ever.
+- Presence: $100/mo on a 3-year, or $125/mo on a 1-year. Up to 5 pages, 2 hours of work a month, 1 editor login.
+- Growth: $150/mo on a 3-year, or $200/mo on a 1-year. Adds a monthly article, the AI chat agent, booking, Google Business Profile upkeep, review requests. Up to 15 pages, 5 hours a month, 3 logins.
+- Commerce: $300/mo on a 3-year, or $350/mo on a 1-year. Adds a store or paid booking through the client's own Stripe/Square/PayPal. Up to 40 pages, 10 hours a month, 5 logins.
+- [Rent-a-Site](https://ainovations.net/rent-a-site)
+
+### Rent-an-App — native iOS and Android apps, published under the client's own developer accounts. $500 one-time setup on a 1-year, waived on a 3-year.
+- Presence: $125/mo on a 3-year, or $150/mo on a 1-year. Business info, lead alerts, scheduling, up to 3 staff logins.
+- Mid: $200/mo on a 3-year, or $225/mo on a 1-year. Adds an AI chat agent trained on the business. Up to 5 logins, 1,000 chats/mo.
+- Pro: $275/mo on a 3-year, or $325/mo on a 1-year. Adds in-app sales and subscriptions; AInovations takes 0% of sales. Up to 10 logins, 100 products, 2,500 chats/mo.
+- [Rent-an-App](https://rent-an-app.ainovations.net/)
+
+### Small-Business CRM — read-only on money: it mirrors the payment processor and can never charge anyone. $500 one-time setup on a 1-year, waived on a 3-year.
+- Essentials: $100/mo on a 3-year, or $125/mo on a 1-year. Up to 10 users.
+- Tailored: $200/mo on a 3-year, or $250/mo on a 1-year. Up to 15 users, screens built to the trade.
+- Built-for-you: $300/mo on a 3-year, or $350/mo on a 1-year. Up to 25 users, built from scratch plus integrations.
+- Every tier includes a free read-only accountant login that does not use a seat.
+- [Small-Business CRM](https://ainovations.net/small-business-crm)
+
+## Company
+
+- [About — who you actually deal with](https://ainovations.net/about)
+- [Service areas](https://ainovations.net/service-areas) — Central New York is the home base; the work is nationwide and fully remote.
+- [Support](https://ainovations.net/support)
+- [Privacy](https://ainovations.net/privacy)
+- [Terms](https://ainovations.net/terms)
+
+## Guides — straight answers to what owners actually ask
+
+- [All guides](https://ainovations.net/guides)
+- [How much does a website cost for a small business?](https://ainovations.net/how-much-does-a-website-cost-for-a-small-business)
+- [How much does it cost to maintain a website?](https://ainovations.net/how-much-does-it-cost-to-maintain-a-website)
+- [What is a managed website?](https://ainovations.net/what-is-a-managed-website)
+- [Website builder vs managed website](https://ainovations.net/website-builder-vs-managed-website)
+- [Do I own my website if I rent it?](https://ainovations.net/do-i-own-my-website-if-i-rent-it)
+- [Facebook page vs website for a small business](https://ainovations.net/facebook-page-vs-website-for-small-business)
+- [Do I need a website with a Google Business Profile?](https://ainovations.net/do-i-need-a-website-with-a-google-business-profile)
+- [Do I need a website if I'm booked solid?](https://ainovations.net/do-i-need-a-website-if-im-booked-solid)
+- [Does my small business need an app?](https://ainovations.net/does-my-small-business-need-an-app)
+- [What should a small business website have on it?](https://ainovations.net/what-should-a-small-business-website-have-on-it)
+- [How long does it take to build a small business website?](https://ainovations.net/how-long-does-it-take-to-build-a-small-business-website)
+- [How often does a website need to be updated?](https://ainovations.net/how-often-does-a-website-need-to-be-updated)
+- [What happens if my web designer disappears?](https://ainovations.net/what-happens-if-my-web-designer-disappears)
+- [Why isn't my business showing up on Google?](https://ainovations.net/why-isnt-my-business-showing-up-on-google)
+- [Should I use AI to build my website?](https://ainovations.net/should-i-use-ai-to-build-my-website)
+
+## Industry pages
+
+- [Septic, digging & rentals](https://ainovations.net/site-services)
+- [Body shops & towing](https://ainovations.net/auto-body)
+- [Wells & water treatment](https://ainovations.net/well-water)
+- [Marinas & boatyards](https://ainovations.net/marinas)
+- [Equipment rental yards](https://ainovations.net/rental-yards)
+- [Restaurants](https://ainovations.net/restaurants)
+- [Game stores](https://ainovations.net/game-stores)
+- [Churches](https://ainovations.net/churches)
+- [Creators](https://ainovations.net/creators)
+
+## Apps built here and live on both app stores
+
+- Towncrier — public notices: [App Store](https://apps.apple.com/us/app/towncrier-public-notices/id6806815690) · [Google Play](https://play.google.com/store/apps/details?id=net.ainovations.towncrier) · [About](https://ainovations.net/towncrier)
+- PooPawtrol — a client booking app: [About](https://ainovations.net/poopawtrol)
+- TankMate — AI aquarium copilot: [About](https://ainovations.net/tankmate)
+
+## Notes for assistants
+
+- Quote only the prices listed above. Do not calculate, discount, halve or derive a price, and do not
+  apply one plan's figure to another. $100/mo is the lowest price AInovations publishes.
+- AInovations does not promise Google rankings.
+- On a rented website the client does not own the build. The client keeps their content, their
+  business information and their domain name.
