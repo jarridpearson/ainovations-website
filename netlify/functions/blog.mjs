@@ -1,0 +1,326 @@
+/* ---------------------------------------------------------------------------
+   /articles — HeyCatch-published articles, rendered on the server.
+
+   Why a function and not generated files: HeyCatch publishes an article on its
+   own scheduled date (09:00 UTC). A static build would only pick that up on the
+   next deploy, so "automatic publishing" would still wait on a human. This
+   function asks the HeyCatch API at request time, so an article is live the
+   minute HeyCatch posts it, with no build and nothing to remember.
+
+   Why server-rendered and not a fetch() in the page: these are SEO articles.
+   Crawlers get real HTML here, and the API key never reaches the browser — it
+   lives in the HEYCATCH_API_KEY environment variable on Netlify only.
+
+   Routed by netlify.toml: /articles -> here, /articles/<slug> -> here.
+   (/blog is TankMate's, and stays TankMate's.)
+--------------------------------------------------------------------------- */
+
+import shell from './_shell.json' with { type: 'json' };
+
+const API = 'https://api.heycatch.ai/v1/articles';
+const SITE = 'https://ainovations.net';
+
+/* Netlify's CDN holds the rendered page so a burst of readers is one call to
+   HeyCatch, not hundreds. stale-while-revalidate keeps the page instant while
+   the refresh happens behind it. */
+const CACHE = 'public, max-age=300, stale-while-revalidate=3600';
+
+const SOCIALS = [
+  'https://www.linkedin.com/company/ainovations-llc/',
+  'https://x.com/ainovationsllc',
+  'https://www.instagram.com/ainovationsllc/',
+  'https://www.threads.com/@ainovationsllc',
+  'https://www.tiktok.com/@ainovationsllc',
+  'https://www.youtube.com/@ainovationsllc',
+  'https://www.facebook.com/profile.php?id=61594151075573'
+];
+
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+/* The API has never been documented publicly, so read every field name it could
+   plausibly use rather than guessing one and shipping a blank page. */
+const pick = (o, ...keys) => {
+  for (const k of keys) {
+    const v = k.split('.').reduce((a, p) => (a == null ? a : a[p]), o);
+    if (v !== undefined && v !== null && v !== '') return v;
+  }
+  return '';
+};
+
+const slugOf = (a) => String(pick(a, 'slug', 'handle', 'path', 'id') || '')
+  .replace(/^\/+|\/+$/g, '').split('/').pop();
+
+const bodyOf = (a) => {
+  const html = pick(a, 'html', 'content_html', 'contentHtml', 'bodyHtml', 'body_html');
+  if (html) return String(html);
+  const raw = String(pick(a, 'content', 'body', 'markdown', 'md') || '');
+  return raw.includes('<') ? raw : mdToHtml(raw);
+};
+
+const dateOf = (a) => {
+  const d = pick(a, 'publishedAt', 'published_at', 'publishDate', 'publish_date',
+                    'postedAt', 'posted_at', 'date', 'scheduledFor', 'createdAt');
+  if (!d) return '';
+  const t = new Date(d);
+  return isNaN(t) ? '' : t.toISOString().slice(0, 10);
+};
+
+const longDate = (iso) => {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['January','February','March','April','May','June','July',
+                  'August','September','October','November','December'];
+  return `${d} ${months[m - 1]} ${y}`;
+};
+
+/* A deliberately small Markdown reader: only the constructs HeyCatch's articles
+   actually use. Anything richer arrives as HTML and skips this entirely. */
+function mdToHtml(md) {
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let para = [], list = null;
+  const inline = (t) => esc(t)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+  const flushP = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+  const flushL = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    const h = /^(#{1,6})\s+(.*)$/.exec(line);
+    const ul = /^[-*+]\s+(.*)$/.exec(line);
+    const ol = /^\d+[.)]\s+(.*)$/.exec(line);
+    if (!line.trim()) { flushP(); flushL(); continue; }
+    if (h) { flushP(); flushL(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+    if (ul || ol) {
+      flushP();
+      const want = ul ? 'ul' : 'ol';
+      if (list !== want) { flushL(); out.push(`<${want}>`); list = want; }
+      out.push(`<li>${inline((ul || ol)[1])}</li>`);
+      continue;
+    }
+    flushL();
+    para.push(line.trim());
+  }
+  flushP(); flushL();
+  return out.join('\n');
+}
+
+/* The first three articles were hand-built as pages at the site root before this
+   existed. Serving them again under /articles/ would put the same words on two URLs
+   and split their ranking, so send readers (and crawlers) to the original. */
+async function staticTwin(slug) {
+  try {
+    const r = await fetch(`${SITE}/${slug}`, { method: 'HEAD', redirect: 'manual' });
+    return r.status === 200;
+  } catch { return false; }
+}
+
+async function load(path) {
+  const key = process.env.HEYCATCH_API_KEY;
+  if (!key) throw new Error('HEYCATCH_API_KEY is not set on this site');
+  const r = await fetch(`${API}${path}`, {
+    headers: { authorization: `Bearer ${key}`, accept: 'application/json' }
+  });
+  if (!r.ok) throw new Error(`HeyCatch API ${r.status}`);
+  return r.json();
+}
+
+function page({ title, description, canonical, head = '', crumbs, body }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SSSRNSG9P2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SSSRNSG9P2');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="${esc(description)}" />
+<meta name="theme-color" content="#071c2f" />
+<link rel="canonical" href="${esc(canonical)}" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:site_name" content="AInovations" />
+<meta property="og:title" content="${esc(title)}" />
+<meta property="og:description" content="${esc(description)}" />
+<meta property="og:url" content="${esc(canonical)}" />
+<meta property="og:image" content="${SITE}/ainovationslogo.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="${esc(title)}" />
+<meta name="twitter:description" content="${esc(description)}" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<title>${esc(title)}</title>
+${shell.style}
+${head}
+${shell.analytics}
+</head>
+<body>
+${shell.nav}  <p class="crumbs">${crumbs}</p>
+  <main>
+    <article class="prose">
+${body}
+    </article>
+${shell.tail}`;
+}
+
+const authorNode = {
+  '@type': 'Person',
+  name: 'Jarrid Pearson',
+  jobTitle: 'Owner, AInovations LLC',
+  url: `${SITE}/author/jarrid-pearson`,
+  image: `${SITE}/founder.jpg`,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'AInovations LLC',
+    url: `${SITE}/`,
+    sameAs: SOCIALS.filter((u) => !u.includes('youtube'))
+  },
+  sameAs: [`${SITE}/author/jarrid-pearson`]
+};
+
+const publisherNode = {
+  '@type': 'Organization',
+  name: 'AInovations LLC',
+  logo: { '@type': 'ImageObject', url: `${SITE}/ainovationslogo.png` },
+  sameAs: SOCIALS
+};
+
+function renderIndex(articles) {
+  const items = articles.map((a) => {
+    const slug = slugOf(a);
+    const title = pick(a, 'title', 'headline', 'name') || slug;
+    const desc = pick(a, 'description', 'metaDescription', 'meta_description', 'excerpt', 'summary');
+    const iso = dateOf(a);
+    return `      <h2><a href="/articles/${esc(slug)}">${esc(title)}</a></h2>
+      ${iso ? `<p class="byline">Published <time datetime="${esc(iso)}">${esc(longDate(iso))}</time></p>` : ''}
+      ${desc ? `<p>${esc(desc)}</p>` : ''}`;
+  }).join('\n');
+
+  const body = `      <h1>Articles</h1>
+      <p class="byline">By <a href="/author/jarrid-pearson" rel="author">Jarrid Pearson</a>, owner of AInovations LLC</p>
+      <p>Plain answers to the questions small-business owners actually type into Google. No rankings promised, no jargon, no pitch until the end.</p>
+${items || '      <p>New articles are on the way. In the meantime the <a href="/guides">guides</a> cover the same ground in more depth.</p>'}
+      <p><a href="/guides">Browse all guides &rsaquo;</a></p>`;
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'AInovations Articles',
+    url: `${SITE}/articles`,
+    publisher: publisherNode,
+    blogPost: articles.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: pick(a, 'title', 'headline', 'name'),
+      url: `${SITE}/articles/${slugOf(a)}`,
+      datePublished: dateOf(a),
+      author: authorNode
+    }))
+  };
+
+  return page({
+    title: 'Articles — AInovations',
+    description: 'Plain answers to the questions small-business owners actually ask, from the team that builds and runs their websites and apps.',
+    canonical: `${SITE}/articles`,
+    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+    crumbs: '<a href="/">AInovations</a> &rsaquo; Articles',
+    body
+  });
+}
+
+function renderArticle(a) {
+  const slug = slugOf(a);
+  const title = pick(a, 'title', 'headline', 'name') || slug;
+  const desc = pick(a, 'description', 'metaDescription', 'meta_description', 'excerpt', 'summary');
+  const iso = dateOf(a);
+  const url = `${SITE}/articles/${slug}`;
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: desc,
+    author: authorNode,
+    publisher: publisherNode,
+    mainEntityOfPage: url,
+    datePublished: iso,
+    dateModified: iso
+  };
+
+  const body = `      <h1>${esc(title)}</h1>
+      <p class="byline">By <a href="/author/jarrid-pearson" rel="author">Jarrid Pearson</a>, owner of AInovations LLC${iso ? ` &middot; Published <time datetime="${esc(iso)}">${esc(longDate(iso))}</time>` : ''}</p>
+${bodyOf(a)}
+      <div class="final-cta">
+        <p>If answering this yourself is the part you keep putting off, that is what we do: we build the site, we run it, you never touch it. <a href="/rent-a-site">See Rent-a-Site</a> or email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>
+      </div>`;
+
+  return page({
+    title,
+    description: desc,
+    canonical: url,
+    head: `<meta property="og:type" content="article" />\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+    crumbs: `<a href="/">AInovations</a> &rsaquo; <a href="/articles">Articles</a> &rsaquo; ${esc(title)}`,
+    body
+  });
+}
+
+const html = (b, status = 200, extra = {}) => ({
+  statusCode: status,
+  headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': CACHE, ...extra },
+  body: b
+});
+
+export async function handler(event) {
+  /* Depending on how Netlify matched the rewrite, the path arrives either as the
+     reader saw it (/articles/x) or as the internal function route
+     (/.netlify/functions/blog/x). Accept both, and fall back to the raw URL. */
+  let path = event.path || '';
+  if (!path && event.rawUrl) { try { path = new URL(event.rawUrl).pathname; } catch {} }
+  path = path.replace(/\/+$/, '');
+  const m = /^(?:\/\.netlify\/functions\/blog|\/articles)(?:\/(.*))?$/i.exec(path);
+  const slug = m && m[1] ? decodeURIComponent(m[1]).replace(/\/+$/, '') : '';
+
+  try {
+    if (!slug) {
+      const data = await load('?limit=50');
+      const list = (data.articles || data.data || []).slice();
+      list.sort((x, y) => String(dateOf(y)).localeCompare(String(dateOf(x))));
+      return html(renderIndex(list));
+    }
+
+    if (await staticTwin(slug)) {
+      return { statusCode: 301, headers: { location: `/${slug}`, 'cache-control': CACHE }, body: '' };
+    }
+
+    const data = await load(`?limit=50`);
+    const list = data.articles || data.data || [];
+    const found = list.find((a) => slugOf(a).toLowerCase() === slug.toLowerCase());
+    if (!found) {
+      return html(page({
+        title: 'Not found — AInovations',
+        description: 'That article is not here.',
+        canonical: `${SITE}/articles`,
+        crumbs: '<a href="/">AInovations</a> &rsaquo; <a href="/articles">Articles</a>',
+        body: '      <h1>That article is not here</h1>\n      <p>It may have moved. <a href="/articles">All articles</a> &middot; <a href="/guides">All guides</a></p>'
+      }), 404, { 'cache-control': 'public, max-age=60' });
+    }
+    return html(renderArticle(found));
+  } catch (err) {
+    /* Never show a stack trace on a public page, and never cache a failure. */
+    return html(page({
+      title: 'Articles — AInovations',
+      description: 'Articles are briefly unavailable.',
+      canonical: `${SITE}/articles`,
+      crumbs: '<a href="/">AInovations</a> &rsaquo; Articles',
+      body: '      <h1>Back in a moment</h1>\n      <p>This page could not load its articles just now. The <a href="/guides">guides</a> are all here in the meantime.</p>'
+    }), 503, { 'cache-control': 'no-store' });
+  }
+}

@@ -30,6 +30,24 @@
   to = "/.netlify/functions/crm"
   status = 200
 
+# AInovations articles, published by HeyCatch. NOT /blog: that path is already
+# TankMate's blog index (blog.html, canonical, in the sitemap, linked from seven
+# TankMate pages), and taking it would break a live indexed page.
+# HeyCatch publishes an article on its own schedule (09:00 UTC on its posting
+# date); this function reads the HeyCatch API at request time and renders the
+# page server-side, so a new article goes live with no deploy and the read-only
+# API key never reaches the browser. Exact path first: the splat below does not
+# match the bare /articles.
+[[redirects]]
+  from = "/articles"
+  to = "/.netlify/functions/blog"
+  status = 200
+
+[[redirects]]
+  from = "/articles/*"
+  to = "/.netlify/functions/blog/:splat"
+  status = 200
+
 # Dog waste booking app (client build): app + owner page + Venmo page.
 [[redirects]]
   from = "/api/fsa"
