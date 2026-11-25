@@ -275,6 +275,25 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
       <input id="password" type="password" autocomplete="current-password" required>
     </div>
     <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+    <p class="hint" style="margin:14px 0 0;text-align:center">
+      <a href="#" id="forgotLink" style="color:var(--teal)">Forgot your password?</a>
+    </p>
+  </form>
+
+  <!-- Shown when the emailed recovery link brings you back here. -->
+  <form id="resetForm" class="hidden">
+    <h1>Set a new <span>password</span></h1>
+    <p class="hint">You followed the reset link. Choose a new password.</p>
+    <div class="msg err" id="resetMsg"></div>
+    <div class="f">
+      <label for="newPassword">New password</label>
+      <input id="newPassword" type="password" autocomplete="new-password" minlength="10" required>
+    </div>
+    <div class="f">
+      <label for="newPassword2">Repeat it</label>
+      <input id="newPassword2" type="password" autocomplete="new-password" minlength="10" required>
+    </div>
+    <button class="btn primary" type="submit" id="resetBtn">Save password</button>
   </form>
 </div>
 
@@ -1691,7 +1710,123 @@ async function newClient() {
   await openClient(client.id);
 }
 
+/* ---------------- password reset ----------------
+   Supabase mails a recovery link that returns here with the token in the URL
+   fragment. Everything below runs against Supabase's own auth endpoints with
+   the publishable key, which grants no data access on its own.
+   ------------------------------------------------------------------------ */
+
+// The one-time token from the emailed link, if we arrived through one.
+let recoveryToken = null;
+
+function readRecoveryHash() {
+  const h = (location.hash || '').replace(/^#/, '');
+  if (!h) return null;
+  const q = new URLSearchParams(h);
+  if (q.get('type') !== 'recovery') return null;
+  const tok = q.get('access_token');
+  // Don't leave a usable token sitting in the address bar or in history.
+  history.replaceState(null, '', location.pathname);
+  return tok || null;
+}
+
+function showReset() {
+  $('loginForm').classList.add('hidden');
+  $('resetForm').classList.remove('hidden');
+  $('loginView').classList.remove('hidden');
+  $('appView').classList.add('hidden');
+}
+
+async function sendRecoveryEmail(email) {
+  const res = await fetch(
+    `${SUPABASE_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`,
+    {
+      method: 'POST',
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ email }),
+    }
+  );
+  // Supabase answers 200 whether or not the address exists, so that this form
+  // can't be used to find out who has an account. Only a real fault throws.
+  if (!res.ok && res.status !== 422) {
+    const j = await res.json().catch(() => ({}));
+    throw new Error(j.msg || j.error_description || 'Could not send the reset email.');
+  }
+}
+
+async function applyNewPassword(token, password) {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: 'PUT',
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ password }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(j.msg || j.error_description || 'Could not set the password.');
+  return j;
+}
+
 /* ---------------- wiring ---------------- */
+
+$('forgotLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const msg = $('loginMsg');
+  const email = $('email').value.trim();
+  if (!email) {
+    msg.textContent = 'Type your email above first, then tap this again.';
+    msg.classList.add('show');
+    $('email').focus();
+    return;
+  }
+  const link = $('forgotLink');
+  link.textContent = 'Sending…';
+  try {
+    await sendRecoveryEmail(email);
+    msg.textContent = `If ${email} has an account, a reset link is on its way. The link brings you back here.`;
+    msg.classList.add('show');
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.classList.add('show');
+  } finally {
+    link.textContent = 'Forgot your password?';
+  }
+});
+
+$('resetForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('resetBtn');
+  const msg = $('resetMsg');
+  msg.classList.remove('show');
+  const a = $('newPassword').value;
+  const b = $('newPassword2').value;
+  if (a !== b) {
+    msg.textContent = 'Those two do not match.';
+    msg.classList.add('show');
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await applyNewPassword(recoveryToken, a);
+    $('newPassword').value = $('newPassword2').value = '';
+    recoveryToken = null;
+    $('resetForm').classList.add('hidden');
+    $('loginForm').classList.remove('hidden');
+    const lm = $('loginMsg');
+    lm.textContent = 'Password saved. Sign in with it.';
+    lm.classList.add('show');
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.classList.add('show');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save password';
+  }
+});
+
 
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1779,6 +1914,11 @@ window.addEventListener('unhandledrejection', (e) => {
 });
 
 (async function boot() {
+  // A recovery link beats any stored session: the point of arriving here with
+  // one is that the old password is gone.
+  recoveryToken = readRecoveryHash();
+  if (recoveryToken) { showReset(); return; }
+
   session = loadSession();
   if (!session?.access_token) { showLogin(); return; }
   try {
