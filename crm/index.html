@@ -280,6 +280,23 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
     </p>
   </form>
 
+  <!-- Asking for a reset. Email only: showing a password box on the screen
+       where you say you have forgotten the password is nonsense, and the
+       browser would also demand you fill it in before anything could run. -->
+  <form id="forgotForm" class="hidden">
+    <h1>Reset your <span>password</span></h1>
+    <p class="hint">We will email you a link that brings you back here to set a new one.</p>
+    <div class="msg err" id="forgotMsg"></div>
+    <div class="f">
+      <label for="forgotEmail">Email</label>
+      <input id="forgotEmail" type="email" autocomplete="username" required>
+    </div>
+    <button class="btn primary" type="submit" id="forgotBtn">Send reset link</button>
+    <p class="hint" style="margin:14px 0 0;text-align:center">
+      <a href="#" id="backToLogin" style="color:var(--teal)">Back to sign in</a>
+    </p>
+  </form>
+
   <!-- Shown when the emailed recovery link brings you back here. -->
   <form id="resetForm" class="hidden">
     <h1>Set a new <span>password</span></h1>
@@ -510,6 +527,9 @@ function showLogin(message) {
   clearSession();
   $('appView').classList.add('hidden');
   $('loginView').classList.remove('hidden');
+  $('forgotForm')?.classList.add('hidden');
+  $('resetForm')?.classList.add('hidden');
+  $('loginForm')?.classList.remove('hidden');
   const m = $('loginMsg');
   if (message) { m.textContent = message; m.classList.add('show'); }
   else { m.classList.remove('show'); }
@@ -1771,27 +1791,47 @@ async function applyNewPassword(token, password) {
 
 /* ---------------- wiring ---------------- */
 
-$('forgotLink').addEventListener('click', async (e) => {
+function showForgot() {
+  // Carry over whatever is already typed, but never depend on it: a browser's
+  // autofilled value is not readable until the field has been interacted with,
+  // which is why asking for it on the sign-in screen failed.
+  const typed = $('email').value.trim();
+  if (typed) $('forgotEmail').value = typed;
+  $('loginMsg').classList.remove('show');
+  $('forgotMsg').classList.remove('show');
+  $('loginForm').classList.add('hidden');
+  $('resetForm').classList.add('hidden');
+  $('forgotForm').classList.remove('hidden');
+  $('forgotEmail').focus();
+}
+
+function showSignIn() {
+  $('forgotForm').classList.add('hidden');
+  $('resetForm').classList.add('hidden');
+  $('loginForm').classList.remove('hidden');
+}
+
+$('forgotLink').addEventListener('click', (e) => { e.preventDefault(); showForgot(); });
+$('backToLogin').addEventListener('click', (e) => { e.preventDefault(); showSignIn(); });
+
+$('forgotForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const msg = $('loginMsg');
-  const email = $('email').value.trim();
-  if (!email) {
-    msg.textContent = 'Type your email above first, then tap this again.';
-    msg.classList.add('show');
-    $('email').focus();
-    return;
-  }
-  const link = $('forgotLink');
-  link.textContent = 'Sending…';
+  const btn = $('forgotBtn');
+  const msg = $('forgotMsg');
+  msg.classList.remove('show');
+  const email = $('forgotEmail').value.trim();
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
   try {
     await sendRecoveryEmail(email);
-    msg.textContent = `If ${email} has an account, a reset link is on its way. The link brings you back here.`;
+    msg.textContent = `If ${email} has an account, a reset link is on its way. It brings you back to this page. Check junk mail if it is slow.`;
     msg.classList.add('show');
   } catch (err) {
     msg.textContent = err.message;
     msg.classList.add('show');
   } finally {
-    link.textContent = 'Forgot your password?';
+    btn.disabled = false;
+    btn.textContent = 'Send reset link';
   }
 });
 
@@ -1813,8 +1853,7 @@ $('resetForm').addEventListener('submit', async (e) => {
     await applyNewPassword(recoveryToken, a);
     $('newPassword').value = $('newPassword2').value = '';
     recoveryToken = null;
-    $('resetForm').classList.add('hidden');
-    $('loginForm').classList.remove('hidden');
+    showSignIn();
     const lm = $('loginMsg');
     lm.textContent = 'Password saved. Sign in with it.';
     lm.classList.add('show');
