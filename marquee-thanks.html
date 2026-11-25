@@ -213,6 +213,20 @@ img{max-width:100%;display:block}
       requestBatching: false,
       install: { framework: 'web', agent: 'claude-code' }
     });
+    /* Success event: Netlify only lands a visitor here after a form POST
+       went through, so this is a real lead. Counted once per session. */
+    try {
+      const once = 'ain_hc_lead_' + location.pathname;
+      if (!sessionStorage.getItem(once)) {
+        sessionStorage.setItem(once, '1');
+        let from = '';
+        try { from = new URL(document.referrer).pathname; } catch (e) {}
+        analytics.trackEvent('lead_submitted', {
+          thanks_page: location.pathname.replace(/\.html$/, ''),
+          from_page: from
+        });
+      }
+    } catch (e) {}
     /* The funnel ended at pageviews: "Talk to us" left no trace, so every
        channel was unmeasurable. Each inquiry path now reports an outcome. */
     document.addEventListener('click', function (e) {
