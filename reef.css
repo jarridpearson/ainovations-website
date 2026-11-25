@@ -180,3 +180,9 @@ img{max-width:100%;display:block}
 .guide-grid a.feature{display:block;text-decoration:none}
 .guide-grid a.feature:hover{border-color:var(--teal-soft)}
 @media(max-width:900px){.guide-grid{grid-template-columns:1fr}}
+
+/* Author byline on guide pages. These pages load their styling from here,
+   not from an inline block, so the rule belongs with the rest of it. */
+.byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}
+.byline a{color:#72e6df;font-weight:700;text-decoration:none}
+.byline a:hover{text-decoration:underline}
