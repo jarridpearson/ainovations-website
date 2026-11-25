@@ -38,42 +38,99 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@graph":[
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@type":"LocalBusiness",
-      "@id":"https://ainovations.net/poopawtrol#business",
-      "name":"PooPawtrol",
-      "description":"Dog waste removal service for homes in Central New York. One-time clean-ups and repeating weekly, twice-weekly, biweekly and monthly plans, booked and paid in the PooPawtrol app.",
-      "url":"https://ainovations.net/poopawtrol",
-      "image":"https://ainovations.net/poopawtrol-assets/og-poopawtrol.png",
-      "logo":"https://ainovations.net/poopawtrol-assets/icon-1024.png",
-      "areaServed":[
-        {"@type":"Place","name":"Mexico, New York"},
-        {"@type":"Place","name":"Central New York"},
-        {"@type":"Place","name":"Oswego County, New York"}
+      "@type": "LocalBusiness",
+      "@id": "https://ainovations.net/poopawtrol#business",
+      "name": "PooPawtrol",
+      "description": "Dog waste removal service for homes in Central New York. One-time clean-ups and repeating weekly, twice-weekly, biweekly and monthly plans, booked and paid in the PooPawtrol app.",
+      "url": "https://ainovations.net/poopawtrol",
+      "image": "https://ainovations.net/poopawtrol-assets/og-poopawtrol.png",
+      "logo": "https://ainovations.net/poopawtrol-assets/icon-1024.png",
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Mexico, New York"
+        },
+        {
+          "@type": "Place",
+          "name": "Central New York"
+        },
+        {
+          "@type": "Place",
+          "name": "Oswego County, New York"
+        }
       ],
-      "address":{"@type":"PostalAddress","addressLocality":"Mexico","addressRegion":"NY","addressCountry":"US"},
-      "paymentAccepted":"Venmo, Credit Card, Cash",
-      "makesOffer":{
-        "@type":"Offer",
-        "itemOffered":{"@type":"Service","name":"Dog waste removal","serviceType":"Pet waste removal"}
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mexico",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "paymentAccepted": "Venmo, Credit Card, Cash",
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Dog waste removal",
+          "serviceType": "Pet waste removal"
+        }
       }
     },
     {
-      "@type":"SoftwareApplication",
-      "@id":"https://ainovations.net/poopawtrol#app",
-      "name":"PooPawtrol",
-      "operatingSystem":"Android",
-      "installUrl":"https://play.google.com/store/apps/details?id=net.ainovations.dogwaste",
-      "applicationCategory":"LifestyleApplication",
-      "url":"https://ainovations.net/poopawtrol",
-      "image":"https://ainovations.net/poopawtrol-assets/icon-1024.png",
-      "screenshot":["https://ainovations.net/poopawtrol-assets/shots/2-home.png","https://ainovations.net/poopawtrol-assets/shots/3-booking.png"],
-      "description":"Book dog waste removal visits, choose a one-time clean-up or a repeating plan, pay by Venmo, card or cash, and get reminders before every visit.",
-      "author":{"@type":"Person","name":"Jarrid Pearson","jobTitle":"Owner, AInovations LLC","url":"https://ainovations.net/about","image":"https://ainovations.net/founder.jpg","worksFor":{"@type":"Organization","name":"AInovations LLC","url":"https://ainovations.net/","sameAs":["https://www.linkedin.com/company/ainovations-llc/","https://x.com/ainovationsllc","https://www.instagram.com/ainovationsllc/","https://www.threads.com/@ainovationsllc","https://www.tiktok.com/@ainovationsllc","https://www.facebook.com/profile.php?id=61594151075573"]}},
-      "publisher":{"@type":"Organization","name":"AInovations LLC","url":"https://ainovations.net/","sameAs":["https://www.linkedin.com/company/ainovations-llc/","https://x.com/ainovationsllc","https://www.instagram.com/ainovationsllc/","https://www.threads.com/@ainovationsllc","https://www.tiktok.com/@ainovationsllc","https://www.facebook.com/profile.php?id=61594151075573"]},
-      "about":{"@id":"https://ainovations.net/poopawtrol#business"}
+      "@type": "SoftwareApplication",
+      "@id": "https://ainovations.net/poopawtrol#app",
+      "name": "PooPawtrol",
+      "operatingSystem": "Android",
+      "installUrl": "https://play.google.com/store/apps/details?id=net.ainovations.dogwaste",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://ainovations.net/poopawtrol",
+      "image": "https://ainovations.net/poopawtrol-assets/icon-1024.png",
+      "screenshot": [
+        "https://ainovations.net/poopawtrol-assets/shots/2-home.png",
+        "https://ainovations.net/poopawtrol-assets/shots/3-booking.png"
+      ],
+      "description": "Book dog waste removal visits, choose a one-time clean-up or a repeating plan, pay by Venmo, card or cash, and get reminders before every visit.",
+      "author": {
+        "@type": "Person",
+        "name": "Jarrid Pearson",
+        "jobTitle": "Owner, AInovations LLC",
+        "url": "https://ainovations.net/author/jarrid-pearson",
+        "image": "https://ainovations.net/founder.jpg",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "AInovations LLC",
+          "url": "https://ainovations.net/",
+          "sameAs": [
+            "https://www.linkedin.com/company/ainovations-llc/",
+            "https://x.com/ainovationsllc",
+            "https://www.instagram.com/ainovationsllc/",
+            "https://www.threads.com/@ainovationsllc",
+            "https://www.tiktok.com/@ainovationsllc",
+            "https://www.facebook.com/profile.php?id=61594151075573"
+          ]
+        },
+        "sameAs": [
+          "https://ainovations.net/author/jarrid-pearson"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AInovations LLC",
+        "url": "https://ainovations.net/",
+        "sameAs": [
+          "https://www.linkedin.com/company/ainovations-llc/",
+          "https://x.com/ainovationsllc",
+          "https://www.instagram.com/ainovationsllc/",
+          "https://www.threads.com/@ainovationsllc",
+          "https://www.tiktok.com/@ainovationsllc",
+          "https://www.facebook.com/profile.php?id=61594151075573"
+        ]
+      },
+      "about": {
+        "@id": "https://ainovations.net/poopawtrol#business"
+      }
     }
   ]
 }
