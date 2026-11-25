@@ -223,3 +223,11 @@
 /7 /?utm_source=heycatch&utm_campaign=7 302
 /8 /?utm_source=heycatch&utm_campaign=8 302
 /9 /?utm_source=heycatch&utm_campaign=9 302
+
+# Jarrid's Outlook signature links the banner from this site as
+# /ainovations-header.png. That file was renamed to ainovations-logo-header.png,
+# so the old URL started 404ing and every message he composed showed a broken
+# image box. Serve the CURRENT header at the old name — the backup copies under
+# .logo-backup-* carry the retired "Intelligent Business Insights" tagline and
+# must never go back up.
+/ainovations-header.png /ainovations-logo-header.png 200
