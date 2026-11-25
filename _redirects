@@ -97,6 +97,12 @@
 /features/ecosystem-health /features-ecosystem-health.html 200
 /blog /blog.html 200
 /blog/why-we-back-local-fish-shops /little-guy-field-report.html 200
+
+# HeyCatch hardcodes <site>/blog as the address of the blog it publishes to, and
+# it cannot be edited there. /blog itself is TankMate's index and stays that way,
+# so send only the article paths under it to the real articles. The TankMate
+# field report above matches first and is untouched.
+/blog/* /articles/:splat 301!
 /partners /tankmate-partners.html 200
 /partner-thanks /tankmate-partner-thanks.html 200
 # Everward referral partner program keeps its own path
