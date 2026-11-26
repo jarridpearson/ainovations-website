@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 325" width="880" height="325" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<line x1="216.0" y1="34" x2="216.0" y2="264" stroke="#ffffff" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+<text x="216.0" y="26" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.5" fill="#b7cad5">Week 0</text>
+<line x1="430.0" y1="34" x2="430.0" y2="264" stroke="#ffffff" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+<text x="430.0" y="26" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.5" fill="#b7cad5">Week 4</text>
+<line x1="644.0" y1="34" x2="644.0" y2="264" stroke="#ffffff" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+<text x="644.0" y="26" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.5" fill="#b7cad5">Week 8</text>
+<line x1="858.0" y1="34" x2="858.0" y2="264" stroke="#ffffff" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+<text x="858.0" y="26" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.5" fill="#b7cad5">Week 12</text>
+<text x="20" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.6" font-weight="700" fill="#f5fbff">Referrals</text>
+<text x="20" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.6" fill="#b7cad5">Ask after a finished job; a lead can land the same week</text>
+<rect x="216.0" y="52" width="53.5" height="22" rx="11" fill="#5eead4" fill-opacity="0.26" stroke="#5eead4" stroke-opacity="0.75"/>
+<text x="20" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.6" font-weight="700" fill="#f5fbff">Facebook posts</text>
+<text x="20" y="139" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.6" fill="#b7cad5">Days if neighbors already follow you, weeks if the page is dormant</text>
+<rect x="242.8" y="108" width="187.2" height="22" rx="11" fill="#5eead4" fill-opacity="0.26" stroke="#5eead4" stroke-opacity="0.75"/>
+<text x="20" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.6" font-weight="700" fill="#f5fbff">Reviews</text>
+<text x="20" y="195" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.6" fill="#b7cad5">A steady trickle after a month or two of asking every customer</text>
+<rect x="430.0" y="164" width="214.0" height="22" rx="11" fill="#5eead4" fill-opacity="0.26" stroke="#5eead4" stroke-opacity="0.75"/>
+<text x="20" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.6" font-weight="700" fill="#f5fbff">A new website</text>
+<text x="20" y="251" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="11.6" fill="#b7cad5">Google has to re-crawl and index it first</text>
+<rect x="644.0" y="220" width="214.0" height="22" rx="11" fill="#5eead4" fill-opacity="0.26" stroke="#5eead4" stroke-opacity="0.75"/>
+<text x="440.0" y="311" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">The trap is quitting at week three, right before the slow channels start paying.</text></svg>

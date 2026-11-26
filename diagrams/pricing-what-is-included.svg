@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 275" width="880" height="275" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<rect x="20.0" y="22" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">01</text>
+<text x="38.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">The build is included on every tier</text>
+<text x="38.0" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">of every product</text>
+<rect x="306.0" y="22" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="324.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">02</text>
+<text x="324.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Rent-a-Site has no setup fee, on any</text>
+<text x="324.0" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">tier or term</text>
+<rect x="592.0" y="22" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="610.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">03</text>
+<text x="610.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Every tier states a real user cap.</text>
+<text x="610.0" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Nothing is sold as unlimited.</text>
+<rect x="20.0" y="140" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">04</text>
+<text x="38.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">1-year or 3-year term, and your rate</text>
+<text x="38.0" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">is held for it</text>
+<rect x="306.0" y="140" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="324.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">05</text>
+<text x="324.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Your domain and data leave with you,</text>
+<text x="324.0" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">with no release fee</text>
+<rect x="592.0" y="140" width="268.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="610.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">06</text>
+<text x="610.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">You read the agreement before you</text>
+<text x="610.0" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">sign anything</text>
+<text x="440.0" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">Rent-an-App and the CRM carry a one-time setup fee on a 1-year term, waived on a 3-year.</text></svg>
