@@ -525,10 +525,13 @@ async function handleAction(action, payload, user) {
       const [clients, openInvoices, paidInvoices, allProspects] = await Promise.all([
         db('crm_clients?select=*&order=created_at.desc'),
         db('crm_invoices?select=stripe_invoice_id,client_id,number,status,amount_due_cents,due_date&status=in.(open,draft,uncollectible)&order=created_at.desc'),
-        // Revenue counts ONLY from clients still in the CRM. Everything Stripe
-        // collected before Go 4 Words was test billing, and those customers are
-        // gone, so their invoices are unlinked and must not read as revenue.
-        db('crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&client_id=not.is.null&order=paid_at.asc'),
+        // EVERY dollar actually collected, whether or not the payer is still a
+        // client row here. The nine Apr-May 2026 invoices are unlinked because
+        // those subscribers left, not because the money was fake: each one has
+        // a live Stripe processing fee charged against it, which test payments
+        // never get. Filtering them out once made this tile read $432.02 under
+        // the Year-end page, which counts them. One number, counted one way.
+        db('crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&order=paid_at.asc'),
         db('prospects?select=id&limit=2000'),
       ]);
       // "Waiting" means not yet pulled into the CRM, so discount the converted ones.
@@ -593,7 +596,7 @@ async function handleAction(action, payload, user) {
     case 'margins': {
       const [clients, paidInvoices, expenses] = await Promise.all([
         db('crm_clients?select=id,client_no,business_name,status,product,mrr_cents&order=business_name.asc'),
-        db('crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0&client_id=not.is.null'),
+        db('crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0'),
         db('crm_expenses?select=client_id,category,amount_cents'),
       ]);
       const { revenue, fees, costs } = rollUp(paidInvoices, expenses);
@@ -623,6 +626,12 @@ async function handleAction(action, payload, user) {
       const sum = (rows2, f) => rows2.reduce((a, r) => a + (r[f] || 0), 0);
       const sharedFeeCents = sum(loose.filter((e) => e.category === FEE_CATEGORY), 'amount_cents');
       const sharedCostCents = sum(loose.filter((e) => e.category !== FEE_CATEGORY), 'amount_cents');
+      // Money collected from someone who is no longer a client row. It has no
+      // margin line of its own, but it is real income and has to be in the net,
+      // or this page disagrees with Year-end about what the business took in.
+      const looseRevenueCents = paidInvoices
+        .filter((i) => !i.client_id)
+        .reduce((a, i) => a + (i.amount_paid_cents || 0), 0);
 
       const totals = {
         revenueCents: sum(rows, 'revenueCents'),
@@ -631,8 +640,10 @@ async function handleAction(action, payload, user) {
         marginCents: sum(rows, 'marginCents'),
         sharedFeeCents,
         sharedCostCents,
+        looseRevenueCents,
       };
-      totals.netCents = totals.marginCents - sharedFeeCents - sharedCostCents;
+      totals.netCents =
+        totals.marginCents + looseRevenueCents - sharedFeeCents - sharedCostCents;
 
       return { rows, totals };
     }

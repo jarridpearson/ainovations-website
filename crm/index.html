@@ -1360,6 +1360,7 @@ function renderMargins() {
   // anything is noise on a margin page.
   const live = rows.filter((r) => r.revenueCents || r.feeCents || r.costCents);
   const shared = totals.sharedFeeCents + totals.sharedCostCents;
+  const looseRev = totals.looseRevenueCents || 0;
 
   $('marginBody').innerHTML = `
     <div class="scroll-x">${live.length ? `<table class="tbl">
@@ -1390,9 +1391,13 @@ function renderMargins() {
     <p style="margin:16px 0 0;font-size:12px;color:var(--muted);line-height:1.55">
       Margin is revenue the client paid, minus processing fees on those payments,
       minus any other expense tagged to them.
-      ${shared ? `A further <strong>${esc(money(shared))}</strong> of fees and costs
-        is not tagged to any client — shared overhead — which puts the business
-        at <strong>${esc(money(totals.netCents))}</strong> net.` : ''}
+      ${looseRev ? `A further <strong>${esc(money(looseRev))}</strong> was collected
+        from subscribers who are no longer client rows here, so it has no margin
+        line above — but it is real income and is counted in the net below and on
+        the Year-end page.` : ''}
+      ${(shared || looseRev) ? `${shared ? `A further <strong>${esc(money(shared))}</strong>
+        of fees and costs is not tagged to any client — shared overhead. ` : ''}That
+        puts the business at <strong>${esc(money(totals.netCents))}</strong> net.` : ''}
     </p>`;
 
   $('marginBody').querySelectorAll('[data-go]').forEach((tr) =>
