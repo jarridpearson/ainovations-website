@@ -1093,6 +1093,37 @@ async function handleAction(action, payload, user) {
       };
     }
 
+    // --- Routine decisions -------------------------------------------------
+    // A scheduled routine that gets stuck writes a 'waiting' row here and
+    // emails a link. Jarrid answers in plain English from the CRM on any
+    // device; the routine's next run reads the answer, acts on it, writes the
+    // outcome and marks the row 'done'. The instruction is trusted because it
+    // came from this signed-in CRM, not from a reply email.
+    case 'decisions': {
+      const [waiting, history] = await Promise.all([
+        db('crm_routine_decisions?status=in.(waiting,answered)&select=*&order=created_at.asc'),
+        db('crm_routine_decisions?status=eq.done&select=*&order=resolved_at.desc&limit=50'),
+      ]);
+      return { waiting, history };
+    }
+
+    case 'answer_decision': {
+      const id = payload.id;
+      const instruction = (payload.instruction || '').trim();
+      if (!id) return { error: 'missing id' };
+      if (!instruction) return { error: 'Write an instruction first.' };
+      const rows = await db(`crm_routine_decisions?id=eq.${id}`, {
+        method: 'PATCH',
+        body: {
+          instruction,
+          status: 'answered',
+          answered_at: new Date().toISOString(),
+        },
+        prefer: 'return=representation',
+      });
+      return { decision: rows?.[0] || null };
+    }
+
     default:
       return { error: `unknown action: ${action}` };
   }

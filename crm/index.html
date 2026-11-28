@@ -210,6 +210,18 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
   padding:6px 13px;font-size:13px;font-weight:650;
 }
 .vbtn.on{background:var(--panel-2);color:var(--text)}
+.decbadge{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:9px;
+  background:#c0392b;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.dec{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--panel-2)}
+.dec h3{margin:0 0 6px;font-size:15px}
+.dec .meta{font-size:12px;opacity:.7;margin-bottom:8px}
+.dec pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,monospace;
+  background:var(--bg-deep);border:1px solid var(--border);border-radius:8px;padding:10px;margin:0 0 10px;max-height:260px;overflow:auto}
+.dec textarea{width:100%;min-height:84px;box-sizing:border-box}
+.dec .answered{font-size:12px;opacity:.8;margin-top:8px}
+.dec .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--border)}
+.dec .pill.waiting{background:#5a2222;color:#ffd9d9;border-color:#7a3030}
+.dec .pill.answered{background:#1f3d2b;color:#cdf5dd;border-color:#2f5c41}
 /* inline row editing */
 .edit-cell{background:rgba(29,200,198,.07)}
 .edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:4px 0 10px}
@@ -323,6 +335,7 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
       <button class="vbtn" data-view="money">Expenses</button>
       <button class="vbtn" data-view="margins">Margins</button>
       <button class="vbtn" data-view="tax">Year-end</button>
+      <button class="vbtn" data-view="decisions">Decisions<span id="decBadge" class="decbadge hidden"></span></button>
     </div>
     <div class="spacer"></div>
     <span id="clientTools">
@@ -377,6 +390,21 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
         <button class="tab" data-mtab="mileage">Mileage</button>
       </div>
       <div class="card-body" id="moneyBody"></div>
+    </div>
+  </div>
+
+  <div class="wrap hidden" id="decisionsView">
+    <div class="card">
+      <h2>
+        <span>Waiting on you</span>
+        <span class="spacer"></span>
+        <button class="btn sm" id="btnDecRefresh">Refresh</button>
+      </h2>
+      <div class="card-body" id="decWaiting"></div>
+    </div>
+    <div class="card">
+      <h2><span>Handled</span></h2>
+      <div class="card-body" id="decHistory"></div>
     </div>
   </div>
 
@@ -549,6 +577,9 @@ async function reload() {
   if (!data.stripeConfigured) $('btnSync').title = 'STRIPE_SECRET_KEY is not set in Netlify yet.';
   renderStats();
   renderList();
+  // Surfaces the waiting count on the tab straight away, so a routine that got
+  // stuck overnight is visible the moment he signs in.
+  loadDecisions().catch(() => {});
   if (selectedId) await openClient(selectedId);
 }
 
@@ -1293,6 +1324,8 @@ function applyReadOnly() {
   document.getElementById('clientTools').remove();
   document.querySelector('.vbtn[data-view="clients"]').remove();
   document.getElementById('clientsView').remove();
+  document.querySelector('.vbtn[data-view="decisions"]')?.remove();
+  document.getElementById('decisionsView')?.remove();
   document.querySelector('.vbtn[data-view="tax"]').click();
 }
 
@@ -1925,6 +1958,82 @@ $('btnSync').addEventListener('click', async () => {
 $('q').addEventListener('input', renderList);
 $('fStatus').addEventListener('change', renderList);
 
+/* ---------------- routine decisions ---------------- */
+// A routine that cannot finish something logs a row here and emails a link.
+// Jarrid answers in plain English from any device; the routine's next run reads
+// the answer, acts on it, writes the outcome and marks the row done.
+
+let decisions = { waiting: [], history: [] };
+
+function decWhen(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
+async function loadDecisions() {
+  decisions = await api('decisions');
+  renderDecisions();
+}
+
+function renderDecisionBadge() {
+  const n = decisions.waiting.filter((d) => d.status === 'waiting').length;
+  const badge = $('decBadge');
+  if (!badge) return;
+  badge.textContent = n;
+  badge.classList.toggle('hidden', n === 0);
+}
+
+function renderDecisions() {
+  renderDecisionBadge();
+
+  const open = decisions.waiting || [];
+  $('decWaiting').innerHTML = open.length ? open.map((d) => `
+    <div class="dec" data-dec="${esc(d.id)}">
+      <h3>${esc(d.question)}</h3>
+      <div class="meta">
+        <span class="pill ${d.status === 'answered' ? 'answered' : 'waiting'}">${d.status === 'answered' ? 'Answered — waiting for the next run' : 'Needs you'}</span>
+        &nbsp;${esc(d.routine_name)}${d.run_ref ? ' · ' + esc(d.run_ref) : ''} · ${decWhen(d.created_at)}
+      </div>
+      ${d.context ? `<pre>${esc(d.context)}</pre>` : ''}
+      <textarea class="decText" placeholder="Tell it what to do, in plain English.">${esc(d.instruction || '')}</textarea>
+      <div style="margin-top:8px">
+        <button class="btn sm primary decSave">${d.status === 'answered' ? 'Update instruction' : 'Save instruction'}</button>
+        ${d.answered_at ? `<span class="answered">Answered ${decWhen(d.answered_at)}</span>` : ''}
+      </div>
+    </div>
+  `).join('') : '<p class="muted">Nothing is waiting on you.</p>';
+
+  const hist = decisions.history || [];
+  $('decHistory').innerHTML = hist.length ? hist.map((d) => `
+    <div class="dec">
+      <h3>${esc(d.question)}</h3>
+      <div class="meta">${esc(d.routine_name)} · asked ${decWhen(d.created_at)} · done ${decWhen(d.resolved_at)}</div>
+      ${d.instruction ? `<div style="margin-bottom:6px"><strong>You said:</strong> ${esc(d.instruction)}</div>` : ''}
+      ${d.outcome ? `<div><strong>It did:</strong> ${esc(d.outcome)}</div>` : ''}
+    </div>
+  `).join('') : '<p class="muted">Nothing handled yet.</p>';
+
+  document.querySelectorAll('#decWaiting .decSave').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const wrap = btn.closest('.dec');
+      const id = wrap.dataset.dec;
+      const instruction = wrap.querySelector('.decText').value.trim();
+      if (!instruction) { toast('Write an instruction first.', true); return; }
+      btn.disabled = true;
+      try {
+        await api('answer_decision', { id, instruction });
+        toast('Saved. The next run will act on it.');
+        await loadDecisions();
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+}
+
 document.querySelectorAll('.vbtn').forEach((b) => b.addEventListener('click', async () => {
   const view = b.dataset.view;
   document.querySelectorAll('.vbtn').forEach((x) => x.classList.toggle('on', x === b));
@@ -1932,10 +2041,12 @@ document.querySelectorAll('.vbtn').forEach((b) => b.addEventListener('click', as
   $('moneyView').classList.toggle('hidden', view !== 'money');
   $('marginsView').classList.toggle('hidden', view !== 'margins');
   $('taxView').classList.toggle('hidden', view !== 'tax');
+  $('decisionsView').classList.toggle('hidden', view !== 'decisions');
   if ($('clientTools')) $('clientTools').classList.toggle('hidden', view !== 'clients');
   if (view === 'money') await loadMoney().catch((e) => toast(e.message, true));
   if (view === 'margins') await loadMargins().catch((e) => toast(e.message, true));
   if (view === 'tax') await loadTax().catch((e) => toast(e.message, true));
+  if (view === 'decisions') await loadDecisions().catch((e) => toast(e.message, true));
 }));
 
 document.querySelectorAll('[data-mtab]').forEach((b) => b.addEventListener('click', () => {
@@ -1947,6 +2058,8 @@ $('yearPick').addEventListener('change', async () => {
   moneyYear = Number($('yearPick').value);
   await loadMoney().catch((e) => toast(e.message, true));
 });
+
+$('btnDecRefresh').addEventListener('click', () => loadDecisions().catch((e) => toast(e.message, true)));
 
 window.addEventListener('unhandledrejection', (e) => {
   if (e.reason?.message) toast(e.reason.message, true);
