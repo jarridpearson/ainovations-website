@@ -187,6 +187,18 @@ const authorNode = {
   sameAs: [`${SITE}/author/jarrid-pearson`]
 };
 
+// Named separately from the author so the markup says plainly that a person,
+// not a pipeline, stands behind what is published. The same line appears on the
+// page itself, because the disclosure is for readers first and Google second.
+const editorNode = {
+  '@type': 'Person',
+  name: 'Jarrid Pearson',
+  jobTitle: 'Owner, AInovations LLC',
+  url: `${SITE}/author/jarrid-pearson`
+};
+
+const DISCLOSURE = `      <p class="byline">Written with AI assistance and reviewed by <a href="/author/jarrid-pearson">Jarrid Pearson</a>, owner of AInovations LLC, who is accountable for what is published here. Spot something wrong? Email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>`;
+
 const publisherNode = {
   '@type': 'Organization',
   name: 'AInovations LLC',
@@ -207,6 +219,7 @@ function renderIndex(articles) {
 
   const body = `      <h1>Articles</h1>
       <p class="byline">By <a href="/author/jarrid-pearson" rel="author">Jarrid Pearson</a>, owner of AInovations LLC</p>
+${DISCLOSURE}
       <p>Plain answers to the questions small-business owners actually type into Google. No rankings promised, no jargon, no pitch until the end.</p>
 ${items || '      <p>New articles are on the way. In the meantime the <a href="/guides">guides</a> cover the same ground in more depth.</p>'}
       <p><a href="/guides">Browse all guides &rsaquo;</a></p>`;
@@ -222,7 +235,8 @@ ${items || '      <p>New articles are on the way. In the meantime the <a href="/
       headline: pick(a, 'title', 'headline', 'name'),
       url: `${SITE}/articles/${slugOf(a)}`,
       datePublished: dateOf(a),
-      author: authorNode
+      author: authorNode,
+      editor: editorNode
     }))
   };
 
@@ -249,6 +263,7 @@ function renderArticle(a) {
     headline: title,
     description: desc,
     author: authorNode,
+    editor: editorNode,
     publisher: publisherNode,
     mainEntityOfPage: url,
     datePublished: iso,
@@ -257,6 +272,7 @@ function renderArticle(a) {
 
   const body = `      <h1>${esc(title)}</h1>
       <p class="byline">By <a href="/author/jarrid-pearson" rel="author">Jarrid Pearson</a>, owner of AInovations LLC${iso ? ` &middot; Published <time datetime="${esc(iso)}">${esc(longDate(iso))}</time>` : ''}</p>
+${DISCLOSURE}
 ${bodyOf(a)}
       <div class="final-cta">
         <p>If answering this yourself is the part you keep putting off, that is what we do: we build the site, we run it, you never touch it. <a href="/rent-a-site">See Rent-a-Site</a> or email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>
