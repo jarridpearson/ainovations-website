@@ -516,13 +516,38 @@ function pickClientFields(input) {
 
 const money = (cents) => `$${((cents || 0) / 100).toFixed(2)}`;
 
+// ONE date range drives every money figure in the CRM. It arrives as two
+// YYYY-MM strings from the picker in the top bar and is widened to whole days
+// here, so the "to" month is included right through its last day rather than
+// stopping on the 1st. Anything that totals revenue or spend takes its bounds
+// from this and nowhere else, which is what stops two screens disagreeing
+// about the same period. A missing or malformed value falls back to the
+// current calendar year, never to "everything".
+function rangeOf(payload = {}) {
+  const ok = (v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || ''));
+  const thisYear = new Date().getFullYear();
+  let from = ok(payload.from) ? String(payload.from) : `${thisYear}-01`;
+  let to = ok(payload.to) ? String(payload.to) : `${thisYear}-12`;
+  // A backwards range would silently return nothing; read it as a range.
+  if (from > to) [from, to] = [to, from];
+  const [ty, tm] = to.split('-').map(Number);
+  const lastDay = new Date(Date.UTC(ty, tm, 0)).getUTCDate();
+  return {
+    from,
+    to,
+    fromDate: `${from}-01`,
+    toDate: `${to}-${String(lastDay).padStart(2, '0')}`,
+  };
+}
+
 async function handleAction(action, payload, user) {
   if (user.readOnly && !READ_ACTIONS.has(action)) {
     return { error: 'This login is read-only.' };
   }
   switch (action) {
     case 'bootstrap': {
-      const [clients, openInvoices, paidInvoices, allProspects] = await Promise.all([
+      const r = rangeOf(payload);
+      const [clients, openInvoices, paidInvoices, allProspects, settings] = await Promise.all([
         db('crm_clients?select=*&order=created_at.desc'),
         db('crm_invoices?select=stripe_invoice_id,client_id,number,status,amount_due_cents,due_date&status=in.(open,draft,uncollectible)&order=created_at.desc'),
         // Revenue is money from a client. A paid invoice with no client row is
@@ -532,8 +557,10 @@ async function handleAction(action, payload, user) {
         // because Stripe really took them; the "revenue" does not, because he
         // never collected it. EVERY page that totals revenue applies this same
         // filter - bootstrap, margins and taxyear - so they cannot disagree.
-        db('crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&client_id=not.is.null&order=paid_at.asc'),
+        db(`crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&client_id=not.is.null`
+           + `&paid_at=gte.${r.fromDate}T00:00:00&paid_at=lte.${r.toDate}T23:59:59&order=paid_at.asc`),
         db('prospects?select=id&limit=2000'),
+        db('crm_settings?select=key,value'),
       ]);
       // "Waiting" means not yet pulled into the CRM, so discount the converted ones.
       const converted = new Set(
@@ -542,7 +569,11 @@ async function handleAction(action, payload, user) {
       return {
         clients,
         openInvoices,
-        // Every dollar Stripe has actually collected, all time.
+        range: { from: r.from, to: r.to },
+        // Settings ride along on the first call so the browser learns the
+        // saved range without a second round trip.
+        settings: Object.fromEntries(settings.map((x) => [x.key, x.value])),
+        // Every dollar collected from a client inside the chosen range.
         collectedCents: paidInvoices.reduce((s, i) => s + (i.amount_paid_cents || 0), 0),
         firstPaymentAt: paidInvoices[0]?.paid_at || null,
         prospectCount: allProspects.filter((p) => !converted.has(p.id)).length,
@@ -555,16 +586,18 @@ async function handleAction(action, payload, user) {
     case 'client': {
       const id = payload.id;
       if (!id) return { error: 'missing id' };
+      const r = rangeOf(payload);
       const [client, notes, activity, subs, invoices, expenses, allPaid] = await Promise.all([
         db(`crm_clients?id=eq.${id}&select=*`),
         db(`crm_notes?client_id=eq.${id}&select=*&order=pinned.desc,created_at.desc`),
         db(`crm_activity?client_id=eq.${id}&select=*&order=occurred_at.desc&limit=100`),
         db(`crm_subscriptions?client_id=eq.${id}&select=*&order=started_at.desc`),
         db(`crm_invoices?client_id=eq.${id}&select=*&order=created_at.desc&limit=100`),
-        db(`crm_expenses?client_id=eq.${id}&select=*&order=spent_on.desc`),
-        // Unbounded on purpose: the invoice list above is capped for display,
-        // but "since the start" has to mean every payment, not the last 100.
-        db(`crm_invoices?client_id=eq.${id}&select=amount_paid_cents,paid_at&amount_paid_cents=gt.0&order=paid_at.asc`),
+        db(`crm_expenses?client_id=eq.${id}&select=*`
+           + `&spent_on=gte.${r.fromDate}&spent_on=lte.${r.toDate}&order=spent_on.desc`),
+        // Every payment inside the range, not just the 100 shown above.
+        db(`crm_invoices?client_id=eq.${id}&select=amount_paid_cents,paid_at&amount_paid_cents=gt.0`
+           + `&paid_at=gte.${r.fromDate}T00:00:00&paid_at=lte.${r.toDate}T23:59:59&order=paid_at.asc`),
       ]);
 
       const sum = (rows, f) => rows.reduce((a, r) => a + (r[f] || 0), 0);
@@ -595,10 +628,13 @@ async function handleAction(action, payload, user) {
     // Revenue, fees, other costs and margin for every client at once, plus the
     // business-wide totals underneath.
     case 'margins': {
+      const r = rangeOf(payload);
       const [clients, paidInvoices, expenses] = await Promise.all([
         db('crm_clients?select=id,client_no,business_name,status,product,mrr_cents&order=business_name.asc'),
-        db('crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0&client_id=not.is.null'),
-        db('crm_expenses?select=client_id,category,amount_cents'),
+        db(`crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0&client_id=not.is.null`
+           + `&paid_at=gte.${r.fromDate}T00:00:00&paid_at=lte.${r.toDate}T23:59:59`),
+        db(`crm_expenses?select=client_id,category,amount_cents`
+           + `&spent_on=gte.${r.fromDate}&spent_on=lte.${r.toDate}`),
       ]);
       const { revenue, fees, costs } = rollUp(paidInvoices, expenses);
 
@@ -791,9 +827,9 @@ async function handleAction(action, payload, user) {
     // --- expenses & mileage -------------------------------------------------
 
     case 'money': {
-      const year = String(payload.year || new Date().getFullYear());
-      const from = `${year}-01-01`;
-      const to = `${year}-12-31`;
+      const r = rangeOf(payload);
+      const from = r.fromDate;
+      const to = r.toDate;
       const [expenses, mileage, settings, clients] = await Promise.all([
         db(`crm_expenses?select=*&spent_on=gte.${from}&spent_on=lte.${to}&order=spent_on.desc`),
         db(`crm_mileage?select=*&drove_on=gte.${from}&drove_on=lte.${to}&order=drove_on.desc`),
@@ -802,7 +838,7 @@ async function handleAction(action, payload, user) {
       ]);
       const years = await db('crm_expenses?select=spent_on&order=spent_on.asc&limit=1');
       return {
-        year: Number(year),
+        range: { from: r.from, to: r.to },
         expenses,
         mileage,
         clients,
@@ -816,9 +852,9 @@ async function handleAction(action, payload, user) {
     // the server so the figure on screen and the figure in the export are the
     // same number. Read-only: this case writes nothing.
     case 'taxyear': {
-      const year = String(payload.year || new Date().getFullYear());
-      const from = `${year}-01-01`;
-      const to = `${year}-12-31`;
+      const r = rangeOf(payload);
+      const from = r.fromDate;
+      const to = r.toDate;
       const [expenses, mileage, paid, clients, settings, firstExpense] = await Promise.all([
         db(`crm_expenses?select=*&spent_on=gte.${from}&spent_on=lte.${to}&order=spent_on.desc`),
         db(`crm_mileage?select=*&drove_on=gte.${from}&drove_on=lte.${to}&order=drove_on.desc`),
@@ -882,7 +918,7 @@ async function handleAction(action, payload, user) {
       const deductibleCents = expenseCents + mileageValueCents;
 
       return {
-        year: Number(year),
+        range: { from: r.from, to: r.to },
         revenueCents,
         expenseCents,
         feeCents,

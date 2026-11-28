@@ -32,6 +32,14 @@ a{color:var(--teal-soft)}
 .brand{font-weight:800;letter-spacing:.02em;font-size:15px}
 .brand span{color:var(--teal)}
 .topbar .spacer{flex:1 1 auto}
+.rangepick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:4px 8px;border:1px solid var(--border);border-radius:9px;background:var(--bg-deep)}
+.rangepick label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rangepick input[type=month]{background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:7px;padding:4px 6px;font-size:12.5px;
+  font-family:inherit;color-scheme:dark}
+.rangepick input[type=month]:focus{outline:2px solid var(--teal-dark);outline-offset:-1px}
+@media (max-width:860px){.rangepick{width:100%;order:9}}
 .who{color:var(--muted);font-size:13px}
 
 .btn{
@@ -341,6 +349,13 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
       <button class="vbtn" data-view="decisions">Decisions<span id="decBadge" class="decbadge hidden"></span></button>
     </div>
     <div class="spacer"></div>
+    <div class="rangepick" id="rangePick">
+      <label for="rngFrom">From</label>
+      <input type="month" id="rngFrom">
+      <label for="rngTo">To</label>
+      <input type="month" id="rngTo">
+      <button class="btn sm ghost" id="btnRangeYear" title="Set the range to the whole of this calendar year">This year</button>
+    </div>
     <span id="clientTools">
       <button class="btn sm" id="btnProspects">Prospects</button>
       <button class="btn sm" id="btnSync">Sync Stripe</button>
@@ -386,7 +401,6 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
       <h2>
         <span id="moneyTitle">Expenses</span>
         <span class="spacer"></span>
-        <select id="yearPick" class="yearpick"></select>
       </h2>
       <div class="tabs">
         <button class="tab on" data-mtab="expenses">Expenses</button>
@@ -418,7 +432,6 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
       <h2>
         <span>Year-end totals</span>
         <span class="spacer"></span>
-        <select id="taxYear" class="yearpick"></select>
         <button class="btn sm" id="btnTaxCsv">Export to spreadsheet</button>
       </h2>
       <div class="card-body" id="taxBody"></div>
@@ -533,12 +546,80 @@ async function refreshSession() {
 
 /* ---------------- api ---------------- */
 
+/* ---------------- the one date range ----------------
+   Every money figure in the CRM is bounded by this. It is remembered in the
+   browser so a refresh never loses it, AND written to crm_settings so it
+   follows him to another device. Nothing re-derives a period of its own. */
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const validMonth = (v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || ''));
+const thisYearRange = () => {
+  const y = new Date().getFullYear();
+  return { from: `${y}-01`, to: `${y}-12` };
+};
+
+let range = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem('crmRange') || 'null');
+    if (raw && validMonth(raw.from) && validMonth(raw.to)) return raw;
+  } catch { /* private window, or nothing stored yet */ }
+  return thisYearRange();
+})();
+
+const monthLabel = (m) => {
+  if (!validMonth(m)) return m;
+  const [y, mm] = m.split('-');
+  return `${MONTHS[Number(mm) - 1]} ${y}`;
+};
+// "2026" when the range is exactly one calendar year, because that is what a
+// tax figure is called; otherwise the two ends spelled out.
+const rangeLabel = () => {
+  const [fy, fm] = range.from.split('-');
+  const [ty, tm] = range.to.split('-');
+  if (fy === ty && fm === '01' && tm === '12') return fy;
+  if (range.from === range.to) return monthLabel(range.from);
+  return `${monthLabel(range.from)} – ${monthLabel(range.to)}`;
+};
+
+function paintRangeInputs() {
+  if ($('rngFrom')) $('rngFrom').value = range.from;
+  if ($('rngTo')) $('rngTo').value = range.to;
+}
+
+function rememberRange() {
+  try { localStorage.setItem('crmRange', JSON.stringify(range)); } catch { /* ignore */ }
+}
+
+// Re-fetch whatever is on screen. Cached page data belongs to the old range,
+// so it is dropped rather than left to render a stale total.
+async function applyRange({ persist = true } = {}) {
+  rememberRange();
+  paintRangeInputs();
+  moneyData = null; taxData = null; marginData = null;
+  const view = currentView();
+  try {
+    await reload();
+    if (view === 'money') await loadMoney();
+    if (view === 'margins') await loadMargins();
+    if (view === 'tax') await loadTax();
+  } catch (e) { toast(e.message, true); }
+  // A read-only login cannot write settings; that is fine, the browser copy
+  // still holds. Never let a failed save block the figures on screen.
+  if (persist && !state?.readOnly) {
+    api('set_setting', { key: 'range_from', value: range.from }).catch(() => {});
+    api('set_setting', { key: 'range_to', value: range.to }).catch(() => {});
+  }
+}
+
 async function api(action, payload = {}, isRetry) {
   if (!session?.access_token) { showLogin(); throw new Error('Not signed in.'); }
   const res = await fetch(API, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` },
-    body: JSON.stringify({ action, ...payload }),
+    // The range rides on EVERY request, so no screen can be looking at a
+    // different period from the one in the top bar.
+    body: JSON.stringify({ action, from: range.from, to: range.to, ...payload }),
   });
   if ((res.status === 401 || res.status === 403) && !isRetry) {
     if (await refreshSession()) return api(action, payload, true);
@@ -567,12 +648,34 @@ function showLogin(message) {
 async function showApp() {
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');
+  let place = null;
+  try { place = JSON.parse(localStorage.getItem('crmPlace') || 'null'); } catch { /* ignore */ }
+  // The client to reopen has to be set before reload(), which is what fetches
+  // and renders the detail panel.
+  if (place?.clientId) selectedId = place.clientId;
   await reload();
+  if (place?.view && place.view !== 'clients') await showView(place.view, { remember: false });
 }
+
+let rangeSynced = false;
 
 async function reload() {
   const data = await api('bootstrap');
   state = data;
+  // First load on this device: the range saved on the account wins over the
+  // default, and we fetch once more with it rather than show a wrong period.
+  if (!rangeSynced) {
+    rangeSynced = true;
+    const sf = data.settings?.range_from;
+    const st = data.settings?.range_to;
+    if (validMonth(sf) && validMonth(st) && (sf !== range.from || st !== range.to)) {
+      range = { from: sf, to: st };
+      rememberRange();
+      paintRangeInputs();
+      return reload();
+    }
+  }
+  paintRangeInputs();
   $('whoami').textContent = data.readOnly ? `${data.user} · read-only` : data.user;
   if (data.readOnly) { applyReadOnly(); return; }
   if (!data.stripeConfigured) $('btnSync').title = 'STRIPE_SECRET_KEY is not set in Netlify yet.';
@@ -606,8 +709,16 @@ function renderStats() {
   const now = new Date();
   const monthsToBill = 11 - now.getMonth();          // Oct, Nov, Dec = 3
   const projectedEoy = collected + outstanding + mrr * monthsToBill;
-  const eoyBasis = `${money(collected)} collected + ${money(outstanding)} `
-    + `outstanding + ${monthsToBill} mo x ${money(mrr)}`;
+  // The projection only means anything while "collected" covers this calendar
+  // year. Narrow the range to a quarter and the same arithmetic would read as
+  // a year-end forecast built from three months of income, so it says so
+  // instead of printing a number that is wrong.
+  const thisY = String(now.getFullYear());
+  const coversThisYear = range.from === `${thisY}-01` && range.to >= `${thisY}-12`;
+  const eoyBasis = coversThisYear
+    ? `${money(collected)} collected + ${money(outstanding)} `
+      + `outstanding + ${monthsToBill} mo x ${money(mrr)}`
+    : `Set the range to all of ${thisY} to project the year end.`;
 
   // Pipeline value is the MRR already attached to clients that have not closed.
   const pipelineValue = cs
@@ -615,8 +726,8 @@ function renderStats() {
     .reduce((s, c) => s + (c.mrr_cents || 0), 0);
 
   $('stats').innerHTML = [
-    ['Collected to date', money(collected), 'accent', ''],
-    ['Projected EOY', money(projectedEoy), 'accent', eoyBasis],
+    [`Collected, ${rangeLabel()}`, money(collected), 'accent', ''],
+    ['Projected EOY', coversThisYear ? money(projectedEoy) : '—', 'accent', eoyBasis],
     ['Monthly recurring', money(mrr), '', ''],
     ['Pipeline value', money(pipelineValue), pipelineValue ? 'accent' : '', ''],
     ['Active clients', active.length, '', ''],
@@ -681,6 +792,7 @@ const TERMS = ['', '1-year', '3-year', 'hero', 'one-time'];
 
 async function openClient(id) {
   selectedId = id;
+  rememberPlace();
   renderList();
   $('detail').innerHTML = '<div class="empty">Loading…</div>';
   detailData = await api('client', { id });
@@ -783,12 +895,12 @@ function renderTab() {
     b.innerHTML = `
       <div class="stats" style="margin-bottom:16px">
         <div class="stat accent"><b>${esc(money(c.mrr_cents))}</b><small>Monthly recurring</small></div>
-        <div class="stat"><b>${esc(money(paid))}</b><small>Collected all time</small></div>
+        <div class="stat"><b>${esc(money(paid))}</b><small>Collected, ${esc(rangeLabel())}</small></div>
         <div class="stat ${owed ? 'accent' : ''}"><b>${esc(money(owed))}</b><small>Outstanding</small></div>
       </div>
 
-      <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px">Lifetime margin${
-        r.firstPaymentAt ? ` — since ${esc(date(r.firstPaymentAt))}` : ''}</h3>
+      <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px">Margin, ${esc(rangeLabel())}${
+        r.firstPaymentAt ? ` — first payment ${esc(date(r.firstPaymentAt))}` : ''}</h3>
       <div class="stats" style="margin-bottom:16px">
         <div class="stat"><b>${esc(money(r.revenueCents))}</b><small>Revenue they paid</small></div>
         <div class="stat"><b>${esc(money(r.feeCents))}</b><small>Processing fees</small></div>
@@ -1092,7 +1204,6 @@ const CATEGORIES = [
 const PAY_METHODS = ['', 'Card', 'ACH', 'Check', 'Cash'];
 
 let moneyTab = 'expenses';
-let moneyYear = new Date().getFullYear();
 let moneyData = null;
 
 function readBase64(file) {
@@ -1124,21 +1235,9 @@ const irsRateFor = (iso) =>
 
 async function loadMoney() {
   $('moneyBody').innerHTML = '<div class="empty">Loading…</div>';
-  moneyData = await api('money', { year: moneyYear });
-  renderYearPicker();
+  moneyData = await api('money');
   renderMoneyStats();
   renderMoney();
-}
-
-function renderYearPicker() {
-  const now = new Date().getFullYear();
-  const earliest = moneyData.earliestExpense
-    ? Number(moneyData.earliestExpense.slice(0, 4)) : now;
-  const years = [];
-  for (let y = now; y >= Math.min(earliest, now); y--) years.push(y);
-  if (!years.includes(moneyYear)) years.push(moneyYear);
-  $('yearPick').innerHTML = years.sort((a, b) => b - a)
-    .map((y) => `<option value="${y}" ${y === moneyYear ? 'selected' : ''}>${y}</option>`).join('');
 }
 
 const mileageAmount = (t) => Math.round(Number(t.miles) * Number(t.rate_cents));
@@ -1166,11 +1265,11 @@ function renderMoneyStats() {
   // Exact cents here — these are tax figures, and a rounded tile that disagrees
   // with the table's own total is worse than useless.
   $('moneyStats').innerHTML = [
-    [`Expenses ${moneyYear}`, money(spent), 'accent'],
+    [`Expenses, ${rangeLabel()}`, money(spent), 'accent'],
     ['Miles driven', miles.toLocaleString('en-US', { maximumFractionDigits: 1 }), ''],
     ['Mileage value', money(mileageValue), 'accent'],
     ['Deductible total', money(spent + mileageValue), ''],
-    [`Processing fees ${moneyYear}`, money(feesPaid), feesPaid ? 'accent' : ''],
+    [`Processing fees, ${rangeLabel()}`, money(feesPaid), feesPaid ? 'accent' : ''],
     ['Billable, unreimbursed', money(owed), owed ? 'accent' : ''],
     // Stripe processing fees are synced straight from the Stripe API and a fee is a
     // deduction inside a payout, not a purchase — Stripe never issues a receipt for
@@ -1184,16 +1283,10 @@ function renderMoneyStats() {
 /* ---------------- year-end totals (the accountant's screen) ---------------- */
 
 let taxData = null;
-let taxYear = new Date().getFullYear();
 
 async function loadTax() {
   $('taxBody').innerHTML = '<div class="empty">Loading…</div>';
-  taxData = await api('taxyear', { year: taxYear });
-  const first = taxData.earliestExpense ? Number(taxData.earliestExpense.slice(0, 4)) : taxYear;
-  const years = [];
-  for (let y = new Date().getFullYear(); y >= Math.min(first, taxYear); y -= 1) years.push(y);
-  $('taxYear').innerHTML = years.map((y) =>
-    `<option value="${y}" ${y === taxYear ? 'selected' : ''}>${y}</option>`).join('');
+  taxData = await api('taxyear');
   renderTax();
 }
 
@@ -1202,7 +1295,7 @@ function renderTax() {
   const r = t.receipts;
 
   $('taxStats').innerHTML = [
-    [`Revenue collected ${t.year}`, money(t.revenueCents), 'accent'],
+    [`Revenue collected, ${rangeLabel()}`, money(t.revenueCents), 'accent'],
     ['Deductible total', money(t.deductibleCents), 'accent'],
     ['Expenses', money(t.expenseCents), ''],
     ['Mileage value', money(t.mileage.valueCents), ''],
@@ -1280,7 +1373,8 @@ function taxCsv() {
   const d = (cents) => ((cents || 0) / 100).toFixed(2);
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [
-    [`AInovations CRM — year-end totals ${t.year}`],
+    [`AInovations CRM — totals for ${rangeLabel()}`],
+    [`Range`, `${range.from} to ${range.to}`],
     [],
     ['Summary'],
     ['Revenue collected', d(t.revenueCents)],
@@ -1305,29 +1399,32 @@ function taxCsv() {
   const url = URL.createObjectURL(new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `ainovations-year-end-${t.year}.csv`;
+  a.download = `ainovations-totals-${range.from}-to-${range.to}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 $('btnTaxCsv').addEventListener('click', taxCsv);
-$('taxYear').addEventListener('change', async () => {
-  taxYear = Number($('taxYear').value);
-  await loadTax().catch((e) => toast(e.message, true));
-});
 
 /* A read-only session is the accountant's. It sees the year's figures, the
    expense ledger and the margins — never the customer notes or activity log,
    which is why the Clients view and every write control are removed rather
    than merely disabled. */
+let readOnlyApplied = false;
 function applyReadOnly() {
-  document.getElementById('roNote').classList.remove('hidden');
-  document.getElementById('clientTools').remove();
-  document.querySelector('.vbtn[data-view="clients"]').remove();
-  document.getElementById('clientsView').remove();
+  // reload() runs again every time the date range changes, so this has to be
+  // safe to call twice: the second pass must not throw on already-removed
+  // controls, and must not drag the accountant back to Year-end from
+  // whichever screen they were actually reading.
+  if (readOnlyApplied) return;
+  readOnlyApplied = true;
+  document.getElementById('roNote')?.classList.remove('hidden');
+  document.getElementById('clientTools')?.remove();
+  document.querySelector('.vbtn[data-view="clients"]')?.remove();
+  document.getElementById('clientsView')?.remove();
   document.querySelector('.vbtn[data-view="decisions"]')?.remove();
   document.getElementById('decisionsView')?.remove();
-  document.querySelector('.vbtn[data-view="tax"]').click();
+  showView('tax', { remember: false });
 }
 
 /* ---------------- margins ---------------- */
@@ -1346,7 +1443,7 @@ function renderMargins() {
     revenue ? `${Math.round((margin / revenue) * 100)}%` : '—';
 
   $('marginStats').innerHTML = [
-    ['Revenue collected, all clients', money(totals.revenueCents), ''],
+    [`Revenue collected, ${rangeLabel()}`, money(totals.revenueCents), ''],
     ['Processing fees', money(totals.feeCents), ''],
     ['Other client costs', money(totals.costCents), ''],
     ['Margin across all clients', money(totals.marginCents), 'accent'],
@@ -1487,7 +1584,7 @@ function renderExpenses() {
         <td><button class="btn sm ghost" data-editx="${e.id}">Edit</button>
             <button class="btn sm ghost danger" data-delx="${e.id}">Delete</button></td>
       </tr>`).join('')}</tbody>
-      <tfoot><tr><td colspan="5">${rows.length} expense${rows.length === 1 ? '' : 's'} in ${moneyYear}
+      <tfoot><tr><td colspan="5">${rows.length} expense${rows.length === 1 ? '' : 's'} in ${rangeLabel()}
         · ${rows.filter((e) => e.receipt_path).length} of ${rows.length} with a receipt</td>
         <td class="num tot">${esc(money(total))}</td><td colspan="3"></td></tr></tfoot>
     </table>` : '<div class="empty">No expenses logged for this year yet.</div>'}</div>`;
@@ -1676,7 +1773,7 @@ function renderMileage() {
         <td><button class="btn sm ghost" data-editm="${t.id}">Edit</button>
             <button class="btn sm ghost danger" data-delm="${t.id}">Delete</button></td>
       </tr>`).join('')}</tbody>
-      <tfoot><tr><td colspan="4">${rows.length} trip${rows.length === 1 ? '' : 's'} in ${moneyYear}</td>
+      <tfoot><tr><td colspan="4">${rows.length} trip${rows.length === 1 ? '' : 's'} in ${rangeLabel()}</td>
         <td class="num tot">${totalMiles.toFixed(1)}</td><td></td>
         <td class="num tot">${esc(money(totalValue))}</td><td></td></tr></tfoot>
     </table>` : '<div class="empty">No trips logged for this year yet.</div>'}</div>`;
@@ -1926,7 +2023,11 @@ $('loginForm').addEventListener('submit', async (e) => {
   }
 });
 
-$('btnOut').addEventListener('click', () => { selectedId = null; showLogin(); });
+$('btnOut').addEventListener('click', () => {
+  selectedId = null;
+  try { localStorage.removeItem('crmPlace'); } catch { /* ignore */ }
+  showLogin();
+});
 $('btnNew').addEventListener('click', () => newClient().catch((e) => toast(e.message, true)));
 $('btnProspects').addEventListener('click', () => openProspects().catch((e) => toast(e.message, true)));
 $('prospectClose').addEventListener('click', () => $('prospectDlg').close());
@@ -2035,30 +2136,68 @@ function renderDecisions() {
   });
 }
 
-document.querySelectorAll('.vbtn').forEach((b) => b.addEventListener('click', async () => {
-  const view = b.dataset.view;
-  document.querySelectorAll('.vbtn').forEach((x) => x.classList.toggle('on', x === b));
+/* ---------------- which screen you are on ----------------
+   Remembered in the browser, so a refresh puts you back exactly where you
+   were — the same tab, and the same client open on it — instead of throwing
+   you to Clients every time. */
+
+function currentView() {
+  return document.querySelector('.vbtn.on')?.dataset.view || 'clients';
+}
+
+function rememberPlace() {
+  try {
+    localStorage.setItem('crmPlace', JSON.stringify({
+      view: currentView(),
+      clientId: selectedId || null,
+    }));
+  } catch { /* private window */ }
+}
+
+async function showView(view, { remember = true } = {}) {
+  const btn = document.querySelector(`.vbtn[data-view="${view}"]`);
+  // A view the accountant's login has had removed falls back to a real one.
+  if (!btn) return showView('money', { remember });
+  document.querySelectorAll('.vbtn').forEach((x) => x.classList.toggle('on', x === btn));
   if ($('clientsView')) $('clientsView').classList.toggle('hidden', view !== 'clients');
   $('moneyView').classList.toggle('hidden', view !== 'money');
   $('marginsView').classList.toggle('hidden', view !== 'margins');
-  $('taxView').classList.toggle('hidden', view !== 'tax');
-  $('decisionsView').classList.toggle('hidden', view !== 'decisions');
+  if ($('taxView')) $('taxView').classList.toggle('hidden', view !== 'tax');
+  if ($('decisionsView')) $('decisionsView').classList.toggle('hidden', view !== 'decisions');
   if ($('clientTools')) $('clientTools').classList.toggle('hidden', view !== 'clients');
+  if (remember) rememberPlace();
   if (view === 'money') await loadMoney().catch((e) => toast(e.message, true));
   if (view === 'margins') await loadMargins().catch((e) => toast(e.message, true));
   if (view === 'tax') await loadTax().catch((e) => toast(e.message, true));
   if (view === 'decisions') await loadDecisions().catch((e) => toast(e.message, true));
-}));
+}
+
+document.querySelectorAll('.vbtn').forEach((b) =>
+  b.addEventListener('click', () => showView(b.dataset.view)));
+
+/* ---------------- the date range control ---------------- */
+
+function onRangeEdited() {
+  const from = $('rngFrom').value;
+  const to = $('rngTo').value;
+  // A half-typed month fires change events too; ignore until both are real.
+  if (!validMonth(from) || !validMonth(to)) return;
+  // Picked backwards? Read it as a range rather than return nothing.
+  range = from <= to ? { from, to } : { from: to, to: from };
+  applyRange();
+}
+
+$('rngFrom').addEventListener('change', onRangeEdited);
+$('rngTo').addEventListener('change', onRangeEdited);
+$('btnRangeYear').addEventListener('click', () => {
+  range = thisYearRange();
+  applyRange();
+});
 
 document.querySelectorAll('[data-mtab]').forEach((b) => b.addEventListener('click', () => {
   moneyTab = b.dataset.mtab;
   renderMoney();
 }));
-
-$('yearPick').addEventListener('change', async () => {
-  moneyYear = Number($('yearPick').value);
-  await loadMoney().catch((e) => toast(e.message, true));
-});
 
 $('btnDecRefresh').addEventListener('click', () => loadDecisions().catch((e) => toast(e.message, true)));
 
