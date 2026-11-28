@@ -35,10 +35,10 @@ a{color:var(--teal-soft)}
 .rangepick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   padding:4px 8px;border:1px solid var(--border);border-radius:9px;background:var(--bg-deep)}
 .rangepick label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.rangepick input[type=month]{background:var(--bg);color:var(--text);
+.rangepick input[type=date]{background:var(--bg);color:var(--text);
   border:1px solid var(--border);border-radius:7px;padding:4px 6px;font-size:12.5px;
   font-family:inherit;color-scheme:dark}
-.rangepick input[type=month]:focus{outline:2px solid var(--teal-dark);outline-offset:-1px}
+.rangepick input[type=date]:focus{outline:2px solid var(--teal-dark);outline-offset:-1px}
 @media (max-width:860px){.rangepick{width:100%;order:9}}
 .who{color:var(--muted);font-size:13px}
 
@@ -351,9 +351,9 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
     <div class="spacer"></div>
     <div class="rangepick" id="rangePick">
       <label for="rngFrom">From</label>
-      <input type="month" id="rngFrom">
+      <input type="date" id="rngFrom">
       <label for="rngTo">To</label>
-      <input type="month" id="rngTo">
+      <input type="date" id="rngTo">
       <button class="btn sm ghost" id="btnRangeYear" title="Set the range to the whole of this calendar year">This year</button>
     </div>
     <span id="clientTools">
@@ -553,33 +553,51 @@ async function refreshSession() {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const validMonth = (v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || ''));
+const DAY_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+const validDay = (v) => DAY_RE.test(String(v || ''));
+
+// A range saved before the picker gained days is still readable: the start
+// widens to the 1st, the end to that month's last day.
+const asDay = (v, end) => {
+  const raw = String(v || '');
+  if (DAY_RE.test(raw)) return raw;
+  if (MONTH_RE.test(raw)) {
+    if (!end) return `${raw}-01`;
+    const [y, m] = raw.split('-').map(Number);
+    return `${raw}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`;
+  }
+  return null;
+};
+
 const thisYearRange = () => {
   const y = new Date().getFullYear();
-  return { from: `${y}-01`, to: `${y}-12` };
+  return { from: `${y}-01-01`, to: `${y}-12-31` };
 };
 
 let range = (() => {
   try {
     const raw = JSON.parse(localStorage.getItem('crmRange') || 'null');
-    if (raw && validMonth(raw.from) && validMonth(raw.to)) return raw;
+    const from = asDay(raw?.from, false);
+    const to = asDay(raw?.to, true);
+    if (from && to) return { from, to };
   } catch { /* private window, or nothing stored yet */ }
   return thisYearRange();
 })();
 
-const monthLabel = (m) => {
-  if (!validMonth(m)) return m;
-  const [y, mm] = m.split('-');
-  return `${MONTHS[Number(mm) - 1]} ${y}`;
+const dayLabel = (d) => {
+  if (!validDay(d)) return d;
+  const [y, m, dd] = d.split('-');
+  return `${MONTHS[Number(m) - 1]} ${Number(dd)}, ${y}`;
 };
 // "2026" when the range is exactly one calendar year, because that is what a
-// tax figure is called; otherwise the two ends spelled out.
+// tax figure is called; otherwise both dates spelled out to the day.
 const rangeLabel = () => {
-  const [fy, fm] = range.from.split('-');
-  const [ty, tm] = range.to.split('-');
-  if (fy === ty && fm === '01' && tm === '12') return fy;
-  if (range.from === range.to) return monthLabel(range.from);
-  return `${monthLabel(range.from)} – ${monthLabel(range.to)}`;
+  const [fy] = range.from.split('-');
+  const [ty] = range.to.split('-');
+  if (fy === ty && range.from === `${fy}-01-01` && range.to === `${fy}-12-31`) return fy;
+  if (range.from === range.to) return dayLabel(range.from);
+  return `${dayLabel(range.from)} – ${dayLabel(range.to)}`;
 };
 
 function paintRangeInputs() {
@@ -666,9 +684,9 @@ async function reload() {
   // default, and we fetch once more with it rather than show a wrong period.
   if (!rangeSynced) {
     rangeSynced = true;
-    const sf = data.settings?.range_from;
-    const st = data.settings?.range_to;
-    if (validMonth(sf) && validMonth(st) && (sf !== range.from || st !== range.to)) {
+    const sf = asDay(data.settings?.range_from, false);
+    const st = asDay(data.settings?.range_to, true);
+    if (sf && st && (sf !== range.from || st !== range.to)) {
       range = { from: sf, to: st };
       rememberRange();
       paintRangeInputs();
@@ -714,7 +732,7 @@ function renderStats() {
   // a year-end forecast built from three months of income, so it says so
   // instead of printing a number that is wrong.
   const thisY = String(now.getFullYear());
-  const coversThisYear = range.from === `${thisY}-01` && range.to >= `${thisY}-12`;
+  const coversThisYear = range.from === `${thisY}-01-01` && range.to >= `${thisY}-12-31`;
   const eoyBasis = coversThisYear
     ? `${money(collected)} collected + ${money(outstanding)} `
       + `outstanding + ${monthsToBill} mo x ${money(mrr)}`
@@ -2180,8 +2198,8 @@ document.querySelectorAll('.vbtn').forEach((b) =>
 function onRangeEdited() {
   const from = $('rngFrom').value;
   const to = $('rngTo').value;
-  // A half-typed month fires change events too; ignore until both are real.
-  if (!validMonth(from) || !validMonth(to)) return;
+  // A half-typed date fires change events too; ignore until both are real.
+  if (!validDay(from) || !validDay(to)) return;
   // Picked backwards? Read it as a range rather than return nothing.
   range = from <= to ? { from, to } : { from: to, to: from };
   applyRange();

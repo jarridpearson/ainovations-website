@@ -517,27 +517,36 @@ function pickClientFields(input) {
 const money = (cents) => `$${((cents || 0) / 100).toFixed(2)}`;
 
 // ONE date range drives every money figure in the CRM. It arrives as two
-// YYYY-MM strings from the picker in the top bar and is widened to whole days
-// here, so the "to" month is included right through its last day rather than
-// stopping on the 1st. Anything that totals revenue or spend takes its bounds
-// from this and nowhere else, which is what stops two screens disagreeing
-// about the same period. A missing or malformed value falls back to the
-// current calendar year, never to "everything".
+// calendar dates from the picker in the top bar - year, month AND day - and
+// every total takes its bounds from here and nowhere else, which is what
+// stops two screens disagreeing about the same period.
+//
+// A bare YYYY-MM is still accepted so a range saved before the picker gained
+// days keeps working: the start widens to the 1st and the end to that month's
+// last day. A missing or unreadable value falls back to the current calendar
+// year, never to "everything".
+const DAY_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+function asDate(v, end) {
+  const raw = String(v || '');
+  if (DAY_RE.test(raw)) return raw;
+  if (MONTH_RE.test(raw)) {
+    if (!end) return `${raw}-01`;
+    const [y, m] = raw.split('-').map(Number);
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return `${raw}-${String(last).padStart(2, '0')}`;
+  }
+  return null;
+}
+
 function rangeOf(payload = {}) {
-  const ok = (v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || ''));
   const thisYear = new Date().getFullYear();
-  let from = ok(payload.from) ? String(payload.from) : `${thisYear}-01`;
-  let to = ok(payload.to) ? String(payload.to) : `${thisYear}-12`;
+  let from = asDate(payload.from, false) || `${thisYear}-01-01`;
+  let to = asDate(payload.to, true) || `${thisYear}-12-31`;
   // A backwards range would silently return nothing; read it as a range.
   if (from > to) [from, to] = [to, from];
-  const [ty, tm] = to.split('-').map(Number);
-  const lastDay = new Date(Date.UTC(ty, tm, 0)).getUTCDate();
-  return {
-    from,
-    to,
-    fromDate: `${from}-01`,
-    toDate: `${to}-${String(lastDay).padStart(2, '0')}`,
-  };
+  return { from, to, fromDate: from, toDate: to };
 }
 
 async function handleAction(action, payload, user) {
