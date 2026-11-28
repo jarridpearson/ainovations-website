@@ -525,13 +525,14 @@ async function handleAction(action, payload, user) {
       const [clients, openInvoices, paidInvoices, allProspects] = await Promise.all([
         db('crm_clients?select=*&order=created_at.desc'),
         db('crm_invoices?select=stripe_invoice_id,client_id,number,status,amount_due_cents,due_date&status=in.(open,draft,uncollectible)&order=created_at.desc'),
-        // EVERY dollar actually collected, whether or not the payer is still a
-        // client row here. The nine Apr-May 2026 invoices are unlinked because
-        // those subscribers left, not because the money was fake: each one has
-        // a live Stripe processing fee charged against it, which test payments
-        // never get. Filtering them out once made this tile read $432.02 under
-        // the Year-end page, which counts them. One number, counted one way.
-        db('crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&order=paid_at.asc'),
+        // Revenue is money from a client. A paid invoice with no client row is
+        // not income Jarrid received - the Apr-May 2026 batch was live-mode
+        // test billing against his own card, which is why it carries real
+        // Stripe fees and still is not revenue. Those fees stay in expenses,
+        // because Stripe really took them; the "revenue" does not, because he
+        // never collected it. EVERY page that totals revenue applies this same
+        // filter - bootstrap, margins and taxyear - so they cannot disagree.
+        db('crm_invoices?select=client_id,amount_paid_cents,paid_at&amount_paid_cents=gt.0&client_id=not.is.null&order=paid_at.asc'),
         db('prospects?select=id&limit=2000'),
       ]);
       // "Waiting" means not yet pulled into the CRM, so discount the converted ones.
@@ -596,7 +597,7 @@ async function handleAction(action, payload, user) {
     case 'margins': {
       const [clients, paidInvoices, expenses] = await Promise.all([
         db('crm_clients?select=id,client_no,business_name,status,product,mrr_cents&order=business_name.asc'),
-        db('crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0'),
+        db('crm_invoices?select=client_id,amount_paid_cents&amount_paid_cents=gt.0&client_id=not.is.null'),
         db('crm_expenses?select=client_id,category,amount_cents'),
       ]);
       const { revenue, fees, costs } = rollUp(paidInvoices, expenses);
@@ -626,12 +627,6 @@ async function handleAction(action, payload, user) {
       const sum = (rows2, f) => rows2.reduce((a, r) => a + (r[f] || 0), 0);
       const sharedFeeCents = sum(loose.filter((e) => e.category === FEE_CATEGORY), 'amount_cents');
       const sharedCostCents = sum(loose.filter((e) => e.category !== FEE_CATEGORY), 'amount_cents');
-      // Money collected from someone who is no longer a client row. It has no
-      // margin line of its own, but it is real income and has to be in the net,
-      // or this page disagrees with Year-end about what the business took in.
-      const looseRevenueCents = paidInvoices
-        .filter((i) => !i.client_id)
-        .reduce((a, i) => a + (i.amount_paid_cents || 0), 0);
 
       const totals = {
         revenueCents: sum(rows, 'revenueCents'),
@@ -640,10 +635,8 @@ async function handleAction(action, payload, user) {
         marginCents: sum(rows, 'marginCents'),
         sharedFeeCents,
         sharedCostCents,
-        looseRevenueCents,
       };
-      totals.netCents =
-        totals.marginCents + looseRevenueCents - sharedFeeCents - sharedCostCents;
+      totals.netCents = totals.marginCents - sharedFeeCents - sharedCostCents;
 
       return { rows, totals };
     }
@@ -829,7 +822,12 @@ async function handleAction(action, payload, user) {
       const [expenses, mileage, paid, clients, settings, firstExpense] = await Promise.all([
         db(`crm_expenses?select=*&spent_on=gte.${from}&spent_on=lte.${to}&order=spent_on.desc`),
         db(`crm_mileage?select=*&drove_on=gte.${from}&drove_on=lte.${to}&order=drove_on.desc`),
+        // Same rule as bootstrap and margins: money with no client row is not
+        // revenue. Without this filter the Apr-May 2026 live-mode test billing
+        // read as $432.02 of income here while the Clients tab excluded it,
+        // which is how the two pages came to disagree about the same year.
         db(`crm_invoices?select=client_id,number,amount_paid_cents,paid_at&amount_paid_cents=gt.0`
+           + `&client_id=not.is.null`
            + `&paid_at=gte.${from}T00:00:00&paid_at=lte.${to}T23:59:59&order=paid_at.asc`),
         db('crm_clients?select=id,client_no,business_name&order=business_name.asc'),
         db('crm_settings?select=*'),
