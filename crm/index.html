@@ -413,10 +413,18 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
   <div class="wrap hidden" id="decisionsView">
     <div class="card">
       <h2>
-        <span>Waiting on you</span>
+        <span id="decTitle">Waiting on you</span>
         <span class="spacer"></span>
         <button class="btn sm" id="btnDecRefresh">Refresh</button>
       </h2>
+      <!-- A row leaves "Needs attention" the moment it is answered, so what is
+           left in that tab is only what still wants a reply from him. The
+           answered ones are not gone - they sit under Answered until a routine
+           picks the instruction up and the row closes to Handled. -->
+      <div class="tabs" id="decTabs">
+        <button class="tab on" data-dtab="waiting">Needs attention</button>
+        <button class="tab" data-dtab="answered">Answered</button>
+      </div>
       <div class="card-body" id="decWaiting"></div>
     </div>
     <div class="card">
@@ -2084,6 +2092,9 @@ $('fStatus').addEventListener('change', renderList);
 // the answer, acts on it, writes the outcome and marks the row done.
 
 let decisions = { waiting: [], history: [] };
+// Which half of the open rows is on screen: the ones still needing an answer,
+// or the ones already answered and waiting for a routine to act.
+let decTab = 'waiting';
 
 function decWhen(iso) {
   if (!iso) return '';
@@ -2107,7 +2118,26 @@ function renderDecisionBadge() {
 function renderDecisions() {
   renderDecisionBadge();
 
-  const open = decisions.waiting || [];
+  const all = decisions.waiting || [];
+  const needs = all.filter((d) => d.status !== 'answered');
+  const answered = all.filter((d) => d.status === 'answered');
+
+  // The toggle carries both counts, so the tab he is not looking at still
+  // tells him whether anything is sitting in it.
+  document.querySelectorAll('#decTabs .tab').forEach((t) => {
+    const ans = t.dataset.dtab === 'answered';
+    const count = ans ? answered.length : needs.length;
+    t.textContent = (ans ? 'Answered' : 'Needs attention') + (count ? ` (${count})` : '');
+    t.classList.toggle('on', t.dataset.dtab === decTab);
+  });
+  const decTitle = $('decTitle');
+  if (decTitle) {
+    decTitle.textContent = decTab === 'answered'
+      ? 'Answered — waiting for the next run'
+      : 'Waiting on you';
+  }
+
+  const open = decTab === 'answered' ? answered : needs;
   $('decWaiting').innerHTML = open.length ? open.map((d) => `
     <div class="dec" data-dec="${esc(d.id)}">
       <h3>${esc(d.question)}</h3>
@@ -2122,7 +2152,9 @@ function renderDecisions() {
         ${d.answered_at ? `<span class="answered">Answered ${decWhen(d.answered_at)}</span>` : ''}
       </div>
     </div>
-  `).join('') : '<p class="muted">Nothing is waiting on you.</p>';
+  `).join('') : (decTab === 'answered'
+    ? '<p class="muted">Nothing answered is waiting for a routine to pick it up.</p>'
+    : '<p class="muted">Nothing is waiting on you.</p>');
 
   const hist = decisions.history || [];
   $('decHistory').innerHTML = hist.length ? hist.map((d) => `
@@ -2218,6 +2250,9 @@ document.querySelectorAll('[data-mtab]').forEach((b) => b.addEventListener('clic
 }));
 
 $('btnDecRefresh').addEventListener('click', () => loadDecisions().catch((e) => toast(e.message, true)));
+document.querySelectorAll('#decTabs .tab').forEach((t) => {
+  t.addEventListener('click', () => { decTab = t.dataset.dtab; renderDecisions(); });
+});
 
 window.addEventListener('unhandledrejection', (e) => {
   if (e.reason?.message) toast(e.reason.message, true);
