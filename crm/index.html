@@ -217,7 +217,10 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
 .dec .meta{font-size:12px;opacity:.7;margin-bottom:8px}
 .dec pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,monospace;
   background:var(--bg-deep);border:1px solid var(--border);border-radius:8px;padding:10px;margin:0 0 10px;max-height:260px;overflow:auto}
-.dec textarea{width:100%;min-height:84px;box-sizing:border-box}
+.dec textarea{width:100%;min-height:84px;box-sizing:border-box;resize:vertical;
+  background:var(--bg-deep);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;font-size:13.5px}
+.dec textarea:focus{outline:2px solid var(--teal-dark);outline-offset:-1px}
 .dec .answered{font-size:12px;opacity:.8;margin-top:8px}
 .dec .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--border)}
 .dec .pill.waiting{background:#5a2222;color:#ffd9d9;border-color:#7a3030}
