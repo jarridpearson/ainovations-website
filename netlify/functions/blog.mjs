@@ -197,7 +197,7 @@ const editorNode = {
   url: `${SITE}/author/jarrid-pearson`
 };
 
-const DISCLOSURE = `      <p class="byline">Written with AI assistance and reviewed by <a href="/author/jarrid-pearson">Jarrid Pearson</a>, owner of AInovations LLC, who is accountable for what is published here. Spot something wrong? Email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>`;
+const DISCLOSURE = `      <p class="byline">Written with AI assistance. Every piece here is reviewed and approved before publication by <a href="/author/jarrid-pearson">Jarrid Pearson</a>, owner of AInovations LLC, who is accountable for what appears on this site. Spot something wrong? Email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>`;
 
 const publisherNode = {
   '@type': 'Organization',
