@@ -467,8 +467,6 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
 
 const money = (cents) => cents == null ? '—'
   : '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const money0 = (cents) => cents == null ? '—'
-  : '$' + Math.round(cents / 100).toLocaleString('en-US');
 // A bare YYYY-MM-DD parses as UTC midnight, which renders as the previous day
 // anywhere west of Greenwich. Build those as local dates instead.
 const date = (iso) => {
@@ -608,8 +606,8 @@ function renderStats() {
   const now = new Date();
   const monthsToBill = 11 - now.getMonth();          // Oct, Nov, Dec = 3
   const projectedEoy = collected + outstanding + mrr * monthsToBill;
-  const eoyBasis = `$${(collected / 100).toFixed(0)} collected + $${(outstanding / 100).toFixed(0)} `
-    + `outstanding + ${monthsToBill} mo x $${(mrr / 100).toFixed(0)}`;
+  const eoyBasis = `${money(collected)} collected + ${money(outstanding)} `
+    + `outstanding + ${monthsToBill} mo x ${money(mrr)}`;
 
   // Pipeline value is the MRR already attached to clients that have not closed.
   const pipelineValue = cs
@@ -617,13 +615,13 @@ function renderStats() {
     .reduce((s, c) => s + (c.mrr_cents || 0), 0);
 
   $('stats').innerHTML = [
-    ['Collected to date', money0(collected), 'accent', ''],
-    ['Projected EOY', money0(projectedEoy), 'accent', eoyBasis],
-    ['Monthly recurring', money0(mrr), '', ''],
-    ['Pipeline value', money0(pipelineValue), pipelineValue ? 'accent' : '', ''],
+    ['Collected to date', money(collected), 'accent', ''],
+    ['Projected EOY', money(projectedEoy), 'accent', eoyBasis],
+    ['Monthly recurring', money(mrr), '', ''],
+    ['Pipeline value', money(pipelineValue), pipelineValue ? 'accent' : '', ''],
     ['Active clients', active.length, '', ''],
     ['In pipeline', pipeline, '', ''],
-    ['Outstanding', money0(outstanding), outstanding > 0 ? 'accent' : '', ''],
+    ['Outstanding', money(outstanding), outstanding > 0 ? 'accent' : '', ''],
     ['Actions due', due, due ? 'click' : '', ''],
     ['Prospects waiting', state.prospectCount, '', ''],
   ].map(([label, value, cls, hint]) =>
@@ -667,7 +665,7 @@ function renderList() {
       <div class="sub">
         <span class="pill ${esc(c.status)}">${esc(c.status)}</span>
         ${c.town ? `<span>${esc(c.town)}${c.state ? ', ' + esc(c.state) : ''}</span>` : ''}
-        ${c.mrr_cents ? `<span class="money">${esc(money0(c.mrr_cents))}/mo</span>` : ''}
+        ${c.mrr_cents ? `<span class="money">${esc(money(c.mrr_cents))}/mo</span>` : ''}
         ${c.plan ? `<span>${esc(c.plan)}</span>` : ''}
       </div>
     </button>`).join('');
@@ -784,9 +782,9 @@ function renderTab() {
 
     b.innerHTML = `
       <div class="stats" style="margin-bottom:16px">
-        <div class="stat accent"><b>${esc(money0(c.mrr_cents))}</b><small>Monthly recurring</small></div>
-        <div class="stat"><b>${esc(money0(paid))}</b><small>Collected all time</small></div>
-        <div class="stat ${owed ? 'accent' : ''}"><b>${esc(money0(owed))}</b><small>Outstanding</small></div>
+        <div class="stat accent"><b>${esc(money(c.mrr_cents))}</b><small>Monthly recurring</small></div>
+        <div class="stat"><b>${esc(money(paid))}</b><small>Collected all time</small></div>
+        <div class="stat ${owed ? 'accent' : ''}"><b>${esc(money(owed))}</b><small>Outstanding</small></div>
       </div>
 
       <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px">Lifetime margin${
