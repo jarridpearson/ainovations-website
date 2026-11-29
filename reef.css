@@ -186,3 +186,8 @@ img{max-width:100%;display:block}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}
 .byline a{color:#72e6df;font-weight:700;text-decoration:none}
 .byline a:hover{text-decoration:underline}
+
+/* Each list item carries its own paragraph so a text extractor reads one item
+   as one paragraph instead of gluing a whole list into a single block. The
+   paragraph fills the item, so it takes no margin of its own. */
+.prose li>p,.article li>p,li>p{margin:0}
