@@ -45,7 +45,7 @@
   .article-meta{color:var(--muted);font-weight:600;font-size:0.9rem;margin:0 0 20px}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
 .related{width:min(1100px,calc(100% - 36px));margin:40px auto 0;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.04)}.related h2{margin:0 0 6px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.related ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.related a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none;font-weight:650;line-height:1.4}.related a:hover{background:rgba(255,255,255,.07)}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,7 +158,7 @@
           <source media="(max-width:640px)" srcset="/diagrams/calibration-four-steps-narrow.svg" width="460" height="738" />
           <img src="/diagrams/calibration-four-steps.svg" width="880" height="371" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Measuring decision calibration in four steps: state your confidence as a percentage when you decide, record the context of what was known at the time, come back and score whether the call worked out, then look for the pattern by category rather than in any single decision." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Four steps. A well-calibrated person says seventy percent and is right roughly seven times in ten.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Four steps. A well-calibrated person says seventy percent and is right roughly seven times in ten.</p></figcaption>
       </figure>
           <h2>Are you overconfident or under-confident?</h2>
           <p>An <strong>overconfident</strong> decision-maker's "sure things" fail more often than the stated confidence implied — overconfident people commit too hard, too early, and get surprised. An <strong>under-confident</strong> one is right more often than they feel, so they hesitate, over-research, and miss good calls waiting for certainty that never comes. Both are calibration errors; they just point in opposite directions.</p>
@@ -195,7 +195,7 @@
   
 <section class="related" aria-label="Related guides">
   <h2>Related guides</h2>
-  <ul><li><a href="/how-to-do-a-monthly-review">How to do a monthly review that reveals real progress</a></li><li><a href="/how-to-do-a-weekly-review">How to do a weekly review that actually improves your decisions</a></li><li><a href="/how-to-keep-a-decision-journal">How to keep a decision journal and learn from your choices</a></li></ul>
+  <ul><li><p><a href="/how-to-do-a-monthly-review">How to do a monthly review that reveals real progress</a></p></li><li><p><a href="/how-to-do-a-weekly-review">How to do a weekly review that actually improves your decisions</a></p></li><li><p><a href="/how-to-keep-a-decision-journal">How to keep a decision journal and learn from your choices</a></p></li></ul>
 </section>
 </main>
 

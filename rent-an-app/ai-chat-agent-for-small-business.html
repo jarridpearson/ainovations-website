@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links[data-open="true"]{display:flex}
   .nav-links a{justify-content:center;min-height:46px}
 }
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Article",
@@ -151,7 +151,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/chat-agent-questions-narrow.svg" width="460" height="511" />
           <img src="/diagrams/chat-agent-questions.svg" width="880" height="275" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="The questions a small business AI chat agent answers constantly: what are your hours, do you service my area, how much is a typical job, and can I book for next week." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Not hard questions — just constant ones.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Not hard questions — just constant ones.</p></figcaption>
       </figure>
       <h2>What the agent actually does</h2>
       <p>An AI chat agent inside your app is trained on <strong>your</strong> business &mdash; your services, hours, pricing, service area, and policies. From there it can:</p>

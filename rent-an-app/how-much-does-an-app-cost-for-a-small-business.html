@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links[data-open="true"]{display:flex}
   .nav-links a{justify-content:center;min-height:46px}
 }
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Article",
@@ -151,7 +151,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/app-cost-routes-narrow.svg" width="460" height="541" />
           <img src="/diagrams/app-cost-routes.svg" width="880" height="352" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Four routes to a small business app and what each really costs: a custom agency build means a large upfront bill then billable maintenance contracts; a freelance developer is cheaper upfront with widely varying quality and upkeep left to you; a DIY app builder has a low monthly cost but you do the work; Rent-an-App is a flat monthly rate with the build and the running included." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">The upkeep column is the one that decides the real cost.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>The upkeep column is the one that decides the real cost.</p></figcaption>
       </figure>
       <h2>The traditional ways to get an app</h2>
       <ul>

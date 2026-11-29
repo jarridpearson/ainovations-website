@@ -45,7 +45,7 @@
   .article-meta{color:var(--muted);font-weight:600;font-size:0.9rem;margin:0 0 20px}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
 .related{width:min(1100px,calc(100% - 36px));margin:40px auto 0;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.04)}.related h2{margin:0 0 6px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.related ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.related a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none;font-weight:650;line-height:1.4}.related a:hover{background:rgba(255,255,255,.07)}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,7 +158,7 @@
           <source media="(max-width:640px)" srcset="/diagrams/check-in-anatomy-narrow.svg" width="460" height="526" />
           <img src="/diagrams/check-in-anatomy.svg" width="880" height="275" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="What makes a client check-in work: keep it short and fixed, run it on data rather than memory, end it in a decision or nothing has happened, and change the ask when silence arrives rather than repeating the same question." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">A status report tells you what happened. A check-in tells you what to do next.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>A status report tells you what happened. A check-in tells you what to do next.</p></figcaption>
       </figure>
           <h2>How long should a client check-in be?</h2>
           <p>Aim for <strong>ten minutes</strong>. A check-in that turns into a meeting gets skipped, and its job isn't to solve everything — it's to surface what's on track, what's slipping, and what needs your attention before the next real session. Short and consistent beats thorough and occasional.</p>
@@ -202,7 +202,7 @@
   
 <section class="related" aria-label="Related guides">
   <h2>Related guides</h2>
-  <ul><li><a href="/how-to-set-and-achieve-quarterly-priorities">How to set quarterly priorities and actually achieve them</a></li><li><a href="/how-to-set-priorities-when-everything-feels-important">How to set priorities when everything feels important</a></li><li><a href="/how-to-turn-priorities-into-measurable-progress">How to turn priorities into measurable progress</a></li></ul>
+  <ul><li><p><a href="/how-to-set-and-achieve-quarterly-priorities">How to set quarterly priorities and actually achieve them</a></p></li><li><p><a href="/how-to-set-priorities-when-everything-feels-important">How to set priorities when everything feels important</a></p></li><li><p><a href="/how-to-turn-priorities-into-measurable-progress">How to turn priorities into measurable progress</a></p></li></ul>
 </section>
 </main>
 

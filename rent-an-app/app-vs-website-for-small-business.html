@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links[data-open="true"]{display:flex}
   .nav-links a{justify-content:center;min-height:46px}
 }
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Article",
@@ -151,7 +151,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/app-vs-website-jobs-narrow.svg" width="460" height="762" />
           <img src="/diagrams/app-vs-website-jobs.svg" width="880" height="234" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="A website wins strangers searching for you, is found through Google and acts as the front door for new customers; an app keeps the customers you already have, lives on a home screen and carries push notifications and a rewards balance." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Two different jobs. Most small businesses want both.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Two different jobs. Most small businesses want both.</p></figcaption>
       </figure>
       <h2>What a website does best</h2>
       <p>Your website is your front door for <strong>strangers</strong>: people searching for what you do, comparing options, checking your hours. It&rsquo;s where SEO happens and where first impressions are made.</p>

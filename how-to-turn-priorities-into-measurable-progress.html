@@ -389,7 +389,7 @@ h1 {
 }
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
 .related{width:min(1100px,calc(100% - 36px));margin:40px auto 0;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.04)}.related h2{margin:0 0 6px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.related ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.related a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none;font-weight:650;line-height:1.4}.related a:hover{background:rgba(255,255,255,.07)}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 
 <script type="application/ld+json">
 {
@@ -681,7 +681,7 @@ h1 {
               <source media="(max-width:640px)" srcset="/diagrams/priorities-to-progress-narrow.svg" width="460" height="914" />
               <img src="/diagrams/priorities-to-progress.svg" width="880" height="371" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Five steps from priority to progress: name the priority in one sentence, define the outcome, pick one measure, check it weekly, then adjust the plan rather than the measure." />
             </picture>
-            <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Five steps from a stated priority to a number you can read every week.</figcaption>
+            <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Five steps from a stated priority to a number you can read every week.</p></figcaption>
           </figure>
 
           <h2 id="framework">A simple priority-to-progress framework</h2>
@@ -700,7 +700,7 @@ h1 {
 
         </article>
 
-        <aside class="sidebar" aria-label="Article contents">
+        <nav class="sidebar" aria-label="Article contents">
           <h2>In this guide</h2>
           <a href="#difference">Priority, goal, and task</a>
           <a href="#define">Define the priority</a>
@@ -714,13 +714,13 @@ h1 {
           <a href="#conflict">Watch priority conflicts</a>
           <a href="#adjust">Adjust the system</a>
           <a href="#framework">Progress framework</a>
-        </aside>
+        </nav>
       </div>
 
       
 <section class="related" aria-label="Related guides">
   <h2>Related guides</h2>
-  <ul><li><a href="/what-is-decision-calibration">What is decision calibration?</a></li><li><a href="/how-to-do-a-monthly-review">How to do a monthly review that reveals real progress</a></li><li><a href="/how-to-do-a-weekly-review">How to do a weekly review that actually improves your decisions</a></li></ul>
+  <ul><li><p><a href="/what-is-decision-calibration">What is decision calibration?</a></p></li><li><p><a href="/how-to-do-a-monthly-review">How to do a monthly review that reveals real progress</a></p></li><li><p><a href="/how-to-do-a-weekly-review">How to do a weekly review that actually improves your decisions</a></p></li></ul>
 </section>
 <section class="final-cta">
         <h2>Connect what matters to evidence you can actually review.</h2>

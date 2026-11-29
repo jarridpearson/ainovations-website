@@ -192,7 +192,7 @@ img{max-width:100%;display:block}
   .nav-links[data-open="true"]{display:flex}
   .nav-links a{justify-content:center;min-height:46px}
 }
-.faq .a>p{margin:0}.faq .a>p+p{margin-top:12px}.inc-card li>p,.tier li>p{margin:0;line-height:inherit}</style>
+.inc-card li>p,.tier /* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -472,11 +472,11 @@ img{max-width:100%;display:block}
       </div>
       <div class="cmp">
         <table>
-          <tr><th>How they order</th><th>What happens</th><th class="us">Points</th></tr>
-          <tr><td>Order through your app using your Toast online ordering</td><td>Points hit their phone within a couple of minutes. Nobody lifts a finger.</td><td class="us">Every dollar. You set the rate.</td></tr>
-          <tr><td>Dine in</td><td>Walk in, tap once. Or scan the card on the table.</td><td class="us">Every visit</td></tr>
-          <tr><td>Order at the counter</td><td>Same tap.</td><td class="us">Every visit</td></tr>
-          <tr><td>DoorDash, Uber Eats, Grubhub</td><td>Nothing.</td><td class="us">Zero. <span class="dim">On purpose.</span></td></tr>
+          <tr><th><p>How they order</p></th><th><p>What happens</p></th><th class="us"><p>Points</p></th></tr>
+          <tr><td><p>Order through your app using your Toast online ordering</p></td><td><p>Points hit their phone within a couple of minutes. Nobody lifts a finger.</p></td><td class="us"><p>Every dollar. You set the rate.</p></td></tr>
+          <tr><td><p>Dine in</p></td><td><p>Walk in, tap once. Or scan the card on the table.</p></td><td class="us"><p>Every visit</p></td></tr>
+          <tr><td><p>Order at the counter</p></td><td><p>Same tap.</p></td><td class="us"><p>Every visit</p></td></tr>
+          <tr><td><p>DoorDash, Uber Eats, Grubhub</p></td><td><p>Nothing.</p></td><td class="us"><p>Zero. <span class="dim">On purpose.</span></p></td></tr>
         </table>
       </div>
 
@@ -562,7 +562,7 @@ img{max-width:100%;display:block}
           <ul>
             <li><p>Your story. The chef, the crew, the farm you buy from, how long you've been on that corner.</p></li>
             <li><p>A wall of regulars. Member since, favorite dish. Only if they want to be on it.</p></li>
-            <li>Their loyalty card sits in Apple or Google Wallet — your name on their phone without opening anything.</li>
+            <li><p>Their loyalty card sits in Apple or Google Wallet — your name on their phone without opening anything.</p></li>
             <li><p>Guests can thank a server by name. The server sees it. That's how you keep the good ones.</p></li>
             <li><p>Ask the menu a question. "Something spicy, under fifteen bucks, for six people?" It answers like a server who knows it.</p></li>
             <li><p>One big Order button. Nobody ever wonders where to order.</p></li>
@@ -572,10 +572,10 @@ img{max-width:100%;display:block}
           <h3>What you own outright <span class="tag gold">YOURS, NOT OURS</span></h3>
           <ul>
             <li><p>The App Store and Google Play listing. It&rsquo;s under your name, not ours &mdash; with the reviews and the downloads.</p></li>
-            <li>Your Stripe account and every dollar in it.</li>
+            <li><p>Your Stripe account and every dollar in it.</p></li>
             <li><p>Your list of regulars. Take it with you anytime, including the day you leave us.</p></li>
             <li><p>That read-only look at your Toast. You can take it back anytime.</p></li>
-            <li>Your menu, your photos, your brand, your perks.</li>
+            <li><p>Your menu, your photos, your brand, your perks.</p></li>
           </ul>
           <p class="note">AInovations builds and operates the app and its platform &mdash; that is what keeps the monthly rate where it is. Everything above is yours and stays yours. The delivery apps own your customers; we don&rsquo;t, and we never will. If you want a different arrangement, reach out and we&rsquo;ll talk.</p>
         </div>
@@ -591,15 +591,15 @@ img{max-width:100%;display:block}
       </div>
       <div class="cmp">
         <table>
-          <tr><th></th><th>Toast's branded app</th><th class="us">Your app, by AInovations</th></tr>
-          <tr><td>What it is</td><td>A template. Their screens, your logo and colors.</td><td class="us">Your app. Your pages, your features, your look.</td></tr>
-          <tr><td>Monthly</td><td>Part of their Digital Storefront suite, with text marketing priced on top — check your Toast Shop</td><td class="us">From $100 — with a person running it</td></tr>
-          <tr><td>Loyalty</td><td>Points per dollar</td><td class="us">VIP tiers, a secret menu, streaks, a card in their Wallet</td></tr>
-          <tr><td>Alerts</td><td>Emails and texts</td><td class="us">Weather, game day, nearby, we-miss-you — on their own</td></tr>
-          <tr><td>Memberships, tickets, merch</td><td>No</td><td class="us">Yes, on Members and Group. Your Stripe, every dollar yours.</td></tr>
-          <tr><td>Your regulars' names</td><td>In Toast</td><td class="us">In your app, yours to keep</td></tr>
-          <tr><td>Ordering</td><td>Your Toast ordering, in their template</td><td class="us">Your Toast ordering, in your app</td></tr>
-          <tr><td>Somebody running it</td><td>No</td><td class="us">Yes. That's the job.</td></tr>
+          <tr><th></th><th><p>Toast's branded app</p></th><th class="us"><p>Your app, by AInovations</p></th></tr>
+          <tr><td><p>What it is</p></td><td><p>A template. Their screens, your logo and colors.</p></td><td class="us"><p>Your app. Your pages, your features, your look.</p></td></tr>
+          <tr><td><p>Monthly</p></td><td><p>Part of their Digital Storefront suite, with text marketing priced on top — check your Toast Shop</p></td><td class="us"><p>From $100 — with a person running it</p></td></tr>
+          <tr><td><p>Loyalty</p></td><td><p>Points per dollar</p></td><td class="us"><p>VIP tiers, a secret menu, streaks, a card in their Wallet</p></td></tr>
+          <tr><td><p>Alerts</p></td><td><p>Emails and texts</p></td><td class="us"><p>Weather, game day, nearby, we-miss-you — on their own</p></td></tr>
+          <tr><td><p>Memberships, tickets, merch</p></td><td><p>No</p></td><td class="us"><p>Yes, on Members and Group. Your Stripe, every dollar yours.</p></td></tr>
+          <tr><td><p>Your regulars' names</p></td><td><p>In Toast</p></td><td class="us"><p>In your app, yours to keep</p></td></tr>
+          <tr><td><p>Ordering</p></td><td><p>Your Toast ordering, in their template</p></td><td class="us"><p>Your Toast ordering, in your app</p></td></tr>
+          <tr><td><p>Somebody running it</p></td><td><p>No</p></td><td class="us"><p>Yes. That's the job.</p></td></tr>
         </table>
       </div>
     </section>
@@ -638,7 +638,7 @@ img{max-width:100%;display:block}
         <source media="(max-width:640px)" srcset="/diagrams/restaurants-three-parts-narrow.svg" width="460" height="514" />
         <img src="/diagrams/restaurants-three-parts.svg" width="880" height="162" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Three parts of the restaurant app: we build the app in the restaurant's own name, Toast stays exactly as it is and the app reads it, and we run the updates and store submissions." />
       </picture>
-      <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Three parts. You handle service; we handle the other two.</figcaption>
+      <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Three parts. You handle service; we handle the other two.</p></figcaption>
     </figure>
 
     <!-- PLANS -->
@@ -657,19 +657,19 @@ img{max-width:100%;display:block}
           <p class="tlist">$100/month on a 1-year agreement</p>
           <p class="tlist"><strong>No setup fee on the 3-year</strong> · $500 setup on the 1-year</p>
           <ul>
-            <li>Your iPhone and Android app, Order button and all</li>
-            <li>Loyalty with VIP tiers, a secret menu, streaks, and rewards</li>
-            <li>A card in their Apple or Google Wallet</li>
-            <li>Alerts for weather, game day, nearby, and we-miss-you</li>
-            <li>Asks after they order in the app or check in — you hear it first, then everyone gets the same Google link</li>
-            <li>A list of regulars that's yours to keep</li>
-            <li>Your story, a wall of regulars, today's special front and center, a menu that answers questions</li>
-            <li>Counter sign, bag cards, website button, and social posts to get the app on phones — you print the paper</li>
-            <li>One report a month</li>
-            <li class="cap">1 location</li>
-            <li class="cap">1,000 texts a month</li>
-            <li class="cap">One campaign a month, written and sent for you</li>
-            <li class="cap">2 hours of our time a month for whatever you want changed</li>
+            <li><p>Your iPhone and Android app, Order button and all</p></li>
+            <li><p>Loyalty with VIP tiers, a secret menu, streaks, and rewards</p></li>
+            <li><p>A card in their Apple or Google Wallet</p></li>
+            <li><p>Alerts for weather, game day, nearby, and we-miss-you</p></li>
+            <li><p>Asks after they order in the app or check in — you hear it first, then everyone gets the same Google link</p></li>
+            <li><p>A list of regulars that's yours to keep</p></li>
+            <li><p>Your story, a wall of regulars, today's special front and center, a menu that answers questions</p></li>
+            <li><p>Counter sign, bag cards, website button, and social posts to get the app on phones — you print the paper</p></li>
+            <li><p>One report a month</p></li>
+            <li class="cap"><p>1 location</p></li>
+            <li class="cap"><p>1,000 texts a month</p></li>
+            <li class="cap"><p>One campaign a month, written and sent for you</p></li>
+            <li class="cap"><p>2 hours of our time a month for whatever you want changed</p></li>
           </ul>
           <div class="tcta"><a href="#inquire" onclick="gtag('event','rest_cta',{placement:'tier_regulars'})">Start with Regulars</a></div>
         </div>
@@ -682,14 +682,14 @@ img{max-width:100%;display:block}
           <p class="tlist">$200/month on a 1-year agreement</p>
           <p class="tlist"><strong>No setup fee on the 3-year</strong> · $500 setup on the 1-year</p>
           <ul>
-            <li>Everything in Regulars</li>
-            <li><strong>Memberships</strong> — monthly money through your own Stripe, for things you hand over at the counter</li>
-            <li><strong>Tickets, pre-orders, merch, party deposits</strong></li>
-            <li>We take nothing from any of it</li>
-            <li class="cap">Up to 2 locations</li>
-            <li class="cap">2,000 texts a month</li>
-            <li class="cap">A campaign every two weeks</li>
-            <li class="cap">2 hours of our time a month</li>
+            <li><p>Everything in Regulars</p></li>
+            <li><p><strong>Memberships</strong> — monthly money through your own Stripe, for things you hand over at the counter</p></li>
+            <li><p><strong>Tickets, pre-orders, merch, party deposits</strong></p></li>
+            <li><p>We take nothing from any of it</p></li>
+            <li class="cap"><p>Up to 2 locations</p></li>
+            <li class="cap"><p>2,000 texts a month</p></li>
+            <li class="cap"><p>A campaign every two weeks</p></li>
+            <li class="cap"><p>2 hours of our time a month</p></li>
           </ul>
           <div class="tcta"><a href="#inquire" onclick="gtag('event','rest_cta',{placement:'tier_members'})">Start with Members</a></div>
         </div>
@@ -701,14 +701,14 @@ img{max-width:100%;display:block}
           <p class="tlist">$300/month on a 1-year agreement</p>
           <p class="tlist"><strong>No setup fee on the 3-year</strong> · $500 setup on the 1-year</p>
           <ul>
-            <li>Everything in Members</li>
-            <li>One app, every location, with the right hours and perks for each</li>
-            <li>Different deals and loyalty rules per location if you want them</li>
-            <li>Your two hours go to the front of the line</li>
-            <li class="cap">Up to 5 locations</li>
-            <li class="cap">5,000 texts a month</li>
-            <li class="cap">A campaign every week</li>
-            <li class="cap">2 hours of our time a month</li>
+            <li><p>Everything in Members</p></li>
+            <li><p>One app, every location, with the right hours and perks for each</p></li>
+            <li><p>Different deals and loyalty rules per location if you want them</p></li>
+            <li><p>Your two hours go to the front of the line</p></li>
+            <li class="cap"><p>Up to 5 locations</p></li>
+            <li class="cap"><p>5,000 texts a month</p></li>
+            <li class="cap"><p>A campaign every week</p></li>
+            <li class="cap"><p>2 hours of our time a month</p></li>
           </ul>
           <div class="tcta"><a href="#inquire" onclick="gtag('event','rest_cta',{placement:'tier_group'})">Start with Group</a></div>
         </div>

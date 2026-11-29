@@ -71,7 +71,7 @@
   .thanks p{margin:0;color:var(--text);line-height:1.6}
   @media(max-width:560px){.xch{grid-template-columns:1fr;gap:2px}.xch .lab{padding-top:9px}}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft,#72e6df);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.truth>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -222,17 +222,17 @@
           <source media="(max-width:640px)" srcset="/diagrams/fish-shop-scorecard-narrow.svg" width="460" height="526" />
           <img src="/diagrams/fish-shop-scorecard.svg" width="880" height="337" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Scorecard of four aquarium shops asked the same questions on the same day: two Petco stops and a PetSmart gave wrong or dangerous answers, and Ack's Exotic Pets in Cicero, New York flagged the hardness problem, gave the correct fix and a two to four week cycle with no upsell." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Four counters, the same four questions, one honest scorecard.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Four counters, the same four questions, one honest scorecard.</p></figcaption>
       </figure>
 
       <h2>Same questions, side by side</h2>
       <table class="ptable">
-        <thead><tr><th>Store</th><th>What we were told</th><th>Verdict</th></tr></thead>
+        <thead><tr><th><p>Store</p></th><th><p>What we were told</p></th><th><p>Verdict</p></th></tr></thead>
         <tbody>
-          <tr><td><strong>Petco</strong> · stop 1</td><td>Didn't know what KH is; Googled our own app's answer</td><td><span class="flag bad">✕ Didn't know</span></td></tr>
-          <tr><td><strong>Petco</strong> · stop 2</td><td>Sold a conditioner for hardness; then "get softer-water fish"</td><td><span class="flag bad">✕ Wrong product</span></td></tr>
-          <tr><td><strong>PetSmart</strong></td><td>"Add fish 24 hours after fresh water"; bacteria "grow when needed"</td><td><span class="flag bad">✕ Dangerous</span></td></tr>
-          <tr><td><strong>Ack's Exotic Pets</strong> · Cicero, NY</td><td>Flagged hardness, correct fix, 2–4 week cycle, no upsell</td><td><span class="flag good">✓ Right call</span></td></tr>
+          <tr><td><p><strong>Petco</strong> · stop 1</p></td><td><p>Didn't know what KH is; Googled our own app's answer</p></td><td><p><span class="flag bad">✕ Didn't know</span></p></td></tr>
+          <tr><td><p><strong>Petco</strong> · stop 2</p></td><td><p>Sold a conditioner for hardness; then "get softer-water fish"</p></td><td><p><span class="flag bad">✕ Wrong product</span></p></td></tr>
+          <tr><td><p><strong>PetSmart</strong></p></td><td><p>"Add fish 24 hours after fresh water"; bacteria "grow when needed"</p></td><td><p><span class="flag bad">✕ Dangerous</span></p></td></tr>
+          <tr><td><p><strong>Ack's Exotic Pets</strong> · Cicero, NY</p></td><td><p>Flagged hardness, correct fix, 2–4 week cycle, no upsell</p></td><td><p><span class="flag good">✓ Right call</span></p></td></tr>
         </tbody>
       </table>
 

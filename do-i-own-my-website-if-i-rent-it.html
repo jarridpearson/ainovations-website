@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links a{justify-content:center;min-height:46px}
 }
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -210,7 +210,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/rented-site-handover-narrow.svg" width="460" height="762" />
           <img src="/diagrams/rented-site-handover.svg" width="880" height="465" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="What leaves with you from a rented website: the domain transferred at the registrar's own cost, your text, images and logos, the DNS records so email keeps working, the form submissions and customer list, and analytics account access. The build and the hosting stay with the provider." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">The handover list, item by item, including the two that stay behind.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>The handover list, item by item, including the two that stay behind.</p></figcaption>
       </figure>
       <h2>What do you keep, no matter what?</h2>
       <ul>

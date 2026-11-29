@@ -286,7 +286,8 @@ a {
   color: var(--dark);
 }
 
-.bullet-list span {
+.bullet-list span,
+.bullet-list li > p {
   color: var(--muted);
   line-height: 1.7;
 }
@@ -503,8 +504,9 @@ a {
     grid-template-columns: 1fr;
   }
 }
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}
 
-/* Each list item carries its own paragraph so a text extractor reads one item
-   as one paragraph instead of gluing a whole list into a single block. The
-   paragraph fills the item, so it takes no margin of its own. */
-.prose li>p,.article li>p,li>p{margin:0}
+/* A bullet-list row keeps a label column and a description column. The
+   description is a paragraph of its own, so it carries the styling the
+   span used to and is not flattened by the wrapper normalisation above. */
+.bullet-list li>p{color:var(--muted)!important;line-height:1.7!important;font-size:inherit!important}

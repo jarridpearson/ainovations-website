@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links a{justify-content:center;min-height:46px}
 }
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,7 +209,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/profile-vs-website-narrow.svg" width="460" height="998" />
           <img src="/diagrams/profile-vs-website.svg" width="880" height="268" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="A Google Business Profile shows hours, phone, directions and photos, carries your reviews and is often the first thing a phone shows, but Google owns the surface and the rules; a website you own explains pricing and service area, shows finished work, keeps pages you control and answers a stranger at eleven at night." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">What each one does. Finish the profile first — the two work together.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>What each one does. Finish the profile first — the two work together.</p></figcaption>
       </figure>
       <h2>What does a Google Business Profile do well?</h2>
       <p>Don't skip the profile — a profile is free and is how you show up on the map. A well-kept profile:</p>

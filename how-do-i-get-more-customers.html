@@ -89,7 +89,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
 }
 .prose table{width:100%;margin:20px 0 0;border-collapse:collapse;font-size:15.5px}.prose th,.prose td{padding:10px 12px;border:1px solid var(--border);text-align:left;color:#cfdfe9;vertical-align:top}.prose th{background:rgba(255,255,255,.06);color:#e9f6fb;font-weight:800}.prose tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.prose blockquote{margin:20px 0 0;padding:16px 18px;border-left:3px solid var(--teal);border-radius:0 14px 14px 0;background:rgba(29,200,198,.07)}.prose blockquote p{margin:10px 0 0}.prose blockquote p:first-child{margin:0}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -219,12 +219,12 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
       <p>Start with your Google Business Profile. It is free, it is what shows up when someone searches "plumber near me," and it is the fastest path from no web presence to a phone that rings. Setup takes an afternoon, and Google's own help documentation walks you through verification and how reviews work: <a href="https://support.google.com/business/" rel="nofollow">Google Business Profile help</a>.</p>
       <h3>The order that works for most owner-run shops</h3>
       <div class="tablewrap"><table>
-      <thead><tr><th>Channel</th><th>Effort to start</th><th>How fast it pays off</th></tr></thead>
+      <thead><tr><th><p>Channel</p></th><th><p>Effort to start</p></th><th><p>How fast it pays off</p></th></tr></thead>
       <tbody>
-      <tr><td>Google Business Profile</td><td>Low</td><td>Days to weeks</td></tr>
-      <tr><td>Facebook page (fixed up)</td><td>Low</td><td>Weeks</td></tr>
-      <tr><td>Asking current customers for referrals</td><td>Low</td><td>Immediate</td></tr>
-      <tr><td>A managed website</td><td>Low (we build it)</td><td>Weeks to months</td></tr>
+      <tr><td><p>Google Business Profile</p></td><td><p>Low</p></td><td><p>Days to weeks</p></td></tr>
+      <tr><td><p>Facebook page (fixed up)</p></td><td><p>Low</p></td><td><p>Weeks</p></td></tr>
+      <tr><td><p>Asking current customers for referrals</p></td><td><p>Low</p></td><td><p>Immediate</p></td></tr>
+      <tr><td><p>A managed website</p></td><td><p>Low (we build it)</p></td><td><p>Weeks to months</p></td></tr>
       </tbody>
       </table></div>
       <p>Referrals cost nothing and close fast, but referrals run out. Google and Facebook keep working after you stop touching them.</p>
@@ -278,7 +278,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/channel-time-to-first-customer-narrow.svg" width="460" height="526" />
           <img src="/diagrams/channel-time-to-first-customer.svg" width="880" height="325" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Timeline comparing how long each channel takes to produce a first customer: referrals within week one, Facebook posts from half a week to four weeks, reviews from week four to week eight, and a new website from week eight to week twelve." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">How long each channel takes before it produces a customer. The slow ones are the ones people quit on.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>How long each channel takes before it produces a customer. The slow ones are the ones people quit on.</p></figcaption>
       </figure>
 
       <h2>How long does it take to see new customers from each channel?</h2>

@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links a{justify-content:center;min-height:46px}
 }
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,7 +209,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/app-worth-building-narrow.svg" width="460" height="777" />
           <img src="/diagrams/app-worth-building.svg" width="880" height="234" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Skip a small business app when a customer deals with you twice a year, when a website already answers the question, or when nobody would keep the icon installed. An app pays for a restaurant somebody visits weekly, a rewards balance worth checking, or a schedule a customer looks at often." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">The install test, which has almost nothing to do with the app itself.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>The install test, which has almost nothing to do with the app itself.</p></figcaption>
       </figure>
       <h2>When do you NOT need an app?</h2>
       <ul>

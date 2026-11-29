@@ -88,7 +88,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
   .nav-links[data-open="true"]{display:flex}
   .nav-links a{justify-content:center;min-height:46px}
 }
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Article",
@@ -151,7 +151,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/rental-model-steps-narrow.svg" width="460" height="738" />
           <img src="/diagrams/rental-model-steps.svg" width="880" height="371" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="How renting an app works: we build the app under your business's own name, you approve it before anything reaches a store, we publish and maintain it through store listings and OS updates, all on one flat monthly rate that includes hosting, updates and support." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Four steps, and one flat monthly rate across all of them.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Four steps, and one flat monthly rate across all of them.</p></figcaption>
       </figure>
       <h2>What the monthly rate covers</h2>
       <p>One flat rate covers the entire life of the app:</p>

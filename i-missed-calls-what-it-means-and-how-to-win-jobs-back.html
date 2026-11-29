@@ -89,7 +89,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
 }
 .prose table{width:100%;margin:20px 0 0;border-collapse:collapse;font-size:15.5px}.prose th,.prose td{padding:10px 12px;border:1px solid var(--border);text-align:left;color:#cfdfe9;vertical-align:top}.prose th{background:rgba(255,255,255,.06);color:#e9f6fb;font-weight:800}.prose tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.prose blockquote{margin:20px 0 0;padding:16px 18px;border-left:3px solid var(--teal);border-radius:0 14px 14px 0;background:rgba(29,200,198,.07)}.prose blockquote p{margin:10px 0 0}.prose blockquote p:first-child{margin:0}
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -249,7 +249,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/missed-call-clock-narrow.svg" width="460" height="738" />
           <img src="/diagrams/missed-call-clock.svg" width="880" height="195" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="How a missed call decays: a callback within five minutes can still win the work, a text within ten minutes beats a callback two hours later, the working rule is a call or text within fifteen minutes, and after an hour the job is usually booked with whoever answered." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">What the clock actually costs you after a missed call.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>What the clock actually costs you after a missed call.</p></figcaption>
       </figure>
 
       <h2>How fast should a business return a missed customer call?</h2>

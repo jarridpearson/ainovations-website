@@ -89,7 +89,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
 }
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
 .lede{margin:18px 0 0;padding:16px 18px;border-left:3px solid var(--teal);border-radius:0 14px 14px 0;background:rgba(29,200,198,.07)}.lede strong{color:#eaf6fa;font-weight:600}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -212,7 +212,7 @@ article.prose{margin-top:22px;padding:clamp(24px,4vw,44px);border:1px solid var(
           <source media="(max-width:640px)" srcset="/diagrams/designer-disappeared-narrow.svg" width="460" height="408" />
           <img src="/diagrams/designer-disappeared.svg" width="880" height="172" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Three things can be held hostage when a web designer disappears, and they are not equally bad: the domain, which is the expensive thing to lose; the hosting account, recoverable with effort; and the build itself, which is the cheap thing to replace." />
         </picture>
-        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">Most people have the order backwards.</figcaption>
+        <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>Most people have the order backwards.</p></figcaption>
       </figure>
       <h2>Three things can be held hostage, and they are not equally bad</h2>
       <ul>

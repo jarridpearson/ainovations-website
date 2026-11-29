@@ -398,7 +398,7 @@ h1 {
 
 .byline{margin:14px 0 0;color:#9ab4c4;font-size:14px;line-height:1.5}.byline a{color:var(--teal-soft);font-weight:700;text-decoration:none}.byline a:hover{text-decoration:underline}
 .related{width:min(1100px,calc(100% - 36px));margin:40px auto 0;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.04)}.related h2{margin:0 0 6px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.related ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.related a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none;font-weight:650;line-height:1.4}.related a:hover{background:rgba(255,255,255,.07)}
-.prose li>p,.article li>p,li>p{margin:0}</style>
+/* A wrapper paragraph inherits its container, so wrapping changes nothing on screen. */li>p,figcaption>p,td>p,th>p,.faq .a>p,.truth>p,div.terms>p,div.redeem>p{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;font:inherit!important;color:inherit!important;text-align:inherit!important;letter-spacing:inherit!important}.faq .a>p+p{margin-top:12px!important}div.terms>p+p{margin-top:8px!important}</style>
 
 <script type="application/ld+json">
 {
@@ -650,7 +650,7 @@ h1 {
               <source media="(max-width:640px)" srcset="/diagrams/decision-loop-narrow.svg" width="460" height="738" />
               <img src="/diagrams/decision-loop.svg" width="880" height="239" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" alt="Four-stage loop: frame the decision, ask AI for analysis of risks, assumptions and alternatives, make the call yourself, then record and review the reasoning, which feeds the next decision." />
             </picture>
-            <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75">The loop in one picture: AI does the analysis, you make the call, and the review is what makes the next decision better.</figcaption>
+            <figcaption style="margin-top:10px;font-size:.88rem;line-height:1.5;opacity:.75"><p>The loop in one picture: AI does the analysis, you make the call, and the review is what makes the next decision better.</p></figcaption>
           </figure>
 
           <h2 id="framework">A practical decision framework</h2>
@@ -669,7 +669,7 @@ h1 {
 
         </article>
 
-        <aside class="sidebar" aria-label="Article contents">
+        <nav class="sidebar" aria-label="Article contents">
           <h2>In this guide</h2>
           <a href="#role">The right role for AI</a>
           <a href="#priorities">Start with priorities</a>
@@ -681,13 +681,13 @@ h1 {
           <a href="#ownership">Own the decision</a>
           <a href="#review">Review the outcome</a>
           <a href="#framework">Decision framework</a>
-        </aside>
+        </nav>
       </div>
 
       
 <section class="related" aria-label="Related guides">
   <h2>Related guides</h2>
-  <ul><li><a href="/how-to-run-effective-client-check-ins">How to run effective client check-ins between sessions</a></li><li><a href="/how-to-set-and-achieve-quarterly-priorities">How to set quarterly priorities and actually achieve them</a></li><li><a href="/how-to-set-priorities-when-everything-feels-important">How to set priorities when everything feels important</a></li></ul>
+  <ul><li><p><a href="/how-to-run-effective-client-check-ins">How to run effective client check-ins between sessions</a></p></li><li><p><a href="/how-to-set-and-achieve-quarterly-priorities">How to set quarterly priorities and actually achieve them</a></p></li><li><p><a href="/how-to-set-priorities-when-everything-feels-important">How to set priorities when everything feels important</a></p></li></ul>
 </section>
 <section class="final-cta">
         <h2>Make decisions that stay connected to what matters most.</h2>
