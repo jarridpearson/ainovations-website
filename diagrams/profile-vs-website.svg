@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<rect x="20.0" y="18" width="414.0" height="212" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="227.0" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#b7cad5">A Google Business Profile</text><circle cx="46.0" cy="81" r="3.4" fill="#b7cad5"/>
+<text x="62.0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Hours, phone, directions, photos</text>
+<circle cx="46.0" cy="115" r="3.4" fill="#b7cad5"/>
+<text x="62.0" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Carries your reviews</text>
+<circle cx="46.0" cy="149" r="3.4" fill="#b7cad5"/>
+<text x="62.0" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Often the first thing a phone shows</text>
+<circle cx="46.0" cy="183" r="3.4" fill="#b7cad5"/>
+<text x="62.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Google owns the surface and the rules</text>
+<rect x="446.0" y="18" width="414.0" height="212" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="653.0" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#5eead4">A website you own</text><circle cx="472.0" cy="81" r="3.4" fill="#5eead4"/>
+<text x="488.0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Explains pricing and service area</text>
+<circle cx="472.0" cy="115" r="3.4" fill="#5eead4"/>
+<text x="488.0" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Shows the work already finished</text>
+<circle cx="472.0" cy="149" r="3.4" fill="#5eead4"/>
+<text x="488.0" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Pages you keep and control</text>
+<circle cx="472.0" cy="183" r="3.4" fill="#5eead4"/>
+<text x="488.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.4" fill="#f5fbff">Answers a stranger at eleven at night</text>
+<text x="440.0" y="254" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">Finish the profile first. The two work together rather than one replacing the other.</text></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 401" width="880" height="401" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<text x="20.0" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#b7cad5">PARAMETER</text>
+<text x="238.4" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#b7cad5">WHAT THE PARAMETER DOES</text>
+<text x="675.2" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#b7cad5">TEST</text>
+<rect x="20" y="38" width="840.0" height="54" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<rect x="20" y="38" width="3.5" height="54" rx="2" fill="#ffd166" fill-opacity="0.9"/>
+<text x="34.0" y="61" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.2" font-weight="700" fill="#f5fbff">Salinity</text>
+<text x="252.4" y="61" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#b7cad5">Swings stress everything in the tank</text>
+<text x="689.2" y="61" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#ffd166">Weekly</text>
+<rect x="20" y="102" width="840.0" height="54" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<rect x="20" y="102" width="3.5" height="54" rx="2" fill="#ffd166" fill-opacity="0.9"/>
+<text x="34.0" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.2" font-weight="700" fill="#f5fbff">Temperature</text>
+<text x="252.4" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#b7cad5">Held boringly consistent</text>
+<text x="689.2" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#ffd166">Daily</text>
+<rect x="20" y="166" width="840.0" height="54" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<rect x="20" y="166" width="3.5" height="54" rx="2" fill="#ffd166" fill-opacity="0.9"/>
+<text x="34.0" y="189" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.2" font-weight="700" fill="#f5fbff">Alkalinity</text>
+<text x="252.4" y="189" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#b7cad5">Moves fastest of the big three</text>
+<text x="689.2" y="189" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#ffd166">2–3× a week</text>
+<rect x="20" y="230" width="840.0" height="54" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<rect x="20" y="230" width="3.5" height="54" rx="2" fill="#ffd166" fill-opacity="0.9"/>
+<text x="34.0" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.2" font-weight="700" fill="#f5fbff">Calcium and magnesium</text>
+<text x="252.4" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#b7cad5">Build coral skeleton alongside alkalinity</text>
+<text x="689.2" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#ffd166">Weekly</text>
+<rect x="20" y="294" width="840.0" height="54" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<rect x="20" y="294" width="3.5" height="54" rx="2" fill="#ffd166" fill-opacity="0.9"/>
+<text x="34.0" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13.2" font-weight="700" fill="#f5fbff">Nitrate and phosphate</text>
+<text x="252.4" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#b7cad5">Low but never zero: coral food</text>
+<text x="689.2" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="12.4" font-weight="400" fill="#ffd166">Weekly</text>
+<text x="440.0" y="389" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">Watch the trend, not one reading. Test again before acting on a surprising number.</text></svg>

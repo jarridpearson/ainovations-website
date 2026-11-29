@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 526" width="460" height="526" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<rect x="20.0" y="22" width="420.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">CHECK 1</text>
+<text x="38.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Search your business name exactly as the name appears on</text>
+<text x="38.0" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">the sign</text>
+<rect x="20.0" y="140" width="420.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">CHECK 2</text>
+<text x="38.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Search what a stranger would type instead</text>
+<rect x="20.0" y="258" width="420.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="284" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">CHECK 3</text>
+<text x="38.0" y="310" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Type site:yourdomain.com to see whether the pages are</text>
+<text x="38.0" y="330" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">indexed at all</text>
+<rect x="20.0" y="376" width="420.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="402" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">CHECK 4</text>
+<text x="38.0" y="428" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Check robots.txt and the Search Console coverage report</text>
+<text x="230.0" y="499" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">Indexed pages mean the problem is ranking. No pages</text>
+<text x="230.0" y="514" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">at all means something is blocking the crawl.</text></svg>

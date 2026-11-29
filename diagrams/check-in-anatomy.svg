@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 275" width="880" height="275" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker></defs>
+<rect x="20.0" y="22" width="411.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">LENGTH</text>
+<text x="38.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Keep the check-in short and fixed</text>
+<rect x="449.0" y="22" width="411.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="467.0" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">EVIDENCE</text>
+<text x="467.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Run on data, not on memory</text>
+<rect x="20.0" y="140" width="411.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="38.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">OUTCOME</text>
+<text x="38.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">End in a decision, or nothing happened</text>
+<rect x="449.0" y="140" width="411.0" height="100" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.20"/>
+<text x="467.0" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="0.9" fill="#5eead4">SILENCE</text>
+<text x="467.0" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="14.2" font-weight="600" fill="#f5fbff">Change the ask when silence arrives</text>
+<text x="440.0" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#b7cad5">A status report tells you what happened. A check-in tells you what to do next.</text></svg>
