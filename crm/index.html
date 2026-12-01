@@ -230,6 +230,7 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
   border-radius:8px;padding:8px 10px;font-size:13.5px}
 .dec textarea:focus{outline:2px solid var(--teal-dark);outline-offset:-1px}
 .dec .answered{font-size:12px;opacity:.8;margin-top:8px}
+.decSectionHead{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
 .dec .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--border)}
 .dec .pill.waiting{background:#5a2222;color:#ffd9d9;border-color:#7a3030}
 .dec .pill.answered{background:#1f3d2b;color:#cdf5dd;border-color:#2f5c41}
@@ -417,19 +418,21 @@ dialog .dlg-foot{padding:12px 16px;border-top:1px solid var(--border);display:fl
         <span class="spacer"></span>
         <button class="btn sm" id="btnDecRefresh">Refresh</button>
       </h2>
-      <!-- A row leaves "Needs attention" the moment it is answered, so what is
-           left in that tab is only what still wants a reply from him. The
-           answered ones are not gone - they sit under Answered until a routine
-           picks the instruction up and the row closes to Handled. -->
+      <!-- "Needs attention" holds ONE thing: rows still waiting on an answer.
+           The moment a row is answered it leaves, and it never comes back -
+           answered rows and handled ones both live under Answered, together.
+           Handled used to sit in its own card below, which put it on screen
+           underneath "Needs attention" and read as though handled work was
+           still outstanding. It is inside the Answered tab now. -->
       <div class="tabs" id="decTabs">
         <button class="tab on" data-dtab="waiting">Needs attention</button>
         <button class="tab" data-dtab="answered">Answered</button>
       </div>
       <div class="card-body" id="decWaiting"></div>
-    </div>
-    <div class="card">
-      <h2><span>Handled</span></h2>
-      <div class="card-body" id="decHistory"></div>
+      <div class="card-body hidden" id="decHistoryWrap">
+        <h3 class="decSectionHead">Handled</h3>
+        <div id="decHistory"></div>
+      </div>
     </div>
   </div>
 
@@ -2119,21 +2122,25 @@ function renderDecisions() {
   renderDecisionBadge();
 
   const all = decisions.waiting || [];
-  const needs = all.filter((d) => d.status !== 'answered');
+  // Needs attention is unanswered work and nothing else. Answered carries both
+  // the answered rows a routine has not picked up yet and the handled ones it
+  // has closed.
+  const needs = all.filter((d) => d.status === 'waiting');
   const answered = all.filter((d) => d.status === 'answered');
+  const hist = decisions.history || [];
 
   // The toggle carries both counts, so the tab he is not looking at still
   // tells him whether anything is sitting in it.
   document.querySelectorAll('#decTabs .tab').forEach((t) => {
     const ans = t.dataset.dtab === 'answered';
-    const count = ans ? answered.length : needs.length;
+    const count = ans ? answered.length + hist.length : needs.length;
     t.textContent = (ans ? 'Answered' : 'Needs attention') + (count ? ` (${count})` : '');
     t.classList.toggle('on', t.dataset.dtab === decTab);
   });
   const decTitle = $('decTitle');
   if (decTitle) {
     decTitle.textContent = decTab === 'answered'
-      ? 'Answered — waiting for the next run'
+      ? 'Answered and handled'
       : 'Waiting on you';
   }
 
@@ -2153,10 +2160,14 @@ function renderDecisions() {
       </div>
     </div>
   `).join('') : (decTab === 'answered'
-    ? '<p class="muted">Nothing answered is waiting for a routine to pick it up.</p>'
+    ? (hist.length ? '' : '<p class="muted">Nothing answered or handled yet.</p>')
     : '<p class="muted">Nothing is waiting on you.</p>');
 
-  const hist = decisions.history || [];
+  // Handled rows belong to the Answered tab and are never on screen while he is
+  // looking at what still needs him.
+  const histWrap = $('decHistoryWrap');
+  if (histWrap) histWrap.classList.toggle('hidden', decTab !== 'answered' || hist.length === 0);
+
   $('decHistory').innerHTML = hist.length ? hist.map((d) => `
     <div class="dec">
       <h3>${esc(d.question)}</h3>

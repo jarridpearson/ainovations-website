@@ -320,6 +320,13 @@ export async function handler(event) {
   let path = event.path || '';
   if (!path && event.rawUrl) { try { path = new URL(event.rawUrl).pathname; } catch {} }
   path = path.replace(/\/+$/, '');
+  /* Checked against the raw path, because /articles-sitemap.xml does not match
+     the route regex below (it wants /articles or /articles/<something>) and so
+     fell through to the index, which served the articles page as XML. Both the
+     reader's path and the internal function path are covered. */
+  const wantsSitemap = /\/articles-sitemap\.xml$/i.test(path)
+    || /^\/\.netlify\/functions\/blog\/sitemap\.xml$/i.test(path);
+
   const m = /^(?:\/\.netlify\/functions\/blog|\/articles)(?:\/(.*))?$/i.exec(path);
   const slug = m && m[1] ? decodeURIComponent(m[1]).replace(/\/+$/, '') : '';
 
@@ -334,7 +341,7 @@ export async function handler(event) {
        sitemap needs URLs and dates, never bodies. Articles that redirect to an
        older hand-built page at the site root are left out — that page is already
        in sitemap.xml and a redirecting URL does not belong in a sitemap. */
-    if (slug.toLowerCase() === 'sitemap.xml') {
+    if (wantsSitemap) {
       const data = await load('?limit=200');
       const list = data.articles || data.data || [];
       const rows = [];
