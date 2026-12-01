@@ -58,6 +58,19 @@ held for the term. Every tier caps its number of users; nothing is sold as unlim
 - [Why isn't my business showing up on Google?](https://ainovations.net/why-isnt-my-business-showing-up-on-google)
 - [Should I use AI to build my website?](https://ainovations.net/should-i-use-ai-to-build-my-website)
 
+## Articles — published continuously, newest first
+
+New articles are published to this section on a rolling basis, so this file
+names the index rather than individual pieces. The sitemap below always lists
+every article currently live, with its date.
+
+- [All articles](https://ainovations.net/articles)
+- [Articles sitemap, always current](https://ainovations.net/articles-sitemap.xml)
+
+Every article carries a named author and an editorial disclosure: they are
+written with AI assistance and reviewed and approved before publication by
+Jarrid Pearson, owner of AInovations LLC, who is accountable for them.
+
 ## Industry pages
 
 - [Septic, digging & rentals](https://ainovations.net/site-services)
