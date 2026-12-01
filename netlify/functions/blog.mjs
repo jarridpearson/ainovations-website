@@ -324,6 +324,33 @@ export async function handler(event) {
   const slug = m && m[1] ? decodeURIComponent(m[1]).replace(/\/+$/, '') : '';
 
   try {
+    /* A live sitemap for the articles. sitemap.xml at the site root is a static
+       file, so a HeyCatch article published after the last deploy is in no
+       sitemap and linked from no page — Search Console reports exactly that:
+       "No referring sitemaps detected / Referring page: None detected", which
+       is why these never got discovered. This one is generated per request, so
+       every future article is discoverable the moment it publishes, with no
+       deploy. The LIST endpoint is the right source here and only here: a
+       sitemap needs URLs and dates, never bodies. Articles that redirect to an
+       older hand-built page at the site root are left out — that page is already
+       in sitemap.xml and a redirecting URL does not belong in a sitemap. */
+    if (slug.toLowerCase() === 'sitemap.xml') {
+      const data = await load('?limit=200');
+      const list = data.articles || data.data || [];
+      const rows = [];
+      for (const a of list) {
+        const s = slugOf(a);
+        if (!s || (await staticTwin(s))) continue;
+        const d = dateOf(a);
+        rows.push(`  <url>\n    <loc>${esc(`${SITE}/articles/${s}`)}</loc>${d ? `\n    <lastmod>${esc(String(d).slice(0, 10))}</lastmod>` : ''}\n    <changefreq>monthly</changefreq>\n  </url>`);
+      }
+      return {
+        statusCode: 200,
+        headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': CACHE },
+        body: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`
+      };
+    }
+
     if (!slug) {
       const data = await load('?limit=50');
       const list = (data.articles || data.data || []).slice();

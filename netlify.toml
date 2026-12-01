@@ -39,6 +39,11 @@
 # API key never reaches the browser. Exact path first: the splat below does not
 # match the bare /articles.
 [[redirects]]
+  from = "/articles-sitemap.xml"
+  to = "/.netlify/functions/blog/sitemap.xml"
+  status = 200
+
+[[redirects]]
   from = "/articles"
   to = "/.netlify/functions/blog"
   status = 200

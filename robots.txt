@@ -10,3 +10,4 @@ Disallow: /everward-portal/
 Disallow: /seo-backups-*/
 
 Sitemap: https://ainovations.net/sitemap.xml
+Sitemap: https://ainovations.net/articles-sitemap.xml
