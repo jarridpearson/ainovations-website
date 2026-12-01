@@ -129,6 +129,25 @@ async function load(path) {
   return r.json();
 }
 
+/* A single article MUST come from the detail endpoint. The list endpoint returns
+   metadata ONLY — id, slug, title, meta_description, dates, keywords — and no
+   content_html or content_markdown at all. Rendering an article out of a list
+   entry therefore produces a headline, a byline and no words, which is exactly
+   what shipped and sat public until 1 Dec 2026. Never read an article body from
+   a list response. The detail endpoint wraps the record as {"article": {...}}
+   and answers 404 for a slug it does not have. */
+async function loadOne(slug) {
+  const key = process.env.HEYCATCH_API_KEY;
+  if (!key) throw new Error('HEYCATCH_API_KEY is not set on this site');
+  const r = await fetch(`${API}/${encodeURIComponent(slug)}`, {
+    headers: { authorization: `Bearer ${key}`, accept: 'application/json' }
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`HeyCatch API ${r.status}`);
+  const d = await r.json();
+  return d.article || d.data || d;
+}
+
 function page({ title, description, canonical, head = '', crumbs, body }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -316,9 +335,7 @@ export async function handler(event) {
       return { statusCode: 301, headers: { location: `/${slug}`, 'cache-control': CACHE }, body: '' };
     }
 
-    const data = await load(`?limit=50`);
-    const list = data.articles || data.data || [];
-    const found = list.find((a) => slugOf(a).toLowerCase() === slug.toLowerCase());
+    const found = await loadOne(slug);
     if (!found) {
       return html(page({
         title: 'Not found — AInovations',
@@ -328,6 +345,12 @@ export async function handler(event) {
         body: '      <h1>That article is not here</h1>\n      <p>It may have moved. <a href="/articles">All articles</a> &middot; <a href="/guides">All guides</a></p>'
       }), 404, { 'cache-control': 'public, max-age=60' });
     }
+    /* The hard stop. If the record still has no body for any reason, refuse to
+       render rather than publishing a headline over empty space. A thrown error
+       lands in the 503 below, which is uncached and does not tell a crawler to
+       drop a real URL the way a 404 would. */
+    if (!bodyOf(found).trim()) throw new Error(`HeyCatch returned no body for ${slug}`);
+
     return html(renderArticle(found));
   } catch (err) {
     /* Never show a stack trace on a public page, and never cache a failure. */
