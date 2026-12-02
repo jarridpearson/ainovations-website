@@ -510,3 +510,22 @@ a {
    description is a paragraph of its own, so it carries the styling the
    span used to and is not flattened by the wrapper normalisation above. */
 .bullet-list li>p{color:var(--muted)!important;line-height:1.7!important;font-size:inherit!important}
+
+/* Cross-links from a service-area card to that area's local web design page.
+   `a { color: inherit }` plus the muted card paragraph would otherwise render
+   these as unmarked gray text, so they get their own affordance. */
+.location-card p.area-link {
+  margin-top: 15px;
+  line-height: 2;
+}
+
+.location-card p.area-link a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.4);
+}
+
+.location-card p.area-link a:hover {
+  border-bottom-color: var(--teal);
+}
