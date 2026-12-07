@@ -965,6 +965,18 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
         label: (a.innerText || '').trim().slice(0, 60)
       });
     }, true);
+    /* Pricing is where interest dies, and its next step was only visible to
+       GA. The decision to move from reading plans to requesting a site is the
+       first measurable win on this page, so HeyCatch sees it too. */
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a[href^="/rent-a-site"]');
+      if (!a) return;
+      analytics.trackEvent('pricing_cta_clicked', {
+        target: a.getAttribute('href') || '',
+        page: location.pathname,
+        label: (a.innerText || '').trim().slice(0, 60)
+      });
+    }, true);
   }
 </script>
 <script type="application/ld+json">
