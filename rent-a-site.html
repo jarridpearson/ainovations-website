@@ -239,6 +239,25 @@ img{max-width:100%;display:block}
         label: (a.innerText || '').trim().slice(0, 60)
       });
     }, true);
+    /* The tier buttons and the inquiry form only reported to GA, so HeyCatch
+       read a visitor who picked Commerce and filled the form as a dead end.
+       A plan pick and a submitted inquiry are the two wins on this page. */
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a[data-plan]');
+      if (!a) return;
+      analytics.trackEvent('plan_selected', {
+        plan: a.getAttribute('data-plan') || '',
+        page: location.pathname
+      });
+    }, true);
+    const form = document.querySelector('form[name="rent-a-site-inquiry"]');
+    if (form) form.addEventListener('submit', function () {
+      const sel = document.getElementById('plan');
+      analytics.trackEvent('inquiry_submitted', {
+        plan: sel && sel.value ? sel.value.split(' ')[0] : 'not sure',
+        page: location.pathname
+      });
+    });
   }
 </script>
 <script type="application/ld+json">
