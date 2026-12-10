@@ -257,6 +257,12 @@ img{max-width:100%;display:block}
         plan: sel && sel.value ? sel.value.split(' ')[0] : 'not sure',
         page: location.pathname
       });
+      /* HeyCatch only counts a win from signup_completed, so the submitted
+         inquiry is reported under that name too. */
+      analytics.trackEvent('signup_completed', {
+        source: 'rent-a-site-inquiry',
+        page: location.pathname
+      });
     });
   }
 </script>
