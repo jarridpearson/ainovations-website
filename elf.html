@@ -175,7 +175,7 @@ footer a{font-weight:800}
   0%{transform:translate3d(0,0,0) rotate(0)}
   100%{transform:translate3d(var(--cx,40px),105vh,0) rotate(720deg);opacity:.2}
 }
-#reindeer{position:fixed;bottom:12px;left:-130px;font-size:58px;z-index:5;pointer-events:none;display:none}
+#reindeer{position:fixed;bottom:12px;left:-130px;font-size:58px;z-index:5;pointer-events:none;display:none;transform:scaleX(-1)}
 #reindeer.run{display:block;animation:trot 5s linear forwards}
 @keyframes trot{0%{left:-130px}100%{left:105vw}}
 
@@ -448,7 +448,7 @@ footer a{font-weight:800}
     },
     function(){
       tune();
-      return "That was us playing Jingle Bells. We only know the first bit. Sorry.";
+      return "Did you hear the song we just played?";
     },
     function(){
       confetti(140);
