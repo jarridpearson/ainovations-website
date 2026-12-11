@@ -173,6 +173,10 @@
 /hire-thanks /hire-thanks.html 200
 /custom-ai-solutions /custom-ai-solutions.html 200
 
+# Christmas page for kids: the elves have taken over the site. Unlinked from the
+# nav and noindex, so it never competes with a real marketing page.
+/elf /elf.html 200
+
 
 # Old descriptive URLs from the first build -> keep any indexing alive.
 /ai-automation-central-new-york /ai-automation-central-new-york.html 200
