@@ -30,17 +30,25 @@ body{
     radial-gradient(circle at 15% 8%,rgba(255,207,77,.22),transparent 30%),
     radial-gradient(circle at 85% 14%,rgba(158,240,201,.16),transparent 28%),
     linear-gradient(180deg,#0a4f31 0%,#0f5132 42%,#07331f 100%);
+  transition:background 1s ease;
 }
+body.red-mode{
+  background:
+    radial-gradient(circle at 15% 8%,rgba(255,207,77,.25),transparent 30%),
+    radial-gradient(circle at 85% 14%,rgba(255,255,255,.12),transparent 28%),
+    linear-gradient(180deg,#8d1327 0%,#a8182f 42%,#5e0a18 100%);
+}
+body.wiggling{animation:shake .4s ease-in-out 4}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px) rotate(-.4deg)}75%{transform:translateX(9px) rotate(.4deg)}}
 a{color:var(--gold)}
 img{max-width:100%;display:block}
 
-/* Candy cane stripes along the very top and bottom */
 .candy-bar{height:16px;background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--white) 22px 44px)}
 .candy-bar.bottom{margin-top:60px}
 
-.page{position:relative;z-index:2;width:min(1000px,calc(100% - 32px));margin:0 auto}
+.page{position:relative;z-index:2;width:min(1000px,calc(100% - 32px));margin:0 auto;transition:transform .9s ease}
+.page.flipped{transform:rotate(180deg)}
 
-/* Snow */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .flake{position:absolute;top:-8vh;color:#fff;opacity:.85;user-select:none;animation:fall linear infinite}
 @keyframes fall{
@@ -48,24 +56,30 @@ img{max-width:100%;display:block}
   100%{transform:translate3d(var(--drift,20px),112vh,0) rotate(320deg)}
 }
 
-/* Header */
+/* String of lights the elves can hang */
+#lights{position:fixed;top:16px;left:0;right:0;height:30px;z-index:4;pointer-events:none;display:none;justify-content:space-around}
+#lights.on{display:flex}
+#lights i{width:13px;height:19px;border-radius:0 0 50% 50%;display:block;margin-top:6px;animation:twinkle 1.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.3)}50%{opacity:.35;filter:brightness(.7)}}
+
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 0 4px}
-.brand{display:inline-flex;align-items:center;width:min(240px,46vw);min-width:170px;text-decoration:none}
+.brand{position:relative;display:inline-flex;align-items:center;width:min(240px,46vw);min-width:170px;text-decoration:none}
 .brand img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+#logoHat{position:absolute;top:-6px;left:10px;width:66px;z-index:4;display:none;transform:rotate(-20deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+#logoHat.on{display:block;animation:bob 2.6s ease-in-out infinite}
 .takeover-tag{
   display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
   background:var(--red);border:3px solid var(--white);color:#fff;font-weight:800;font-size:14px;
   transform:rotate(-3deg);box-shadow:0 6px 0 var(--red-dark)
 }
 
-/* Hero */
 .hero{position:relative;margin-top:14px;padding:clamp(24px,4vw,46px);border-radius:34px;
   background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
   border:4px dashed rgba(255,255,255,.45);box-shadow:0 26px 70px rgba(0,0,0,.35)}
 .ribbon{display:inline-block;padding:7px 18px;border-radius:999px;background:var(--gold);color:#4a3200;
   font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg)}
 h1{margin:18px 0 0;font-weight:800;line-height:.95;letter-spacing:-.02em;
-  font-size:clamp(38px,9vw,92px);text-align:center;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+  font-size:clamp(38px,9vw,92px);text-align:center;text-shadow:0 6px 0 rgba(0,0,0,.25);transition:font-size .6s ease}
 h1 .word{display:inline-block;margin:0 .06em;animation:wiggle 2.4s ease-in-out infinite}
 h1 .word:nth-child(2){animation-delay:.2s}
 h1 .word:nth-child(3){animation-delay:.4s}
@@ -75,13 +89,16 @@ h1 .gold{color:var(--gold)}
 h1 .mint{color:var(--mint)}
 @keyframes wiggle{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 .hero p.lede{max-width:46ch;margin:22px auto 0;text-align:center;font-size:clamp(18px,2.4vw,23px);font-weight:500}
-.hero-elves{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,3vw,34px);margin-top:26px}
-.elf{width:clamp(96px,17vw,150px);animation:bob 3s ease-in-out infinite}
-.elf:nth-child(2){animation-delay:.5s;width:clamp(110px,20vw,176px)}
-.elf:nth-child(3){animation-delay:1s}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 
-/* Section shell */
+/* Real elf photos, in ornament frames */
+.hero-elves{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);margin-top:30px;flex-wrap:wrap}
+.portrait{position:relative;width:clamp(104px,20vw,180px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  border:6px solid var(--white);box-shadow:0 14px 34px rgba(0,0,0,.4);animation:bob 3.4s ease-in-out infinite}
+.portrait:nth-child(2){animation-delay:.6s;width:clamp(118px,23vw,200px)}
+.portrait:nth-child(3){animation-delay:1.2s}
+.portrait img{width:100%;height:100%;object-fit:cover}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+
 .section{margin-top:clamp(42px,6vw,72px)}
 h2{margin:0 0 18px;font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;text-align:center}
 h2 .emoji{font-size:.8em}
@@ -94,7 +111,6 @@ h2 .emoji{font-size:.8em}
   border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:19px}
 .card b{color:var(--green-deep)}
 
-/* Big button */
 .button-zone{text-align:center;padding:clamp(24px,4vw,40px);border-radius:30px;
   background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 18px,rgba(255,255,255,.03) 18px 36px);
   border:4px solid rgba(255,255,255,.35)}
@@ -108,7 +124,7 @@ h2 .emoji{font-size:.8em}
 }
 #bigButton:hover{transform:translateY(-3px);box-shadow:0 13px 0 var(--red-dark)}
 #bigButton:active{transform:translateY(5px);box-shadow:0 4px 0 var(--red-dark)}
-.bubble{max-width:34ch;margin:26px auto 0;padding:18px 22px;border-radius:22px;background:var(--white);color:var(--ink);
+.bubble{max-width:36ch;margin:26px auto 0;padding:18px 22px;border-radius:22px;background:var(--white);color:var(--ink);
   font-weight:700;font-size:clamp(17px,2.2vw,21px);position:relative;box-shadow:0 12px 0 rgba(0,0,0,.2)}
 .bubble::after{content:"";position:absolute;top:-16px;left:50%;margin-left:-14px;border:14px solid transparent;border-bottom-color:var(--white)}
 .meter-wrap{max-width:420px;margin:28px auto 0;text-align:left}
@@ -117,26 +133,26 @@ h2 .emoji{font-size:.8em}
 .meter span{display:block;height:100%;width:6%;border-radius:999px;
   background:linear-gradient(90deg,var(--mint),var(--gold) 55%,var(--candy));transition:width .4s ease}
 
-/* Countdown */
 .countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}
 .sleep{min-width:118px;padding:18px 14px;border-radius:24px;background:var(--white);color:var(--ink);
   border:4px solid var(--gold);text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.2)}
 .sleep .big{display:block;font-size:46px;font-weight:800;line-height:1;color:var(--red)}
 .sleep .small{font-weight:700;font-size:15px}
 
-/* Hunt */
 .hunt{text-align:center;padding:26px 20px;border-radius:28px;background:rgba(0,0,0,.22);border:4px solid rgba(255,255,255,.3)}
 .hunt .score{font-size:clamp(22px,3.4vw,32px);font-weight:800;margin:10px 0 0}
 .hunt .score b{color:var(--gold)}
-.mini{position:absolute;width:46px;cursor:pointer;z-index:3;background:none;border:0;padding:0;
-  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .2s ease}
-.mini:hover{transform:scale(1.18) rotate(6deg)}
-.mini.found{animation:pop .5s ease forwards;cursor:default}
+.mini{position:absolute;width:52px;height:52px;cursor:pointer;z-index:3;padding:0;border-radius:50%;
+  border:3px solid var(--white);overflow:hidden;background:none;
+  box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform .2s ease}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini:hover{transform:scale(1.2) rotate(6deg)}
+.mini.found{animation:pop .5s ease forwards;cursor:default;border-color:var(--gold)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(20deg)}100%{transform:scale(1.05) rotate(0)}}
-.mini.found::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:#fff;font-weight:800;font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.mini .tick{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(15,122,74,.72);color:#fff;font-weight:800;font-size:26px}
+.mini.found .tick{display:flex}
 
-/* Letter */
 .letter{padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--cream);color:var(--ink);
   border:4px solid var(--white);box-shadow:0 18px 0 rgba(0,0,0,.22);font-weight:500}
 .letter h2{color:var(--green-deep);text-align:left}
@@ -144,28 +160,31 @@ h2 .emoji{font-size:.8em}
 .sign{margin-top:26px;font-weight:800;color:var(--red-dark);font-size:21px}
 .sign small{display:block;color:var(--green-deep);font-weight:700;font-size:15px}
 
-/* Footer */
 footer{margin-top:54px;padding:26px 0 40px;text-align:center;font-size:15px;font-weight:600;color:#d8f2e3}
 footer a{font-weight:800}
 .grownup{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.12);
   border:3px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:800}
 .grownup:hover{background:rgba(255,255,255,.2)}
+.credit{margin-top:18px;font-size:12px;font-weight:600;color:rgba(255,255,255,.45)}
+#gary{font-size:54px;line-height:1;margin-top:14px;display:none}
+#gary.on{display:block}
 
-/* Confetti */
 .confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:5;pointer-events:none;border-radius:3px;
   animation:confetti-fall linear forwards}
 @keyframes confetti-fall{
   0%{transform:translate3d(0,0,0) rotate(0)}
   100%{transform:translate3d(var(--cx,40px),105vh,0) rotate(720deg);opacity:.2}
 }
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#reindeer{position:fixed;bottom:12px;left:-130px;font-size:58px;z-index:5;pointer-events:none;display:none}
+#reindeer.run{display:block;animation:trot 5s linear forwards}
+@keyframes trot{0%{left:-130px}100%{left:105vw}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
   #snow{display:none}
 }
 @media (max-width:520px){
-  .mini{width:38px}
+  .mini{width:44px;height:44px}
   .card{box-shadow:0 10px 0 rgba(0,0,0,.22)}
 }
 </style>
@@ -173,12 +192,20 @@ footer a{font-weight:800}
 <body>
 <div class="candy-bar"></div>
 <div id="snow" aria-hidden="true"></div>
+<div id="lights" aria-hidden="true"></div>
+<div id="reindeer" aria-hidden="true">🦌</div>
 
 <div class="page">
 
   <div class="topbar">
     <a class="brand" href="/" aria-label="AInovations home">
       <img src="/ainovations-logo-header.png" width="360" height="173" alt="AInovations" />
+      <svg id="logoHat" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M18 62C22 28 42 10 60 10s38 18 42 52z" fill="#d7263d"/>
+        <path d="M102 62c8-4 14-18 16-30 2-11-8-16-16-9-9 8-10 28-6 39z" fill="#d7263d"/>
+        <circle cx="112" cy="24" r="12" fill="#fff8ec"/>
+        <rect x="12" y="56" width="96" height="20" rx="10" fill="#fff8ec"/>
+      </svg>
     </a>
     <span class="takeover-tag">🎄 Under New Management (Elves)</span>
   </div>
@@ -187,7 +214,7 @@ footer a{font-weight:800}
   <section class="hero">
     <div style="text-align:center"><span class="ribbon">Official Elf Announcement</span></div>
 
-    <h1>
+    <h1 id="bigWords">
       <span class="word">WE</span>
       <span class="word red">TOOK</span>
       <span class="word gold">OVER</span>
@@ -197,111 +224,42 @@ footer a{font-weight:800}
     <p class="lede">Hello kids! We are the elves. We climbed down the chimney, found the computers, and
       now this whole website belongs to us. Jarrid has no idea. Shhh.</p>
 
-    <div class="hero-elves" aria-hidden="true">
-      <svg class="elf" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <ellipse cx="60" cy="163" rx="34" ry="6" fill="rgba(0,0,0,.25)"/>
-        <path d="M34 150c0-10 10-16 26-16s26 6 26 16v6H34z" fill="#0f7a4a"/>
-        <rect x="42" y="118" width="12" height="34" rx="6" fill="#fff8ec"/>
-        <rect x="66" y="118" width="12" height="34" rx="6" fill="#fff8ec"/>
-        <path d="M38 150c-8 2-12 8-4 10 7 2 16 0 20-4z" fill="#d7263d"/>
-        <path d="M82 150c8 2 12 8 4 10-7 2-16 0-20-4z" fill="#d7263d"/>
-        <path d="M60 72c-18 0-30 12-30 28v22h60V100c0-16-12-28-30-28z" fill="#0f7a4a"/>
-        <rect x="28" y="108" width="64" height="12" rx="6" fill="#d7263d"/>
-        <rect x="52" y="106" width="16" height="16" rx="4" fill="#ffcf4d"/>
-        <path d="M30 86c-10 6-14 16-10 24l12-6z" fill="#0f7a4a"/>
-        <path d="M90 86c10 6 14 16 10 24l-12-6z" fill="#0f7a4a"/>
-        <circle cx="26" cy="108" r="7" fill="#ffd9b8"/>
-        <circle cx="94" cy="108" r="7" fill="#ffd9b8"/>
-        <path d="M28 48c0-16 14-28 32-28s32 12 32 28v10c0 16-14 26-32 26S28 74 28 58z" fill="#ffd9b8"/>
-        <path d="M28 52l-14 6c-3 1-3 6 0 7l14 4z" fill="#ffd9b8"/>
-        <path d="M92 52l14 6c3 1 3 6 0 7l-14 4z" fill="#ffd9b8"/>
-        <circle cx="47" cy="56" r="4.5" fill="#14301f"/>
-        <circle cx="73" cy="56" r="4.5" fill="#14301f"/>
-        <circle cx="48.5" cy="54.5" r="1.6" fill="#fff"/>
-        <circle cx="74.5" cy="54.5" r="1.6" fill="#fff"/>
-        <circle cx="38" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <circle cx="82" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <path d="M50 68q10 10 20 0" stroke="#14301f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M22 34C26 14 44 2 60 2s34 12 38 32z" fill="#d7263d"/>
-        <path d="M98 34c6 2 10-6 14-14 3-7-4-12-10-8-6 4-8 14-4 22z" fill="#d7263d"/>
-        <circle cx="112" cy="14" r="9" fill="#fff8ec"/>
-        <rect x="18" y="30" width="84" height="13" rx="6.5" fill="#fff8ec"/>
-      </svg>
-
-      <svg class="elf" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <ellipse cx="60" cy="163" rx="34" ry="6" fill="rgba(0,0,0,.25)"/>
-        <path d="M34 150c0-10 10-16 26-16s26 6 26 16v6H34z" fill="#d7263d"/>
-        <rect x="42" y="118" width="12" height="34" rx="6" fill="#9ef0c9"/>
-        <rect x="66" y="118" width="12" height="34" rx="6" fill="#9ef0c9"/>
-        <path d="M38 150c-8 2-12 8-4 10 7 2 16 0 20-4z" fill="#0f7a4a"/>
-        <path d="M82 150c8 2 12 8 4 10-7 2-16 0-20-4z" fill="#0f7a4a"/>
-        <path d="M60 72c-18 0-30 12-30 28v22h60V100c0-16-12-28-30-28z" fill="#d7263d"/>
-        <rect x="28" y="108" width="64" height="12" rx="6" fill="#0f7a4a"/>
-        <rect x="52" y="106" width="16" height="16" rx="4" fill="#ffcf4d"/>
-        <circle cx="26" cy="104" r="7" fill="#ffd9b8"/>
-        <circle cx="94" cy="104" r="7" fill="#ffd9b8"/>
-        <path d="M30 86c-10 2-14 12-6 18l10-8z" fill="#d7263d"/>
-        <path d="M90 86c10 2 14 12 6 18l-10-8z" fill="#d7263d"/>
-        <path d="M28 48c0-16 14-28 32-28s32 12 32 28v10c0 16-14 26-32 26S28 74 28 58z" fill="#ffd9b8"/>
-        <path d="M28 52l-14 6c-3 1-3 6 0 7l14 4z" fill="#ffd9b8"/>
-        <path d="M92 52l14 6c3 1 3 6 0 7l-14 4z" fill="#ffd9b8"/>
-        <path d="M40 54q7-6 14 0" stroke="#14301f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M66 54q7-6 14 0" stroke="#14301f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <circle cx="38" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <circle cx="82" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <path d="M46 66q14 16 28 0q-14 6-28 0z" fill="#14301f"/>
-        <path d="M22 34C26 14 44 2 60 2s34 12 38 32z" fill="#0f7a4a"/>
-        <path d="M22 34c-6 2-10-6-14-14-3-7 4-12 10-8 6 4 8 14 4 22z" fill="#0f7a4a"/>
-        <circle cx="8" cy="14" r="9" fill="#fff8ec"/>
-        <rect x="18" y="30" width="84" height="13" rx="6.5" fill="#fff8ec"/>
-      </svg>
-
-      <svg class="elf" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <ellipse cx="60" cy="163" rx="34" ry="6" fill="rgba(0,0,0,.25)"/>
-        <path d="M34 150c0-10 10-16 26-16s26 6 26 16v6H34z" fill="#ffcf4d"/>
-        <rect x="42" y="118" width="12" height="34" rx="6" fill="#fff8ec"/>
-        <rect x="66" y="118" width="12" height="34" rx="6" fill="#fff8ec"/>
-        <path d="M38 150c-8 2-12 8-4 10 7 2 16 0 20-4z" fill="#d7263d"/>
-        <path d="M82 150c8 2 12 8 4 10-7 2-16 0-20-4z" fill="#d7263d"/>
-        <path d="M60 72c-18 0-30 12-30 28v22h60V100c0-16-12-28-30-28z" fill="#ffcf4d"/>
-        <rect x="28" y="108" width="64" height="12" rx="6" fill="#d7263d"/>
-        <rect x="52" y="106" width="16" height="16" rx="4" fill="#0f7a4a"/>
-        <circle cx="26" cy="112" r="7" fill="#ffd9b8"/>
-        <circle cx="94" cy="100" r="7" fill="#ffd9b8"/>
-        <path d="M30 86c-10 8-12 18-4 24l10-10z" fill="#ffcf4d"/>
-        <path d="M90 86c10 2 14 10 6 16l-10-6z" fill="#ffcf4d"/>
-        <path d="M28 48c0-16 14-28 32-28s32 12 32 28v10c0 16-14 26-32 26S28 74 28 58z" fill="#ffd9b8"/>
-        <path d="M28 52l-14 6c-3 1-3 6 0 7l14 4z" fill="#ffd9b8"/>
-        <path d="M92 52l14 6c3 1 3 6 0 7l-14 4z" fill="#ffd9b8"/>
-        <circle cx="47" cy="56" r="4.5" fill="#14301f"/>
-        <circle cx="73" cy="56" r="4.5" fill="#14301f"/>
-        <circle cx="48.5" cy="54.5" r="1.6" fill="#fff"/>
-        <circle cx="74.5" cy="54.5" r="1.6" fill="#fff"/>
-        <circle cx="38" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <circle cx="82" cy="66" r="6" fill="#ff8fa0" opacity=".75"/>
-        <ellipse cx="60" cy="70" rx="7" ry="9" fill="#14301f"/>
-        <path d="M22 34C26 14 44 2 60 2s34 12 38 32z" fill="#d7263d"/>
-        <path d="M60 2c-4-2-6 6-2 10z" fill="#d7263d"/>
-        <circle cx="60" cy="0" r="8" fill="#fff8ec"/>
-        <rect x="18" y="30" width="84" height="13" rx="6.5" fill="#fff8ec"/>
-      </svg>
+    <div class="hero-elves">
+      <div class="portrait">
+        <picture>
+          <source srcset="/elf-assets/elf-1.webp" type="image/webp" />
+          <img src="/elf-assets/elf-1.jpg" width="520" height="520" alt="A smiling elf doll in a red and white hat" />
+        </picture>
+      </div>
+      <div class="portrait">
+        <picture>
+          <source srcset="/elf-assets/elf-3.webp" type="image/webp" />
+          <img src="/elf-assets/elf-3.jpg" width="520" height="520" alt="An elf doll in a green hat grinning in a Christmas tree" />
+        </picture>
+      </div>
+      <div class="portrait">
+        <picture>
+          <source srcset="/elf-assets/elf-4.webp" type="image/webp" />
+          <img src="/elf-assets/elf-4.jpg" width="520" height="520" alt="An old elf doll with pointy ears among Christmas lights" />
+        </picture>
+      </div>
     </div>
   </section>
 
-  <!-- MISCHIEF LIST -->
+  <!-- WHAT WE DID (all of it true, and all of it on this page) -->
   <section class="section">
-    <h2><span class="emoji">🍪</span> Here Is Everything We Did Last Night</h2>
+    <h2><span class="emoji">🍪</span> Here Is Everything We Did To This Website</h2>
     <div class="cards">
-      <div class="card"><span class="num">1</span><div>We hid <b>every single pen</b> in this office. All forty one of them. Good luck.</div></div>
-      <div class="card"><span class="num">2</span><div>We changed the Wi-Fi name to <b>JINGLE PALACE</b>. Nobody has figured out the password yet. It is snowman.</div></div>
-      <div class="card"><span class="num">3</span><div>We taught the helper robot on this website to say <b>"Ho ho ho"</b> instead of "Hello." It happened eleven times before anyone noticed.</div></div>
-      <div class="card"><span class="num">4</span><div>We put a candy cane in the printer. Now everything prints out smelling like <b>peppermint</b>. You are welcome.</div></div>
-      <div class="card"><span class="num">5</span><div>We renamed every folder on the big computer to <b>"Cookies"</b>. Every single one. There are two hundred.</div></div>
-      <div class="card"><span class="num">6</span><div>We built this page ourselves while everyone was asleep. We are <b>very proud of it</b>. Do you like the snow? That was our idea.</div></div>
+      <div class="card"><span class="num">1</span><div>We made it <b>snow</b>. Look up. Look anywhere. That is our snow and it is not stopping.</div></div>
+      <div class="card"><span class="num">2</span><div>We hid <b>six of us</b> on this page. Six. You have already scrolled right past some of us.</div></div>
+      <div class="card"><span class="num">3</span><div>We put a <b>big red button</b> down there and wrote DO NOT PRESS on it. We are not going to explain ourselves.</div></div>
+      <div class="card"><span class="num">4</span><div>We are <b>counting the sleeps</b> until Christmas for you, further down. We check it every single minute.</div></div>
+      <div class="card"><span class="num">5</span><div>We taught this website to <b>jingle</b>. Press anything down there and turn your sound on.</div></div>
+      <div class="card"><span class="num">6</span><div>We built this whole page while everyone was asleep. The green, the snow, the <b>candy stripes</b> at the top. All us.</div></div>
     </div>
   </section>
 
-  <!-- BIG BUTTON -->
+  <!-- BIG BUTTON: every press really does the thing it says -->
   <section class="section">
     <div class="button-zone">
       <p class="warn">⚠️ DO NOT PRESS THIS BUTTON ⚠️</p>
@@ -331,7 +289,7 @@ footer a{font-weight:800}
   <section class="section">
     <div class="hunt">
       <h2 style="margin-bottom:6px"><span class="emoji">🔍</span> Find All Six Hidden Elves</h2>
-      <p style="margin:0;font-weight:600">We are hiding on this page right now. Tap each one of us when you spot us.</p>
+      <p style="margin:0;font-weight:600">We really are hiding on this page right now. Tap each one of us when you spot us.</p>
       <p class="score">Elves found: <b><span id="foundCount">0</span> of 6</b></p>
       <p id="huntMsg" style="font-weight:800;color:var(--gold);min-height:28px;margin:8px 0 0" role="status" aria-live="polite"></p>
     </div>
@@ -342,8 +300,8 @@ footer a{font-weight:800}
     <div class="letter">
       <h2>A Note For The Grown-Ups 📜</h2>
       <p>Dear Grown-Up,</p>
-      <p>We have taken over this website for Christmas. Do not worry. We did not break anything important.
-        We only moved it. Somewhere. We will remember where by January.</p>
+      <p>We have taken over this website for Christmas. Nothing is broken. The snow is ours. The button
+        is ours. The six of us hiding on this page are ours. That is the whole list.</p>
       <p>The people who normally run this place build websites and apps for other people, and they do not
         know we are here. If they ask, you did not see us.</p>
       <p>Merry Christmas from all of us up north. Leave the cookies out. Carrots are fine too, but the
@@ -357,7 +315,9 @@ footer a{font-weight:800}
 
   <footer>
     <p>Merry Christmas! 🎄 ❄️ 🎁</p>
+    <div id="gary" title="Gary">⛄</div>
     <a class="grownup" href="/">Grown-ups, the real website is this way →</a>
+    <p class="credit">Elf photographs from Pexels, used under the free Pexels license.</p>
   </footer>
 
 </div>
@@ -368,12 +328,12 @@ footer a{font-weight:800}
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var snow = document.getElementById("snow");
+  var shapes = ["❄","❅","❆","•"];
 
-  /* ---------- Snow ---------- */
-  if(!reduce){
-    var snow = document.getElementById("snow");
-    var shapes = ["❄","❅","❆","•"];
-    for(var i=0;i<70;i++){
+  function addFlakes(n){
+    if(reduce) return;
+    for(var i=0;i<n;i++){
       var f = document.createElement("span");
       f.className = "flake";
       f.textContent = shapes[Math.floor(Math.random()*shapes.length)];
@@ -386,29 +346,32 @@ footer a{font-weight:800}
       snow.appendChild(f);
     }
   }
+  addFlakes(70);
 
-  /* ---------- Jingle sound ---------- */
+  /* ---------- Sound ---------- */
   var audioCtx = null;
-  function jingle(){
+  function play(notes, gap){
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
       if(!audioCtx) audioCtx = new AC();
-      var notes = [1046.5, 1318.5, 1568.0];
       notes.forEach(function(freq, idx){
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.value = freq;
-        var start = audioCtx.currentTime + idx * 0.09;
+        var start = audioCtx.currentTime + idx * gap;
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+        gain.gain.exponentialRampToValueAtTime(0.13, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + gap + 0.18);
         osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(start); osc.stop(start + 0.34);
+        osc.start(start); osc.stop(start + gap + 0.2);
       });
     }catch(e){ /* sound is a bonus, never a requirement */ }
   }
+  function jingle(){ play([1046.5,1318.5,1568.0], 0.09); }
+  var E=659.3, G=784.0, C=523.3, D=587.3;
+  function tune(){ play([E,E,E, E,E,E, E,G,C,D,E], 0.22); }
 
   /* ---------- Confetti ---------- */
   var colors = ["#d7263d","#0f7a4a","#ffcf4d","#ffffff","#9ef0c9","#ff8fa0"];
@@ -426,43 +389,95 @@ footer a{font-weight:800}
     }
   }
 
-  /* ---------- Big button ---------- */
-  var mischief = [
-    "A snowball just rolled across the office floor. We did that.",
-    "We turned the whole website upside down. Then we turned it back because we got dizzy.",
-    "Every mouse in this building now has googly eyes on it. Every one.",
-    "We filled the coffee machine with hot chocolate. Nobody has complained.",
-    "There is now a tiny sled in the hallway. Do not ask how we got it up the stairs.",
-    "We wrapped the office chair in wrapping paper. The chair looks great.",
-    "We swapped two letters on the keyboard. Good luck finding out which two.",
-    "We hung tinsel on the Wi-Fi box. It is festive now. It is also beeping.",
-    "A reindeer walked through here at 3 in the morning. We let him. He was cold.",
-    "We ate the cookies. All of them. We are not sorry.",
-    "We taught the printer to play Jingle Bells. It only knows three notes.",
-    "We hid a candy cane somewhere on this page. Keep looking.",
-    "We put snow inside the computer. That one might have been a mistake.",
-    "We made a snowman out of all the paper in the recycling bin. His name is Gary."
+  /* ---------- The button. Every press really does the thing it says. ---------- */
+  var page = document.querySelector(".page");
+  var tricks = [
+    function(){
+      addFlakes(80);
+      return "There. Twice as much snow. We are not cleaning it up.";
+    },
+    function(){
+      var hat = document.getElementById("logoHat");
+      hat.classList.add("on");
+      return "We put a hat on their logo. Scroll up to the top and look at it.";
+    },
+    function(){
+      page.classList.add("flipped");
+      setTimeout(function(){ page.classList.remove("flipped"); }, 2600);
+      return "We turned the whole page upside down. Okay, putting it back, we got dizzy.";
+    },
+    function(){
+      var l = document.getElementById("lights");
+      if(!l.children.length){
+        var cols = ["#ff4f66","#ffcf4d","#9ef0c9","#8ec5ff","#ff8fa0"];
+        for(var i=0;i<26;i++){
+          var b = document.createElement("i");
+          b.style.background = cols[i % cols.length];
+          b.style.animationDelay = (i * 0.12) + "s";
+          l.appendChild(b);
+        }
+      }
+      l.classList.add("on");
+      return "We hung Christmas lights across the top of the whole website.";
+    },
+    function(){
+      document.body.classList.add("wiggling");
+      setTimeout(function(){ document.body.classList.remove("wiggling"); }, 1700);
+      return "We shook the website. Did you feel that? We felt that.";
+    },
+    function(){
+      var h = document.getElementById("bigWords");
+      var cur = parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = Math.min(cur * 1.22, 190) + "px";
+      return "We made the big words at the top even bigger. They were not big enough.";
+    },
+    function(){
+      document.body.classList.add("red-mode");
+      return "We repainted the whole website red. Do you like it? Too bad.";
+    },
+    function(){
+      var r = document.getElementById("reindeer");
+      r.classList.remove("run");
+      void r.offsetWidth;
+      r.classList.add("run");
+      return "A reindeer is walking across the bottom of your screen right now. He says hi.";
+    },
+    function(){
+      document.getElementById("gary").classList.add("on");
+      return "We built a snowman at the very bottom of this page. His name is Gary.";
+    },
+    function(){
+      tune();
+      return "That was us playing Jingle Bells. We only know the first bit. Sorry.";
+    },
+    function(){
+      confetti(140);
+      return "We dumped a whole box of confetti on you. There is more where that came from.";
+    },
+    function(){
+      document.body.classList.remove("red-mode");
+      return "Fine, we painted it back to green. Jarrid was starting to notice.";
+    }
   ];
-  var order = mischief.slice();
-  var presses = 0;
+
+  var step = 0, presses = 0;
   var bubble = document.getElementById("bubble");
   var fill = document.getElementById("meterFill");
   var pct = document.getElementById("meterPct");
 
   document.getElementById("bigButton").addEventListener("click", function(){
     presses++;
-    if(order.length === 0) order = mischief.slice();
-    var pick = Math.floor(Math.random()*order.length);
-    bubble.textContent = order.splice(pick,1)[0];
-    var level = Math.min(100, 6 + presses * 7);
-    fill.style.width = level + "%";
-    pct.textContent = level + "%";
-    if(level >= 100){
-      pct.textContent = "100% MAXIMUM MISCHIEF";
-      confetti(60);
+    if(step < tricks.length){
+      bubble.textContent = tricks[step]();
+      step++;
     } else {
-      confetti(18);
+      bubble.textContent = "We have run out of tricks. You pressed it " + presses + " times. We are impressed and a little worried.";
+      confetti(40);
     }
+    var level = Math.min(100, 6 + presses * 8);
+    fill.style.width = level + "%";
+    pct.textContent = (level >= 100) ? "100% MAXIMUM MISCHIEF" : level + "%";
+    if(step <= tricks.length) confetti(16);
     jingle();
   });
 
@@ -473,12 +488,10 @@ footer a{font-weight:800}
     var target = new Date(year, 11, 25, 0, 0, 0, 0);
     if(now > target) target = new Date(year + 1, 11, 25, 0, 0, 0, 0);
     var diff = target - now;
+    document.getElementById("cdDays").textContent = Math.floor(diff / 86400000);
+    document.getElementById("cdHours").textContent = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById("cdMins").textContent = Math.floor((diff % 3600000) / 60000);
     var days = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins = Math.floor((diff % 3600000) / 60000);
-    document.getElementById("cdDays").textContent = days;
-    document.getElementById("cdHours").textContent = hours;
-    document.getElementById("cdMins").textContent = mins;
     var note = document.getElementById("cdNote");
     if(now.getMonth() === 11 && now.getDate() === 25){
       note.textContent = "IT IS CHRISTMAS! We are going home now. Bye!";
@@ -493,32 +506,17 @@ footer a{font-weight:800}
   tick();
   setInterval(tick, 20000);
 
-  /* ---------- Hidden elf hunt ---------- */
-  var miniSvg =
-    '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-    '<path d="M14 26C16 12 22 6 30 6s14 6 16 20z" fill="#d7263d"/>' +
-    '<rect x="12" y="24" width="36" height="8" rx="4" fill="#fff8ec"/>' +
-    '<circle cx="30" cy="4" r="5" fill="#fff8ec"/>' +
-    '<path d="M16 34c0-4 6-6 14-6s14 2 14 6v6c0 8-7 12-14 12s-14-4-14-12z" fill="#ffd9b8"/>' +
-    '<path d="M16 36l-8 4c-2 1-2 4 0 4l8 2z" fill="#ffd9b8"/>' +
-    '<path d="M44 36l8 4c2 1 2 4 0 4l-8 2z" fill="#ffd9b8"/>' +
-    '<circle cx="24" cy="40" r="2.6" fill="#14301f"/><circle cx="36" cy="40" r="2.6" fill="#14301f"/>' +
-    '<circle cx="19" cy="45" r="3.4" fill="#ff8fa0" opacity=".8"/>' +
-    '<circle cx="41" cy="45" r="3.4" fill="#ff8fa0" opacity=".8"/>' +
-    '<path d="M25 46q5 5 10 0" stroke="#14301f" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-    '</svg>';
-
+  /* ---------- Hidden elf hunt: six real elves, really hidden ---------- */
   var spots = [
-    { host: ".topbar",      top: "-6px",   left: "52%",  rot: "-18deg" },
-    { host: ".hero",        top: "12px",   left: "6px",  rot: "14deg"  },
-    { host: ".button-zone", top: "-14px",  left: "88%",  rot: "-10deg" },
-    { host: "#countdown",   top: "-20px",  left: "26%",  rot: "20deg"  },
-    { host: ".hunt",        top: "60%",    left: "92%",  rot: "-24deg" },
-    { host: ".letter",      top: "-16px",  left: "72%",  rot: "12deg"  }
+    { pic:"elf-2", host:".topbar",      top:"-8px",  left:"54%", rot:"-18deg" },
+    { pic:"elf-5", host:".hero",        top:"14px",  left:"8px", rot:"14deg"  },
+    { pic:"elf-6", host:".button-zone", top:"-18px", left:"87%", rot:"-10deg" },
+    { pic:"elf-1", host:"#countdown",   top:"-24px", left:"25%", rot:"20deg"  },
+    { pic:"elf-3", host:".hunt",        top:"58%",   left:"90%", rot:"-24deg" },
+    { pic:"elf-4", host:".letter",      top:"-20px", left:"71%", rot:"12deg"  }
   ];
 
-  var found = 0;
-  var total = spots.length;
+  var found = 0, total = spots.length;
   var countEl = document.getElementById("foundCount");
   var msgEl = document.getElementById("huntMsg");
   var cheers = ["You found one! 🔔","Caught us! 🎁","Nice eyes! ❄️","Found another! 🍪","Only one more! 🎄"];
@@ -533,7 +531,12 @@ footer a{font-weight:800}
     btn.style.top = spot.top;
     btn.style.left = spot.left;
     btn.style.transform = "rotate(" + spot.rot + ")";
-    btn.innerHTML = miniSvg;
+    btn.innerHTML =
+      '<picture>' +
+      '<source srcset="/elf-assets/' + spot.pic + '-sm.webp" type="image/webp">' +
+      '<img src="/elf-assets/' + spot.pic + '-sm.jpg" width="160" height="160" alt="">' +
+      '</picture>' +
+      '<span class="tick" aria-hidden="true">\u2713</span>';
     btn.setAttribute("aria-label", "Hidden elf number " + (idx + 1) + ". Tap to find.");
     btn.addEventListener("click", function(){
       if(btn.classList.contains("found")) return;
