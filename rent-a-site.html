@@ -250,6 +250,17 @@ img{max-width:100%;display:block}
         page: location.pathname
       });
     }, true);
+    /* A visitor who skips the tier buttons and picks a plan straight from the
+       form's dropdown is also choosing a plan; that path reported nothing. */
+    const planSel = document.getElementById('plan');
+    if (planSel) planSel.addEventListener('change', function () {
+      if (!planSel.value) return;
+      analytics.trackEvent('plan_selected', {
+        plan: planSel.value.split(' ')[0],
+        page: location.pathname,
+        source: 'form_select'
+      });
+    });
     const form = document.querySelector('form[name="rent-a-site-inquiry"]');
     if (form) form.addEventListener('submit', function () {
       const sel = document.getElementById('plan');
