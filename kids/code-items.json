@@ -34,8 +34,12 @@
     "win": "That is a real web page. Not a pretend one. The same two tags are on the front page of every newspaper site in the world.",
     "teach": [
       {
-        "h": "What a tag actually is",
-        "p": "A browser reads your page from the top down, like reading a list of instructions. On its own, text means nothing to it. A tag is how you tell it what a piece of text IS. Tags are always wrapped in angle brackets so the browser can tell them apart from your actual words."
+        "h": "What you are actually writing",
+        "p": "HTML stands for HyperText Markup Language, and the word that matters there is markup. Before computers, an editor would go through a writer's pages with a red pen and mark them up: this line is the title, this bit is a quote, start a new section here. They were not changing the words. They were labelling what each part WAS, so the person setting the type knew what to do with it. That is exactly what you are about to do, except your editor is a browser."
+      },
+      {
+        "h": "Why angle brackets, of all things",
+        "p": "The browser is reading one long stream of characters and it has to somehow tell your instructions apart from your actual writing. So it needs a character that almost never shows up in normal English. Less-than and greater-than signs are rare enough to do the job. That is the entire reason. It also has a consequence you will meet one day: if you ever want a real < to appear in your text, you cannot just type it, because the browser assumes a tag is starting."
       },
       {
         "anatomy": {
@@ -54,22 +58,69 @@
             }
           ],
           "keys": [
-            "The opening tag. It says: a heading starts here. The 1 means it is the most important heading on the page.",
-            "Your actual words. This is the only part a person reads.",
-            "The closing tag. The slash means stop. Same name as the opening tag, with a / in front."
+            "The opening tag. It says: a heading starts here. The 1 is its rank, not its size.",
+            "Your actual words. The only part a person reads.",
+            "The closing tag. The slash means stop. Same name as the opener, with a / in front."
           ]
         }
       },
       {
-        "h": "Why you need the second tag",
-        "p": "Because the browser has no idea where the heading ends. It does not read for meaning the way you do. Without </h1> it just keeps going, and every single word after it becomes part of your heading. Forgetting a closing tag is the number one way a page suddenly looks insane, and it is the first thing to check when it does."
+        "h": "Why the browser cannot work out the ending by itself",
+        "p": "You can see where your heading ends because you understand what it says. The browser understands nothing. It reads left to right, one character at a time, and the only thing that ever tells it a heading has finished is you writing </h1>. Leave it off and it does not guess, it does not warn you, it simply carries on treating everything that follows as part of your heading. This is why a page with one missing closing tag can go strange hundreds of lines further down, and it is why that is the first thing to check when a page looks broken."
       },
       {
-        "h": "Why it is h1 and not 'big'",
-        "p": "This is the part most people never learn. h1 does not mean big. It means most important heading. The big letters are a side effect, and you can change that size any time you like. What you cannot change is the meaning, and the meaning is what Google reads to work out what your page is about, and what a blind person's screen reader announces first. That is why there is h1, h2, h3 and so on, all the way to h6: you are describing the shape of your page, not its size."
+        "h": "What the browser builds out of your tags",
+        "p": "As it reads, it is not drawing anything yet. It is building a structure in memory, a bit like a family tree, with each tag becoming a box that can hold other boxes. Only when that tree is finished does it work out where everything goes and paint it on the screen. Your tags are not decoration. They are the instructions for the shape of that tree, which is why getting them right matters more than it looks."
       },
       {
-        "try": "Change the 1 to a 2 and watch what happens. Now you know what h2 is for."
+        "h": "Now the part almost nobody is taught",
+        "p": "The h1 tag does not mean big. It means the most important heading on the page. The large letters are just how browsers chose to draw that by default, and you can change that size whenever you like without changing what it means."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "<h1> ",
+              "k": 0
+            },
+            {
+              "t": "Dogs"
+            },
+            {
+              "t": "   <h2> ",
+              "k": 1
+            },
+            {
+              "t": "Puppies"
+            },
+            {
+              "t": "   <h3> ",
+              "k": 2
+            },
+            {
+              "t": "Feeding"
+            }
+          ],
+          "keys": [
+            "What the whole page is about. There should only ever be one h1 on a page.",
+            "A main section inside that subject.",
+            "A smaller part inside that section. The ranks run down to h6."
+          ]
+        }
+      },
+      {
+        "p": "Those three together make an outline, exactly like chapters and sub-chapters in a book. You are not choosing three sizes of text. You are describing the shape of the page."
+      },
+      {
+        "h": "Why that outline is not just tidiness",
+        "p": "Someone who cannot see the screen uses a screen reader, and one of the first things it offers is a list of the page's headings so they can jump straight to the part they want. That list is built entirely from your h1, h2 and h3 tags. If you picked h1 because you wanted big letters on a photo caption, their table of contents now says the page is about a photo caption. Google works out what your page is about in a similar way. Both of them are reading your outline, not looking at your font sizes."
+      },
+      {
+        "h": "The mistake, and how to avoid it",
+        "p": "The mistake is choosing a heading tag by how big it looks. The fix is to choose it by where the text sits in your outline, then change the size separately with CSS, which is the next challenge. Pick the meaning first. Make it look right second. Doing those in the wrong order is the single most common beginner habit, and unlearning it later is harder than just starting this way."
+      },
+      {
+        "try": "Change the 1 to a 2 and watch it shrink. You did not make the text less important to you. You just told the browser it is a section rather than the subject."
       }
     ]
   },
@@ -97,47 +148,72 @@
     "win": "You just did what a designer does. Color is about ninety percent of why a website feels like anything at all.",
     "teach": [
       {
-        "h": "Two languages, two jobs",
-        "p": "HTML says what things ARE. CSS says what they LOOK like. They are deliberately kept apart, and that split is one of the oldest ideas on the web. Your h1 is a heading whether it is pink, green or on fire. The look is a separate decision from the meaning."
+        "h": "Why a second language exists at all",
+        "p": "In the very early days there was no CSS. If you wanted red text you wrote it into the HTML itself, on every single piece of text, on every single page. Changing a design meant opening hundreds of files and editing them by hand, and people did exactly that for years. CSS was invented to end it, by pulling every decision about appearance out of the page and into one place."
+      },
+      {
+        "h": "The split, and why it is worth keeping",
+        "p": "HTML says what things ARE. CSS says what they LOOK like. Your h1 is the most important heading on the page whether it is pink, green or invisible, because its meaning and its appearance are now two separate questions. That means you can redesign a whole site without touching a word of its content, and you can change the content without touching the design."
       },
       {
         "anatomy": {
           "code": [
             {
-              "t": "color",
+              "t": "body",
               "k": 0
             },
             {
-              "t": ":",
+              "t": " { ",
+              "k": 4
+            },
+            {
+              "t": "background-color",
               "k": 1
             },
             {
-              "t": " hotpink",
+              "t": ":",
               "k": 2
             },
             {
-              "t": ";",
+              "t": " gold",
               "k": 3
+            },
+            {
+              "t": ";",
+              "k": 4
+            },
+            {
+              "t": " }",
+              "k": 4
             }
           ],
           "keys": [
-            "The property. The thing you want to change. There are hundreds of these.",
-            "A colon. It separates what you are changing from what you are changing it to.",
-            "The value. What you want it changed to.",
-            "A semicolon. It ends this instruction so the next one can start. Forget it and the next line usually stops working."
+            "The selector. WHICH things this rule applies to. Here, the whole page body.",
+            "The property. WHAT you are changing about them.",
+            "A colon. It separates what from what-to.",
+            "The value. What you are changing it to.",
+            "Punctuation the browser needs: braces wrap the rule, and a semicolon ends each line inside it."
           ]
         }
       },
       {
-        "h": "Why keep them separate at all",
-        "p": "Imagine a website with 500 pages and you want every heading to go from blue to green. If the color lived inside each heading you would edit 500 pages by hand. Because it lives in CSS, you edit one line and all 500 change at once. That is the entire reason CSS exists, and it is why real sites put their CSS in its own file instead of inside the page."
+        "h": "Why the punctuation is not optional",
+        "p": "CSS gives the browser no clues from spacing or new lines, because you are allowed to write a whole stylesheet on one line if you want. The semicolon is the only thing marking where one instruction stops and the next starts. Miss one and the browser runs two instructions together, fails to understand the result, and quietly throws both away. It will not tell you. A line that simply does nothing, with no error anywhere, is almost always a missing semicolon or a missing closing brace just above it."
+      },
+      {
+        "h": "What the C in CSS means, and why you should care now",
+        "p": "Cascading. More than one rule can point at the same thing, which sounds like chaos but is the whole point: you set a sensible default for everything, then override it in the few places you want something different. When two rules disagree the browser decides by order and by how specific each one is. Roughly: a rule written later beats one written earlier, and a rule aimed at something precise beats a general one. So if a color refuses to change no matter what you do, you are almost certainly fighting a more specific rule somewhere else, not writing it wrong."
       },
       {
         "h": "The difference between color and background-color",
-        "p": "The color property is the letters themselves. The background-color property is the paint behind them. People mix these up constantly. If you set both to the same thing your text vanishes, which is a genuinely useful trick to understand: the text is still there, still readable by Google and by a screen reader, just invisible to eyes."
+        "p": "The color property is the letters themselves. The background-color property is the paint behind them. People mix these up constantly, and there is a useful thing hiding in that mistake: set both to the same value and your text disappears, but it has not gone anywhere. It is still in the page, still found by Google, still read aloud by a screen reader. What you see is only ever one version of your page."
       },
       {
-        "try": "Set body color and body background-color to the same color. The words are still on the page. Select the area with your mouse and you can see them again."
+        "h": "Where colors come from",
+        "p": "Words like gold and hotpink are a fixed list of about 140 names that browsers agreed on long ago, which is why inventing a name almost never works. The real system underneath is three numbers: how much red, how much green, how much blue, each from 0 to 255. That is what #ff0000 means, in the counting system computers prefer: all the red, none of the green, none of the blue. Every color you have ever seen on a screen is some mixture of those three, including white, which is all three turned up full."
+      },
+      {
+        "try": "Set body color and background-color to the same value. Your words are still there. Drag your mouse across the empty area and you can select them."
       }
     ]
   },
@@ -170,8 +246,8 @@
     "win": "Swap <ul> for <ol> and your list suddenly numbers itself. Same list, one letter different. That is the kind of thing that makes coding feel like a cheat code.",
     "teach": [
       {
-        "h": "Tags go inside other tags",
-        "p": "Up to now each tag stood alone. A list is the first time two kinds of tag work together, and this is the idea the whole rest of the web is built on: tags nest inside other tags, like boxes inside boxes."
+        "h": "The idea everything else is built on",
+        "p": "So far every tag you have written has stood on its own. A list is the first time two kinds of tag have to work together, and once you see how that works you have seen how the entire rest of the web is put together. Tags go inside other tags."
       },
       {
         "anatomy": {
@@ -198,22 +274,38 @@
             }
           ],
           "keys": [
-            "The outer box. ul holds the whole list together.",
-            "An inner box. li means list item, and you need one pair for every single thing in your list.",
+            "The outer box. ul holds the list together and is the thing that makes it a list at all.",
+            "An inner box. li means list item. One pair for every single thing in the list.",
             "Your words, sitting inside both boxes at once."
           ]
         }
       },
       {
-        "h": "The rule that stops it breaking",
-        "p": "Tags have to close in the opposite order they opened. Last one open is first one closed. Think of putting on a coat and then gloves: you take the gloves off first. If you close the ul before you close the li, you have tried to take your coat off through your gloves, and the browser will do something strange rather than tell you off."
+        "h": "What nesting actually creates",
+        "p": "When one tag sits inside another, the browser treats the outer one as the parent and the inner one as its child, and those words are used seriously, not as a cute comparison. Your whole page becomes a family tree of boxes inside boxes, and everything that happens later depends on it. Styling a parent affects its children. Code that goes looking for something walks that tree to find it. Ask a browser to show you any web page's structure and a tree is exactly what it draws."
+      },
+      {
+        "h": "The rule that keeps the tree from collapsing",
+        "p": "Tags must close in the opposite order to how they opened. Last opened, first closed. Think of a coat and then gloves: the gloves came last, so they come off first, and trying to take the coat off through them does not work. Close the ul before you close the li and you have asked for exactly that. The browser will not refuse you, which is the annoying part. It will quietly rearrange things into something it can cope with and hand you a page you did not ask for."
+      },
+      {
+        "h": "Why the indenting is there",
+        "p": "Those spaces in front of each li do absolutely nothing. The browser does not care and the page renders identically without them. They exist purely so a human can see at a glance which things are inside which, and that becomes the difference between finding a mistake in five seconds and not finding it at all. Every professional indents, and none of them do it for the computer."
       },
       {
         "h": "Why ul and ol are different words",
-        "p": "The ul tag means unordered list and ol means ordered list. Unordered means the order does not matter, like a shopping list. Ordered means it does, like the steps in a recipe where step three before step two ruins dinner. The browser shows bullets for one and numbers for the other, but that is just how it chooses to draw them. You are telling it what the list MEANS, and it decides how to show that."
+        "p": "The ul tag means unordered list and ol means ordered list. Unordered means the order carries no meaning, like a shopping list where picking up the milk first changes nothing. Ordered means it does, like the steps in a recipe where doing step three before step two ruins dinner. You are not choosing bullets or numbers. You are telling the browser what the list means, and it picks bullets or numbers because of what you said."
       },
       {
-        "try": "Change both ul tags to ol. You changed one letter in two places and your bullets turned into numbers that count themselves."
+        "h": "Why that is worth being fussy about",
+        "p": "This idea has a name: semantic HTML. Describe the meaning, let the device decide the presentation. It matters because the same page gets used in ways you will never see. A screen reader announces a real list as a list with five items, so the person knows how much is coming. A printer, a watch, a car dashboard and a search engine all make their own decisions from the same markup. A fake list built out of dashes and line breaks looks identical to you and tells all of them nothing."
+      },
+      {
+        "h": "The mistake",
+        "p": "The mistake is typing a dash, some words, then a line break, over and over, because it looks like a list on screen. It is a paragraph wearing a costume. If you find yourself making something look like a thing HTML already has a tag for, stop and go and find that tag. There are more of them than you would think."
+      },
+      {
+        "try": "Change both ul tags to ol. One letter in two places, and your bullets start counting themselves. You never told it to count."
       }
     ]
   },
@@ -246,8 +338,12 @@
     "win": "That is the real thing. Every like button, every menu, every game you play in a browser is this exact idea, just repeated a few thousand times.",
     "teach": [
       {
-        "h": "The third language",
-        "p": "HTML builds the thing. CSS paints it. JavaScript makes it DO something. Three languages, three completely separate jobs, and every website you have ever used is some mix of these three. Everything you have written so far just sits there. This is the one that moves."
+        "h": "The third language, and the last one you need",
+        "p": "HTML builds the thing. CSS paints it. JavaScript makes it do something when a person touches it. Three languages with three jobs that were deliberately kept apart, for the same reason CSS was split off from HTML: so you can change how something behaves without disturbing what it is or how it looks. Everything you have written so far just sits there, no matter what anyone does to it. This is the one that moves."
+      },
+      {
+        "h": "What an event is",
+        "p": "Your code does not run constantly, watching and waiting. The browser notices things happening and announces them: somebody clicked, somebody typed, somebody scrolled, the page finished loading. Each of those is an event. You leave instructions saying which events you care about, and the browser runs your code only when one of them happens. That is why a page can sit there apparently doing nothing for an hour and then react instantly. Nothing was running. Something was listening."
       },
       {
         "anatomy": {
@@ -282,24 +378,36 @@
             }
           ],
           "keys": [
-            "An ordinary heading, same as the one you made on day one.",
-            "An id. A name tag. You are naming this heading 'words' so that other code can find this exact one and not some other heading.",
-            "A button. It does nothing at all on its own.",
-            "onclick. This is the trigger. It means: when a human clicks this, run what comes next.",
-            "The instruction. Find the thing called words, and change its text to Boop."
+            "An ordinary heading, the same tag you learned on day one.",
+            "An id. A name tag. You are naming this heading so other code can find this exact one.",
+            "A button. On its own it does nothing whatsoever.",
+            "onclick. The trigger. It means: when a person clicks this, run what comes next.",
+            "The instruction itself. Find the thing called words and change its text."
           ]
         }
       },
       {
         "h": "Why anything needs a name",
-        "p": "Your page might have forty headings on it. When you say change the text, the browser has a fair question: which one? An id answers that. It is exactly like your name being called in a room full of people, which is why an id should only ever be used once on a page. Two things with the same name and nobody knows who is being called."
+        "p": "Your page might hold forty headings. When you say change the text, the browser has a completely fair question: which one? An id answers it. It is your name being called in a room full of people, which is also why an id must only be used once on a page. Two things with the same name and the browser just takes the first one it finds, every time, and the other one sits there apparently broken for no visible reason."
       },
       {
-        "h": "What textContent means",
-        "p": "The textContent part means the words inside something. So words.textContent means the words inside the thing named words, and putting = after it means change them to this. That pattern, find a thing then change part of it, is most of what JavaScript ever does. Every like button, every dropdown menu, every score that ticks up in a game is this same move repeated."
+        "h": "The difference between an id and a class",
+        "p": "An id names one specific thing. A class marks a group of things that should be treated the same way, and you can put the same class on fifty items. Rule of thumb: if you are pointing at one thing, use an id. If you are describing a kind of thing, use a class. Most real pages use far more classes than ids."
       },
       {
-        "try": "Add a second button underneath that changes the same heading to something else. Two buttons, one target."
+        "h": "What you are actually changing",
+        "p": "Remember that tree of boxes the browser built while reading your HTML. It does not throw that away once the page is drawn. It keeps it, alive, and your JavaScript can reach into it and alter it, after which the browser redraws whatever changed. That live tree has a name, the DOM, and the distinction underneath it is worth holding on to: your HTML was the starting instructions, written once. The DOM is the living page, and it can end up quite different from what you typed."
+      },
+      {
+        "h": "And textContent",
+        "p": "The textContent part means the words inside something. So words.textContent is the words inside the thing named words, and putting = after it means replace them with this. Find a thing, then change part of it. That pattern is most of what JavaScript ever does, and every like button, dropdown menu and score counter you have ever used is that same move repeated."
+      },
+      {
+        "h": "What a professional would do differently",
+        "p": "Writing onclick straight into the tag works and it is the clearest way to see the idea, which is why it is here. On real sites you will almost never see it, because it puts behavior back inside the markup, the exact mixing the three languages were separated to avoid. The grown-up version keeps the code in its own file and attaches it with addEventListener. Same idea, tidier home. You now know what that line is doing when you meet it."
+      },
+      {
+        "try": "Add a second button underneath that changes the same heading to something different. Two triggers, one target. That is how a real interface works."
       }
     ]
   },
@@ -348,8 +456,8 @@
     "win": "You built a web page from an empty box. Five days ago you could not do that. Show somebody.",
     "teach": [
       {
-        "h": "What you actually know now",
-        "p": "Four days ago a web page was a thing other people made. It is worth saying plainly what is now in your head, because it is not a toy version of anything. It is the real set."
+        "h": "What is actually in your head now",
+        "p": "Four challenges ago a web page was a thing other people made. It is worth saying plainly what you now know, because none of it was a simplified version for children."
       },
       {
         "anatomy": {
@@ -374,25 +482,37 @@
             }
           ],
           "keys": [
-            "What things are. Headings, paragraphs, lists, buttons. The structure.",
-            "What they look like. Colors, spacing, fonts. The style.",
-            "What they do when a person touches them. The behavior."
+            "What things are. Headings, paragraphs, lists, buttons. The structure and the meaning.",
+            "What they look like. Colors, spacing, size. The presentation.",
+            "What happens when a person touches them. The behavior."
           ]
         }
       },
       {
-        "p": "Every website in the world is those three working together. There is no fourth secret one, and there is no part of this you have been given a simplified version of."
+        "p": "Every website in the world is those three working together. There is no fourth secret one, and nothing you have been shown is a toy version of the real thing."
       },
       {
-        "h": "How a browser reads what you wrote",
-        "p": "It starts at the top and works down, building as it goes, the same way you would build with bricks. It does not look ahead and it does not guess what you meant. That is why order matters, why an unclosed tag swallows everything after it, and why a mistake near the top can break things further down. When something looks wrong, start reading at the top, not at the broken bit."
+        "h": "What happens in the second before a page appears",
+        "p": "You type an address and press enter. Your computer asks another computer somewhere for that page. What comes back first is just the HTML, as plain text, and often that is a surprisingly small amount. The browser starts reading it immediately, top to bottom, building that tree of boxes. When it hits a line pointing at a stylesheet or an image or a script, it sends off for those too, and keeps reading while it waits. Once it has enough, it works out where every box goes and paints the result. All of that usually happens in well under a second, which is why it feels like the page simply arrived."
       },
       {
-        "h": "Why this is the real thing",
-        "p": "Nothing here is a kids' version. The tags you have used are the same tags on the BBC, on YouTube, on your school's website. Open any page you like, right-click it and choose View Page Source, and you will see h1 and p and ul and button in among the mess. The difference between you and the people who built those is practice and patience, and that is the whole difference."
+        "h": "Why order matters more than you would think",
+        "p": "The browser does not read ahead and it never guesses what you meant to type. It commits to each thing as it reads it. That is why an unclosed tag swallows everything below it, why a style written later can beat one written earlier, and why a mistake near the top of a file can break something near the bottom while the bottom is perfectly fine. When something is wrong, start reading at the top, not at the part that looks broken. The broken part is usually just the first place the damage became visible."
       },
       {
-        "try": "View the source of a site you use every day. Find one h1. It is in there."
+        "h": "The thing that makes HTML bugs so sneaky",
+        "p": "Most programming languages stop and complain when you write something wrong. HTML almost never does. It was designed to be forgiving, so that a tiny mistake could not take a whole page down, and browsers go to real lengths to patch up broken markup and show something anyway. That is good for the web and inconvenient for you, because you get no error message. You get a page that is subtly wrong. So when something looks odd and nothing is complaining, assume a typo rather than a mystery, and check your closing tags first."
+      },
+      {
+        "h": "Why View Source looks like a disaster on real sites",
+        "p": "Open any big website, right-click and choose View Page Source, and you will find a wall of dense nonsense with no spaces and incomprehensible names. That is not what the people who built it typed. Before a site goes out, tools strip every space and comment and shorten every name they can, because smaller files travel faster. They wrote something that looks much more like what you have been writing. Keep looking through the mess and you will find h1 and p and ul and button in there, doing exactly what yours do."
+      },
+      {
+        "h": "Where this goes next, honestly",
+        "p": "Everything after this point is more of the same, in larger amounts. More tags, of which there are around a hundred and you will use perhaps twenty. More CSS, which is mostly about positioning things, the genuinely hard part. More JavaScript, which is where it stops being decoration and starts being programming. Nobody holds all of it in their head and professionals look things up constantly. What you cannot look up is the part you now have: knowing what the pieces are and why they are shaped that way."
+      },
+      {
+        "try": "Build something nobody asked for. That is the actual job."
       }
     ]
   }
