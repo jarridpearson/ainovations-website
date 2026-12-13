@@ -10,7 +10,7 @@
     "hint": "<h1> means big heading. <p> means paragraph. Every tag you open with <h1> you close with </h1>. The text goes in the middle.",
     "requires": [
       {
-        "label": "You used an <h1> heading",
+        "label": "Your heading uses the <h1> tag",
         "test": "<h1>[^<]*[a-zA-Z][^<]*</h1>",
         "regex": true
       },
@@ -21,7 +21,7 @@
         "absent": true
       },
       {
-        "label": "You wrote a <p> paragraph",
+        "label": "You wrote a paragraph with the <p> tag",
         "test": "<p>[^<]*[a-zA-Z][^<]*</p>",
         "regex": true
       },
@@ -133,8 +133,8 @@
         "p": "Imagine a website with 500 pages and you want every heading to go from blue to green. If the color lived inside each heading you would edit 500 pages by hand. Because it lives in CSS, you edit one line and all 500 change at once. That is the entire reason CSS exists, and it is why real sites put their CSS in its own file instead of inside the page."
       },
       {
-        "h": "color versus background-color",
-        "p": "color is the letters themselves. background-color is the paint behind them. People mix these up constantly. If you set both to the same thing your text vanishes, which is a genuinely useful trick to understand: the text is still there, still readable by Google and by a screen reader, just invisible to eyes."
+        "h": "The difference between color and background-color",
+        "p": "The color property is the letters themselves. The background-color property is the paint behind them. People mix these up constantly. If you set both to the same thing your text vanishes, which is a genuinely useful trick to understand: the text is still there, still readable by Google and by a screen reader, just invisible to eyes."
       },
       {
         "try": "Set body color and body background-color to the same color. The words are still on the page. Select the area with your mouse and you can see them again."
@@ -210,7 +210,7 @@
       },
       {
         "h": "Why ul and ol are different words",
-        "p": "ul is an unordered list, ol is an ordered list. Unordered means the order does not matter, like a shopping list. Ordered means it does, like the steps in a recipe where step three before step two ruins dinner. The browser shows bullets for one and numbers for the other, but that is just how it chooses to draw them. You are telling it what the list MEANS, and it decides how to show that."
+        "p": "The ul tag means unordered list and ol means ordered list. Unordered means the order does not matter, like a shopping list. Ordered means it does, like the steps in a recipe where step three before step two ruins dinner. The browser shows bullets for one and numbers for the other, but that is just how it chooses to draw them. You are telling it what the list MEANS, and it decides how to show that."
       },
       {
         "try": "Change both ul tags to ol. You changed one letter in two places and your bullets turned into numbers that count themselves."
@@ -296,7 +296,7 @@
       },
       {
         "h": "What textContent means",
-        "p": "textContent is the words inside something. So words.textContent means the words inside the thing named words, and putting = after it means change them to this. That pattern, find a thing then change part of it, is most of what JavaScript ever does. Every like button, every dropdown menu, every score that ticks up in a game is this same move repeated."
+        "p": "The textContent part means the words inside something. So words.textContent means the words inside the thing named words, and putting = after it means change them to this. That pattern, find a thing then change part of it, is most of what JavaScript ever does. Every like button, every dropdown menu, every score that ticks up in a game is this same move repeated."
       },
       {
         "try": "Add a second button underneath that changes the same heading to something else. Two buttons, one target."
@@ -359,16 +359,14 @@
               "k": 0
             },
             {
-              "t": " + ",
-              "k": 3
+              "t": " + "
             },
             {
               "t": "CSS",
               "k": 1
             },
             {
-              "t": " + ",
-              "k": 3
+              "t": " + "
             },
             {
               "t": "JavaScript",
@@ -378,10 +376,12 @@
           "keys": [
             "What things are. Headings, paragraphs, lists, buttons. The structure.",
             "What they look like. Colors, spacing, fonts. The style.",
-            "What they do when a person touches them. The behavior.",
-            "Every website in the world is these three together. There is no fourth secret one."
+            "What they do when a person touches them. The behavior."
           ]
         }
+      },
+      {
+        "p": "Every website in the world is those three working together. There is no fourth secret one, and there is no part of this you have been given a simplified version of."
       },
       {
         "h": "How a browser reads what you wrote",

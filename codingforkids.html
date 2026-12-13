@@ -69,6 +69,39 @@
   var items = [];
   var current = 0;
 
+  /* Puts a bold lead-in and a body into an element WITHOUT parsing the body
+     as HTML. The lessons and labels talk about real tags like <h1>, so any
+     innerHTML here turns the words being explained into actual elements. */
+  function says(el, lead, body){
+    el.innerHTML = "";
+    if(lead){
+      var b = document.createElement("b");
+      b.textContent = lead;
+      el.appendChild(b);
+    }
+    if(body){ el.appendChild(document.createTextNode(body)); }
+  }
+
+  /* Chip contents, built as nodes so a title is never parsed either. */
+  function fillChip(btn, n, title, isNew){
+    btn.innerHTML = "";
+    var num = document.createElement("span");
+    num.className = "n";
+    var inner = document.createElement("span");
+    inner.textContent = n;
+    num.appendChild(inner);
+    btn.appendChild(num);
+    var t = document.createElement("span");
+    t.textContent = title;
+    btn.appendChild(t);
+    if(isNew){
+      var nb = document.createElement("span");
+      nb.className = "new";
+      nb.textContent = "NEW";
+      btn.appendChild(nb);
+    }
+  }
+
   function done(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || "[]"); } catch(e){ return []; } }
   function markDone(id){
     var d = done();
@@ -89,9 +122,7 @@
       b.type = "button";
       b.className = "chip" + (d.indexOf(it.id) > -1 ? " done" : "");
       b.setAttribute("aria-current", i === current ? "true" : "false");
-      b.innerHTML = '<span class="n"><span>' + (i+1) + '</span></span>' +
-                    '<span>' + it.title + '</span>' +
-                    (isNew(it) ? ' <span class="new">NEW</span>' : '');
+      fillChip(b, i+1, it.title, isNew(it));
       b.addEventListener("click", function(){ current = i; render(); });
       chipBox.appendChild(b);
     });
@@ -124,10 +155,12 @@
     var shown = {};
     a.code.forEach(function(piece){
       var sp = document.createElement("span");
-      sp.className = "anat-part k" + piece.k;
+      var keyed = piece.k !== undefined && piece.k !== null;
+      /* A piece with no k is plain punctuation: no color, no number. */
+      sp.className = keyed ? ("anat-part k" + piece.k) : "anat-part";
       /* textContent, so < and > appear as characters instead of becoming tags */
       sp.textContent = piece.t;
-      if(!shown[piece.k]){
+      if(keyed && !shown[piece.k]){
         shown[piece.k] = true;
         var sup = document.createElement("sup");
         sup.textContent = piece.k + 1;
@@ -200,7 +233,7 @@
     }
 
     var goal = document.createElement("p"); goal.className = "goal";
-    goal.innerHTML = "<b>Your job:</b> " + it.goal;
+    says(goal, "Your job: ", it.goal);
     p.appendChild(goal);
 
     var lab = document.createElement("div"); lab.className = "lab";
@@ -226,7 +259,11 @@
     var list = document.createElement("ul"); list.className = "checklist";
     it.requires.forEach(function(r){
       var li = document.createElement("li");
-      li.innerHTML = '<span class="box"></span><span>' + r.label + '</span>';
+      var box = document.createElement("span");
+      box.className = "box";
+      var lab = document.createElement("span");
+      lab.textContent = r.label;      /* labels name real tags; never parse them */
+      li.appendChild(box); li.appendChild(lab);
       list.appendChild(li);
     });
 
@@ -281,13 +318,7 @@
 
     hintBtn.addEventListener("click", function(){
       hint.className = "why show right";
-      hint.innerHTML = "";
-      var hb = document.createElement("b");
-      hb.textContent = "Hint";
-      hint.appendChild(hb);
-      /* textContent, not innerHTML: the hints contain real tags like <ul> and
-         must be shown as literal text, not parsed as markup */
-      hint.appendChild(document.createTextNode(it.hint));
+      says(hint, "Hint", it.hint);
     });
 
     reset.addEventListener("click", function(){
