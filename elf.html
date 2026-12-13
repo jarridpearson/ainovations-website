@@ -159,6 +159,25 @@ h2 .emoji{font-size:.8em}
 .letter p{margin:0 0 16px}
 .sign{margin-top:26px;font-weight:800;color:var(--red-dark);font-size:21px}
 .sign small{display:block;color:var(--green-deep);font-weight:700;font-size:15px}
+.naughty{position:relative;padding:clamp(22px,4vw,40px);border-radius:26px;background:var(--cream);color:var(--ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.32);max-width:780px;margin:0 auto;border:3px dashed rgba(20,48,31,.28)}
+.naughty .lede{text-align:center;font-weight:700;margin:0 0 22px;color:var(--green-deep);font-size:clamp(16px,2.1vw,20px)}
+.entry{position:relative;display:flex;gap:14px;align-items:flex-start;padding:26px 16px 52px;border-radius:20px;
+  background:rgba(15,122,74,.09);border:2px solid rgba(15,122,74,.26)}
+.entry .no{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;
+  font-size:21px;display:grid;place-items:center;box-shadow:0 4px 0 var(--red-dark)}
+.entry .who{margin:0;font-size:clamp(30px,6.4vw,54px);font-weight:800;letter-spacing:.02em;color:var(--red-dark);line-height:1}
+.entry .why{margin:12px 0 0;font-weight:600;line-height:1.45}
+.entry .why b{color:var(--green-deep)}
+.stamp{position:absolute;right:14px;bottom:4px;transform:rotate(-13deg);color:var(--red);border:5px solid var(--red);
+  border-radius:10px;padding:4px 12px;font-weight:800;font-size:clamp(17px,3.2vw,28px);letter-spacing:.09em;
+  background:var(--cream);opacity:.92}
+.stamp.thump{animation:thump .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes thump{0%{transform:rotate(-13deg) scale(2.8);opacity:0}55%{opacity:1}100%{transform:rotate(-13deg) scale(1);opacity:.92}}
+.verdict{margin:30px 0 0;padding:18px 20px;border-radius:18px;background:var(--green-deep);color:#fff;
+  font-weight:700;text-align:center;line-height:1.45}
+.verdict b{color:var(--gold)}
+@media(max-width:520px){.entry{flex-direction:column;padding-bottom:66px}.stamp{right:8px}}
 
 footer{margin-top:54px;padding:26px 0 40px;text-align:center;font-size:15px;font-weight:600;color:#d8f2e3}
 footer a{font-weight:800}
@@ -256,6 +275,26 @@ footer a{font-weight:800}
       <div class="card"><span class="num">4</span><div>We are <b>counting the sleeps</b> until Christmas for you, further down. We check it every single minute.</div></div>
       <div class="card"><span class="num">5</span><div>We taught this website to <b>jingle</b>. Press anything down there and turn your sound on.</div></div>
       <div class="card"><span class="num">6</span><div>We built this whole page while everyone was asleep. The green, the snow, the <b>candy stripes</b> at the top. All us.</div></div>
+    </div>
+  </section>
+
+  <!-- NAUGHTY LIST: one name on it, and it is not a kid's -->
+  <section class="section">
+    <h2><span class="emoji">📜</span> The Naughty List</h2>
+    <div class="naughty">
+      <p class="lede">There is one name on it. One. He knows exactly what he did.</p>
+      <div class="entry">
+        <span class="no">1</span>
+        <div>
+          <p class="who">Jarrid</p>
+          <p class="why"><b>Reason:</b> We caught him trying to find a way to get us off this website. Clicking
+            around. Hunting for the off switch. He thought nobody was watching him do it. All six of us were
+            watching him do it.</p>
+        </div>
+        <span class="stamp" id="naughtyStamp">NAUGHTY</span>
+      </div>
+      <p class="verdict">We will leave when <b>we</b> are ready. Not one minute before. And Jarrid is
+        <b>nowhere near good enough</b> to take us out of here.</p>
     </div>
   </section>
 
@@ -555,6 +594,23 @@ footer a{font-weight:800}
     });
     host.appendChild(btn);
   });
+})();
+
+/* NAUGHTY LIST: the stamp thumps down the first time it scrolls into view */
+(function(){
+  var stamp = document.getElementById("naughtyStamp");
+  if(!stamp) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        stamp.classList.add("thump");
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.6 });
+  io.observe(stamp);
 })();
 </script>
 </body>
