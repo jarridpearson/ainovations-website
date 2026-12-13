@@ -1,0 +1,187 @@
+{
+  "note": "Topics the Friday kids-weekly routine works through, oldest first. The routine takes the first unused topic from each list, builds the activity, then sets used:true. When a list drops below 6 unused topics the routine adds new ones.",
+  "ai": [
+    {
+      "topic": "What an AI actually is, and why it is not alive or thinking about you",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Why AI is terrible at counting things and bad at very recent news",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Telling a real photo from an AI-made one",
+      "type": "spot",
+      "used": false
+    },
+    {
+      "topic": "Somebody online is probably not who they say they are",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "When AI gives you two different answers to the same question",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Using AI to study for a test the smart way",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "AI and art: when it is yours and when it is not",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "Why your teacher can usually tell, and why that is not the main reason to stop",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Asking AI about something sad or scary, and when to go to a person instead",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "AI being confidently wrong about math",
+      "type": "spot",
+      "used": false
+    },
+    {
+      "topic": "Deepfake videos and why seeing is not believing any more",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Using AI to learn a language without letting it do the talking",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "What happens to what you type after you hit send",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "AI in games you already play, and how to spot it",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "When somebody uses AI to be mean to you",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Checking a fact in under a minute",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "AI writing in your voice, and why it never quite does",
+      "type": "spot",
+      "used": false
+    },
+    {
+      "topic": "Group projects where one kid used AI and nobody else did",
+      "type": "choose",
+      "used": false
+    },
+    {
+      "topic": "Jobs AI is bad at and will stay bad at for a long time",
+      "type": "sort",
+      "used": false
+    },
+    {
+      "topic": "Asking better follow-up questions instead of starting over",
+      "type": "choose",
+      "used": false
+    }
+  ],
+  "code": [
+    {
+      "topic": "Links: send somebody somewhere else",
+      "used": false
+    },
+    {
+      "topic": "Pictures: putting an image on your page",
+      "used": false
+    },
+    {
+      "topic": "Making text bold, italic and crossed out",
+      "used": false
+    },
+    {
+      "topic": "Boxes: div and giving things a border",
+      "used": false
+    },
+    {
+      "topic": "Centering things, which is famously the hardest easy thing in coding",
+      "used": false
+    },
+    {
+      "topic": "A table: rows and columns",
+      "used": false
+    },
+    {
+      "topic": "Hover: making something change when the mouse goes over it",
+      "used": false
+    },
+    {
+      "topic": "Fonts: changing how the letters are shaped",
+      "used": false
+    },
+    {
+      "topic": "A counter button that counts up",
+      "used": false
+    },
+    {
+      "topic": "Hiding and showing something with a button",
+      "used": false
+    },
+    {
+      "topic": "A text box that reads what you typed",
+      "used": false
+    },
+    {
+      "topic": "Rounded corners and shadows",
+      "used": false
+    },
+    {
+      "topic": "Two things side by side with flexbox",
+      "used": false
+    },
+    {
+      "topic": "A page that asks your name and says hello back",
+      "used": false
+    },
+    {
+      "topic": "Random: a button that picks a random answer",
+      "used": false
+    },
+    {
+      "topic": "Emoji as a picture, and why size works differently",
+      "used": false
+    },
+    {
+      "topic": "Making the page look right on a phone",
+      "used": false
+    },
+    {
+      "topic": "A simple quiz with a right answer",
+      "used": false
+    },
+    {
+      "topic": "Changing a color with code instead of by hand",
+      "used": false
+    },
+    {
+      "topic": "Your own joke machine",
+      "used": false
+    }
+  ]
+}

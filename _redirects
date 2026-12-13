@@ -177,6 +177,11 @@
 # nav and noindex, so it never competes with a real marketing page.
 /elf /elf.html 200
 
+# Kids tracks. Free activity pages, indexable, nothing collected from a child.
+# A new activity is added to each on Fridays by the kids-weekly routine.
+/aiforkids /aiforkids.html 200
+/codingforkids /codingforkids.html 200
+
 
 # Old descriptive URLs from the first build -> keep any indexing alive.
 /ai-automation-central-new-york /ai-automation-central-new-york.html 200

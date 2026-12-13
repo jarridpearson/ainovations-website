@@ -1,0 +1,159 @@
+[
+  {
+    "id": "your-name-enormous",
+    "added": "2026-12-13",
+    "type": "code",
+    "title": "Your Name, Enormous",
+    "blurb": "Every website you have ever used is made of little labels called tags. Here is your first one.",
+    "goal": "Put your own name on the screen as a big heading, then add one sentence under it.",
+    "starter": "<h1>Type your name here</h1>\n<p>And something true about you here.</p>",
+    "hint": "<h1> means big heading. <p> means paragraph. Every tag you open with <h1> you close with </h1>. The text goes in the middle.",
+    "requires": [
+      {
+        "label": "You used an <h1> heading",
+        "test": "<h1>[^<]*[a-zA-Z][^<]*</h1>",
+        "regex": true
+      },
+      {
+        "label": "You changed the heading to your own words",
+        "test": "<h1>\\s*Type your name here\\s*</h1>",
+        "regex": true,
+        "absent": true
+      },
+      {
+        "label": "You wrote a <p> paragraph",
+        "test": "<p>[^<]*[a-zA-Z][^<]*</p>",
+        "regex": true
+      },
+      {
+        "label": "You changed the paragraph too",
+        "test": "And something true about you here",
+        "absent": true
+      }
+    ],
+    "win": "That is a real web page. Not a pretend one. The same two tags are on the front page of every newspaper site in the world."
+  },
+  {
+    "id": "paint-it",
+    "added": "2026-12-13",
+    "type": "code",
+    "title": "Paint It",
+    "blurb": "Tags decide what is on the page. Style decides what it looks like. Time to make it loud.",
+    "goal": "Make your heading a color you like, and give the whole page a different background color.",
+    "starter": "<h1 style=\"color: blue\">Make me a better color</h1>\n<p>Change the background behind me too.</p>\n\n<style>\n  body { background-color: white; }\n</style>",
+    "hint": "Try hotpink, tomato, gold, rebeccapurple, midnightblue, or any color you can think of. Most of them are real. If nothing happens, you probably spelled it in a way the browser does not know.",
+    "requires": [
+      {
+        "label": "Your heading has a color that is not blue",
+        "test": "<h1[^>]*style=\"[^\"]*color:\\s*(?!blue)[a-zA-Z#][^\";]*",
+        "regex": true
+      },
+      {
+        "label": "The page background is not white any more",
+        "test": "background-color:\\s*(?!white)[a-zA-Z#][^;}]*",
+        "regex": true
+      }
+    ],
+    "win": "You just did what a designer does. Color is about ninety percent of why a website feels like anything at all."
+  },
+  {
+    "id": "your-top-five",
+    "added": "2026-12-13",
+    "type": "code",
+    "title": "Your Top Five",
+    "blurb": "Lists are everywhere. Every menu, every scoreboard, every set of search results is a list underneath.",
+    "goal": "Build a list of five of your favorite things, with a heading above it.",
+    "starter": "<h2>My top five</h2>\n<ul>\n  <li>First thing</li>\n  <li>Second thing</li>\n</ul>",
+    "hint": "<ul> starts the list and </ul> ends it. Each thing inside gets its own <li>thing</li>. You need five of them. Try swapping <ul> for <ol> at both ends and see what happens.",
+    "requires": [
+      {
+        "label": "You have a list",
+        "test": "<ul>|<ol>",
+        "regex": true
+      },
+      {
+        "label": "You have five things in it",
+        "test": "COUNT:<li:5",
+        "count": true
+      },
+      {
+        "label": "You wrote your own things, not the starter ones",
+        "test": "First thing",
+        "absent": true
+      }
+    ],
+    "win": "Swap <ul> for <ol> and your list suddenly numbers itself. Same list, one letter different. That is the kind of thing that makes coding feel like a cheat code."
+  },
+  {
+    "id": "a-button-that-talks",
+    "added": "2026-12-13",
+    "type": "code",
+    "title": "A Button That Talks",
+    "blurb": "So far your page just sits there. Now you are going to make it do something when a human touches it.",
+    "goal": "Make a button that changes the words on the page when somebody clicks it.",
+    "starter": "<h1 id=\"words\">Nothing has happened yet</h1>\n\n<button onclick=\"words.textContent = 'You clicked me!'\">\n  Press me\n</button>",
+    "hint": "The id is a name tag. The button reaches for the thing with that name and changes its text. Change what is inside the quotes to make it say whatever you want. Add a second button that says something else.",
+    "requires": [
+      {
+        "label": "You have a button",
+        "test": "<button",
+        "regex": false
+      },
+      {
+        "label": "Your button does something when clicked",
+        "test": "onclick\\s*=",
+        "regex": true
+      },
+      {
+        "label": "You wrote your own message, not the starter one",
+        "test": "You clicked me!",
+        "absent": true
+      }
+    ],
+    "win": "That is the real thing. Every like button, every menu, every game you play in a browser is this exact idea, just repeated a few thousand times."
+  },
+  {
+    "id": "your-own-page",
+    "added": "2026-12-13",
+    "type": "code",
+    "title": "Your Own Page",
+    "blurb": "Nothing new to learn here. This one is just yours.",
+    "goal": "Build a page about absolutely anything you want, using everything from the first four. Use a heading, a paragraph, a list, a color and a button.",
+    "starter": "<h1 style=\"color: rebeccapurple\">My page</h1>\n<p>This page is about...</p>\n\n<h2>Things I know about it</h2>\n<ul>\n  <li></li>\n  <li></li>\n  <li></li>\n</ul>\n\n<button onclick=\"alert('hello')\">Click me</button>\n\n<style>\n  body { background-color: lavender; font-family: sans-serif; }\n</style>",
+    "hint": "There is no wrong answer here. Favorite animal, your dog, a game, a made-up country, a restaurant that does not exist. Steal anything you want from the first four challenges.",
+    "requires": [
+      {
+        "label": "A heading",
+        "test": "<h1|<h2",
+        "regex": true
+      },
+      {
+        "label": "A paragraph with your own words",
+        "test": "<p>[^<]*[a-zA-Z][^<]*</p>",
+        "regex": true
+      },
+      {
+        "label": "A list with something in it",
+        "test": "<li>[^<]*[a-zA-Z][^<]*</li>",
+        "regex": true
+      },
+      {
+        "label": "A color somewhere",
+        "test": "color:",
+        "regex": false
+      },
+      {
+        "label": "A button",
+        "test": "<button",
+        "regex": false
+      },
+      {
+        "label": "You replaced the starter text",
+        "test": "This page is about\\.\\.\\.",
+        "regex": true,
+        "absent": true
+      }
+    ],
+    "win": "You built a web page from an empty box. Five days ago you could not do that. Show somebody."
+  }
+]

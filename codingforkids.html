@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding For Kids: Write Real HTML, See It Happen | AInovations</title>
+<meta name="description" content="Free coding challenges for kids 8 to 14. Type real HTML on the left, watch the page build itself on the right. Nothing to install, works on a school Chromebook, no sign-up.">
+<link rel="canonical" href="https://ainovations.net/codingforkids">
+<meta name="theme-color" content="#13a89a">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInovations">
+<meta property="og:title" content="Coding For Kids: Write Real HTML, See It Happen">
+<meta property="og:description" content="Type real code on the left, watch it happen on the right. Nothing to install. A new challenge every Friday.">
+<meta property="og:url" content="https://ainovations.net/codingforkids">
+<meta property="og:image" content="https://ainovations.net/ainovationslogo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kids/kids.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/"><img src="/ainovations-logo-header.png" alt="AInovations" width="200" height="60"></a>
+  <a class="back" href="/aiforkids">Try the AI one &rarr;</a>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">Free &middot; Nothing to install &middot; New one every Friday</span>
+    <h1>Coding For Kids: <span class="hl">Type It, Watch It</span></h1>
+    <p class="lede">Real code, not a pretend version of it. You type on one side and the page builds itself
+      on the other side while you type.</p>
+  </section>
+
+  <section class="picker">
+    <h2>Pick a challenge</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div id="stage"></div>
+
+  <section class="grown">
+    <h2>For the grown-ups</h2>
+    <p>This is real HTML and CSS, the same languages every website is built from, running in your own
+      browser. There is nothing to install and it works fine on a school Chromebook.</p>
+    <p>Nothing is collected. We never ask your child for a name or an email address, and the code they
+      write never leaves the device it was typed on. Which also means it is not saved, so if the page is
+      closed the work is gone.</p>
+    <p>A new challenge appears every Friday, and another on <a href="/aiforkids">the AI page</a>.</p>
+    <p>Built by <a href="/">AInovations</a>, who build and run websites and apps for small businesses
+      in Central New York.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="/aiforkids">AI for kids &rarr;</a> &nbsp;&middot;&nbsp; <a href="/">AInovations</a></p>
+</footer>
+
+<script>
+(function(){
+  var DONE_KEY = "c4k-done";
+  var stage = document.getElementById("stage");
+  var chipBox = document.getElementById("chips");
+  var items = [];
+  var current = 0;
+
+  function done(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || "[]"); } catch(e){ return []; } }
+  function markDone(id){
+    var d = done();
+    if(d.indexOf(id) === -1){ d.push(id); try{ localStorage.setItem(DONE_KEY, JSON.stringify(d)); }catch(e){} }
+    drawChips();
+  }
+  function isNew(it){
+    if(!it.added) return false;
+    var days = (Date.now() - Date.parse(it.added + "T00:00:00")) / 86400000;
+    return days >= 0 && days < 8;
+  }
+
+  function drawChips(){
+    var d = done();
+    chipBox.innerHTML = "";
+    items.forEach(function(it, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (d.indexOf(it.id) > -1 ? " done" : "");
+      b.setAttribute("aria-current", i === current ? "true" : "false");
+      b.innerHTML = '<span class="n"><span>' + (i+1) + '</span></span>' +
+                    '<span>' + it.title + '</span>' +
+                    (isNew(it) ? ' <span class="new">NEW</span>' : '');
+      b.addEventListener("click", function(){ current = i; render(); });
+      chipBox.appendChild(b);
+    });
+  }
+
+  /* one test from the item's requires list, run against the kid's code */
+  function passes(rule, code){
+    var hit;
+    if(rule.count){
+      var bits = rule.test.split(":");          /* COUNT:<li :5 */
+      var needle = bits[1], n = parseInt(bits[2], 10);
+      var found = code.split(needle).length - 1;
+      hit = found >= n;
+    } else if(rule.regex){
+      try { hit = new RegExp(rule.test, "i").test(code); }
+      catch(e){ hit = code.toLowerCase().indexOf(rule.test.toLowerCase()) > -1; }
+    } else {
+      hit = code.toLowerCase().indexOf(rule.test.toLowerCase()) > -1;
+    }
+    return rule.absent ? !hit : hit;
+  }
+
+  function render(){
+    var it = items[current];
+    if(!it) return;
+    stage.innerHTML = "";
+
+    var p = document.createElement("section");
+    p.className = "panel";
+    var h = document.createElement("h2"); h.textContent = it.title;
+    var bl = document.createElement("p"); bl.className = "blurb"; bl.textContent = it.blurb;
+    var goal = document.createElement("p"); goal.className = "goal";
+    goal.innerHTML = "<b>Your job:</b> " + it.goal;
+    p.appendChild(h); p.appendChild(bl); p.appendChild(goal);
+
+    var lab = document.createElement("div"); lab.className = "lab";
+
+    var left = document.createElement("div"); left.className = "side";
+    var ll = document.createElement("p"); ll.className = "label"; ll.textContent = "You type here";
+    var ta = document.createElement("textarea");
+    ta.className = "code"; ta.spellcheck = false; ta.value = it.starter;
+    ta.setAttribute("aria-label", "Your code for " + it.title);
+    left.appendChild(ll); left.appendChild(ta);
+
+    var right = document.createElement("div"); right.className = "side";
+    var rl = document.createElement("p"); rl.className = "label"; rl.textContent = "It happens here";
+    var frame = document.createElement("iframe");
+    frame.className = "preview";
+    frame.setAttribute("sandbox", "allow-scripts");
+    frame.setAttribute("title", "Live preview of your code");
+    right.appendChild(rl); right.appendChild(frame);
+
+    lab.appendChild(left); lab.appendChild(right);
+    p.appendChild(lab);
+
+    var list = document.createElement("ul"); list.className = "checklist";
+    it.requires.forEach(function(r){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="box"></span><span>' + r.label + '</span>';
+      list.appendChild(li);
+    });
+
+    var result = document.createElement("p"); result.className = "result";
+
+    var btns = document.createElement("div"); btns.className = "labbtns";
+    var check = document.createElement("button");
+    check.type = "button"; check.className = "go"; check.textContent = "Check my work";
+    var hintBtn = document.createElement("button");
+    hintBtn.type = "button"; hintBtn.className = "go alt"; hintBtn.textContent = "I'm stuck";
+    var reset = document.createElement("button");
+    reset.type = "button"; reset.className = "go ghost"; reset.textContent = "Start over";
+    btns.appendChild(check); btns.appendChild(hintBtn); btns.appendChild(reset);
+
+    var hint = document.createElement("p"); hint.className = "why";
+
+    p.appendChild(btns);
+    p.appendChild(hint);
+    p.appendChild(list);
+    p.appendChild(result);
+    stage.appendChild(p);
+
+    var timer = null;
+    function paint(){
+      frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+        '<style>body{font-family:system-ui,sans-serif;padding:14px;margin:0}</style>' +
+        '</head><body>' + ta.value + '</body></html>';
+    }
+    ta.addEventListener("input", function(){
+      clearTimeout(timer);
+      timer = setTimeout(paint, 260);
+      result.className = "result";
+    });
+    paint();
+
+    check.addEventListener("click", function(){
+      var code = ta.value, allOk = true;
+      it.requires.forEach(function(r, i){
+        var ok = passes(r, code);
+        if(!ok) allOk = false;
+        list.children[i].className = ok ? "ok" : "";
+      });
+      if(allOk){
+        result.className = "result show win";
+        result.textContent = "\u2713 " + it.win;
+        markDone(it.id);
+      } else {
+        result.className = "result show keep";
+        result.textContent = "Nearly. The lines above without a tick are the ones still to do. Nothing is broken, keep going.";
+      }
+    });
+
+    hintBtn.addEventListener("click", function(){
+      hint.className = "why show right";
+      hint.innerHTML = "";
+      var hb = document.createElement("b");
+      hb.textContent = "Hint";
+      hint.appendChild(hb);
+      /* textContent, not innerHTML: the hints contain real tags like <ul> and
+         must be shown as literal text, not parsed as markup */
+      hint.appendChild(document.createTextNode(it.hint));
+    });
+
+    reset.addEventListener("click", function(){
+      ta.value = it.starter;
+      paint();
+      result.className = "result";
+      Array.prototype.forEach.call(list.children, function(li){ li.className = ""; });
+    });
+
+    drawChips();
+  }
+
+  fetch("/kids/code-items.json", { cache: "no-cache" })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      items = data;
+      var d = done();
+      var firstUndone = items.findIndex(function(x){ return d.indexOf(x.id) === -1; });
+      current = firstUndone > -1 ? firstUndone : 0;
+      render();
+    })
+    .catch(function(){
+      stage.innerHTML = '<section class="panel"><h2>That did not load</h2>' +
+        '<p class="blurb">Give the page a refresh. If it still will not load, the internet is having a day.</p></section>';
+    });
+})();
+</script>
+</body>
+</html>

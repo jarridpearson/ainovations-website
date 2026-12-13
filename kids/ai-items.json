@@ -1,0 +1,260 @@
+[
+  {
+    "id": "is-this-cheating",
+    "added": "2026-12-13",
+    "type": "sort",
+    "title": "Is This Cheating?",
+    "blurb": "Eight things kids really do with AI. You decide which ones are fine, which ones you should ask about first, and which ones will get you in trouble.",
+    "buckets": [
+      {
+        "label": "TOTALLY FINE"
+      },
+      {
+        "label": "ASK YOUR TEACHER"
+      },
+      {
+        "label": "THAT'S CHEATING"
+      }
+    ],
+    "cards": [
+      {
+        "text": "You read the chapter yourself, then asked AI to quiz you on it before the test.",
+        "bucket": 0,
+        "why": "You did the learning. The AI just held the flash cards. This is one of the best things AI is for."
+      },
+      {
+        "text": "You asked AI to write your book report and handed it in with your name on it.",
+        "bucket": 2,
+        "why": "Your name on the page means you wrote it. You didn't. That's the whole definition of cheating, and teachers can almost always tell."
+      },
+      {
+        "text": "You got stuck on one math problem, so you asked AI to explain how that kind of problem works.",
+        "bucket": 0,
+        "why": "Asking how something works is just asking for help, same as asking a parent. You still have to do the problems."
+      },
+      {
+        "text": "You wrote your essay, then asked AI to find your spelling mistakes.",
+        "bucket": 1,
+        "why": "Lots of teachers are fine with this and some are not, because spelling might be part of what they are grading. One question to your teacher settles it forever."
+      },
+      {
+        "text": "You asked AI to write your first paragraph because starting is the hard part.",
+        "bucket": 2,
+        "why": "The first paragraph is the part your teacher most wants to see you figure out. If AI wrote a sentence that got handed in, AI wrote part of your essay."
+      },
+      {
+        "text": "You asked AI for ten ideas for your science project, then picked one and built it yourself.",
+        "bucket": 1,
+        "why": "Usually fine, but some teachers want the idea to be yours too. Worth asking, and it is a good question to ask out loud in class."
+      },
+      {
+        "text": "You used AI to turn your messy notes into a neat study sheet for yourself.",
+        "bucket": 0,
+        "why": "Nobody is grading your study sheet. Anything you make only for yourself is yours to make however you like."
+      },
+      {
+        "text": "You asked AI to do your homework, then changed a few words so it would not look copied.",
+        "bucket": 2,
+        "why": "Changing words to hide where it came from is the part that makes it worse, not better. You already knew it was cheating or you would not have hidden it."
+      }
+    ]
+  },
+  {
+    "id": "spot-the-made-up-bit",
+    "added": "2026-12-13",
+    "type": "spot",
+    "title": "Spot The Made-Up Bit",
+    "blurb": "AI sounds just as confident when it is wrong as when it is right. That is the single most important thing to know about it. Tap the parts below that are not true.",
+    "intro": "Here is an answer an AI gave a kid who asked about the Moon. Three parts of it are made up. Tap them.",
+    "tokens": [
+      {
+        "text": "The Moon goes around the Earth about once a month.",
+        "bad": false,
+        "why": "True. It takes a bit over 27 days."
+      },
+      {
+        "text": "Twelve people have walked on the Moon, and all of them were American.",
+        "bad": false,
+        "why": "True, so far. Twelve astronauts, all on the Apollo missions."
+      },
+      {
+        "text": "The Moon is made mostly of cheese that hardened over millions of years.",
+        "bad": true,
+        "why": "Made up, and this one is easy. It is rock. But notice how calm and sure the sentence sounds. That calm voice is exactly what fools people on the hard ones."
+      },
+      {
+        "text": "There is no air on the Moon, so sound cannot travel there.",
+        "bad": false,
+        "why": "True. Sound needs something to travel through."
+      },
+      {
+        "text": "The first person to walk on the Moon was Buzz Armstrong in 1972.",
+        "bad": true,
+        "why": "Made up out of two real people smashed together. It was Neil Armstrong, in 1969. Buzz Aldrin went second. Wrong names and wrong dates are the most common way AI gets things wrong."
+      },
+      {
+        "text": "The Moon has a dark side that never gets any sunlight at all.",
+        "bad": true,
+        "why": "Made up, and lots of grown-ups believe it too. There is a far side we never see from Earth, but it gets just as much sunlight as the side we do see."
+      },
+      {
+        "text": "The Moon pulls on the oceans and that is what makes tides.",
+        "bad": false,
+        "why": "True."
+      }
+    ],
+    "closer": "Three wrong facts, written in exactly the same confident voice as the four right ones. That is why you check anything that matters."
+  },
+  {
+    "id": "keep-it-secret",
+    "added": "2026-12-13",
+    "type": "sort",
+    "title": "Keep It Secret",
+    "blurb": "When you type something to an AI, you are typing it to a company's computer, not to a friend. Some things are fine to type. Some you keep to yourself.",
+    "buckets": [
+      {
+        "label": "FINE TO TYPE"
+      },
+      {
+        "label": "KEEP IT SECRET"
+      }
+    ],
+    "cards": [
+      {
+        "text": "Explain photosynthesis to me like I am ten.",
+        "bucket": 0,
+        "why": "Nothing about you in there. Ask away."
+      },
+      {
+        "text": "My address is 14 Maple Street and I need directions home.",
+        "bucket": 1,
+        "why": "Where you live is one of the few things you never type anywhere online. Ask a grown-up for directions instead."
+      },
+      {
+        "text": "My full name is in this essay, can you check my grammar?",
+        "bucket": 1,
+        "why": "Take your name off first, then paste it. You get the same help without handing over who you are."
+      },
+      {
+        "text": "What is a good name for a dragon in my story?",
+        "bucket": 0,
+        "why": "Perfect use of AI. Nothing real about you is in the question."
+      },
+      {
+        "text": "Here is a photo of me, what do you think?",
+        "bucket": 1,
+        "why": "Pictures of you are yours. Do not upload them to a chatbot, even one that seems friendly."
+      },
+      {
+        "text": "My mom's password for the school website is in this screenshot.",
+        "bucket": 1,
+        "why": "Passwords never get typed anywhere except the box they belong in. Not to AI, not to a friend, not to a website that asks nicely."
+      },
+      {
+        "text": "What is the hardest instrument to learn?",
+        "bucket": 0,
+        "why": "A normal question about the world. Totally fine."
+      },
+      {
+        "text": "I go to Sandy Creek Elementary and my teacher is Mrs. Rivera.",
+        "bucket": 1,
+        "why": "Your school and your teacher's name together tell a stranger where to find you most days of the week. Keep both to yourself."
+      }
+    ]
+  },
+  {
+    "id": "ask-a-better-question",
+    "added": "2026-12-13",
+    "type": "choose",
+    "title": "Ask A Better Question",
+    "blurb": "Same AI, same day. One question gets you junk and the other gets you something useful. The difference is never the AI. It is the question.",
+    "questions": [
+      {
+        "q": "You need help understanding fractions. Which question gets you further?",
+        "options": [
+          "Help with fractions",
+          "I understand what the bottom number means but I get lost when I add two fractions with different bottom numbers. Can you show me one example slowly?"
+        ],
+        "answer": 1,
+        "why": "The second one says what you already know, where exactly you got stuck, and what you want back. Now the answer is about your actual problem instead of starting from zero."
+      },
+      {
+        "q": "You want ideas for a story. Which question is better?",
+        "options": [
+          "Write me a story",
+          "Give me five story ideas about a kid who finds something strange in their grandmother's attic. Just the ideas, one sentence each, I want to write it myself."
+        ],
+        "answer": 1,
+        "why": "It asks for ideas instead of asking the AI to do the writing, and it says how many and how long. You stay the writer, which is the whole point."
+      },
+      {
+        "q": "The AI gave you an answer you do not understand. What is the best next move?",
+        "options": [
+          "Give up and copy it anyway",
+          "Say: I did not understand the third step, explain just that part like I am younger",
+          "Ask the same question again"
+        ],
+        "answer": 1,
+        "why": "You are allowed to push back. Naming the exact part that lost you is the single most useful thing you can type, and asking the same thing again usually gets you the same answer again."
+      },
+      {
+        "q": "You asked a question and the answer sounds impressive but you are not sure it is right. What do you do?",
+        "options": [
+          "Trust it, it sounded confident",
+          "Check it somewhere else before you use it",
+          "Ask the AI if it is sure"
+        ],
+        "answer": 1,
+        "why": "Asking an AI whether it is sure is almost useless, because it will usually just agree with you either way. A different source is the only real check."
+      }
+    ]
+  },
+  {
+    "id": "who-did-the-thinking",
+    "added": "2026-12-13",
+    "type": "choose",
+    "title": "Who Did The Thinking?",
+    "blurb": "Here is the one test that settles almost every argument about AI and schoolwork. Forget the rules for a second and just ask: whose brain did the work?",
+    "questions": [
+      {
+        "q": "You asked AI to explain a topic, then wrote about it in your own words from memory. Who did the thinking?",
+        "options": [
+          "You did",
+          "The AI did",
+          "Both about equally"
+        ],
+        "answer": 0,
+        "why": "Getting something explained to you is how all learning works. You still had to understand it and build the sentences. That is yours."
+      },
+      {
+        "q": "You pasted the question in, got an answer, and handed it in. Who did the thinking?",
+        "options": [
+          "You did",
+          "The AI did"
+        ],
+        "answer": 1,
+        "why": "You did one thing: paste. The whole job your teacher assigned, the part that was supposed to make you better at something, got done by a computer instead of you."
+      },
+      {
+        "q": "Why does it even matter who did the thinking, if the homework gets handed in either way?",
+        "options": [
+          "Because you might get caught",
+          "Because the homework was never the point, getting better at it was",
+          "Because teachers make the rules"
+        ],
+        "answer": 1,
+        "why": "Nobody actually needs your book report. The report exists to make you better at reading and explaining. Skip the work and the report still appears, but you do not get any better, and that is the part that follows you."
+      },
+      {
+        "q": "A kid uses AI every single day and still gets better at writing. How?",
+        "options": [
+          "Impossible",
+          "They use it to practice and get feedback, not to produce the work",
+          "They are just naturally good"
+        ],
+        "answer": 1,
+        "why": "This is the whole trick. Ask it to quiz you, to find your weak spots, to explain why something is wrong. Use it as a coach and you get stronger. Use it as a vending machine and you do not."
+      }
+    ]
+  }
+]
