@@ -57,6 +57,27 @@
         "bucket": 2,
         "why": "Changing words to hide where it came from is the part that makes it worse, not better. You already knew it was cheating or you would not have hidden it."
       }
+    ],
+    "teach": [
+      {
+        "h": "First, what cheating actually means",
+        "p": "Not what the school rules say. What the word means. Cheating is handing in something as your own thinking when it was not your thinking. That is it. Everything else is detail."
+      },
+      {
+        "h": "So there is only one question to ask",
+        "p": "Did the AI do the part that was supposed to be yours? Not: did I use AI. Not: did anyone see me. Just that one. A teacher who sets a book report wants to see whether YOU can read a book and explain it. If a machine explained it, the report exists but the thing being checked never happened."
+      },
+      {
+        "h": "Why there is a grey middle",
+        "p": "Some uses are obviously fine and some are obviously not, but a real chunk sits in between, and where the line falls genuinely changes from teacher to teacher. Spelling help might be fine in English and not fine in a spelling test. That is not teachers being awkward. It is that different lessons are checking different things."
+      },
+      {
+        "h": "And why asking is the strong move",
+        "p": "Kids think asking makes you look like you were planning to cheat. It is the opposite. Asking proves you thought about it. The kid who asks gets a clear answer once and never has to worry again. The kid who guesses is still guessing in June."
+      },
+      {
+        "try": "Below are eight real things. For each one, ask yourself the single question above before you tap anything."
+      }
     ]
   },
   {
@@ -103,7 +124,28 @@
         "why": "True."
       }
     ],
-    "closer": "Three wrong facts, written in exactly the same confident voice as the four right ones. That is why you check anything that matters."
+    "closer": "Three wrong facts, written in exactly the same confident voice as the four right ones. That is why you check anything that matters.",
+    "teach": [
+      {
+        "h": "Why AI makes things up",
+        "p": "This is the single most useful thing you will learn about it, so it is worth understanding properly rather than just being told to be careful."
+      },
+      {
+        "h": "It is not looking anything up",
+        "p": "When you ask an AI a question it is not searching for the answer. It is predicting what words most likely come next, based on patterns in an enormous amount of text it was trained on. Most of the time the most likely next words happen to be true, because most of what people write is true. But nothing in that process ever checks."
+      },
+      {
+        "h": "Which is why it sounds just as sure when it is wrong",
+        "p": "It has no feeling of certainty to lose. Confidence is part of the writing pattern, not a signal about truth. A person who is unsure usually sounds unsure. An AI does not, and that is exactly what makes it dangerous. People call this a hallucination, which makes it sound rare and dramatic. It is neither."
+      },
+      {
+        "h": "What it gets wrong most",
+        "p": "Names, dates, numbers, quotes, anything that happened recently, and anything rare. Those are the facts with the fewest patterns behind them. So the rule is simple: the more specific the detail, the more worth checking it is."
+      },
+      {
+        "try": "Below is an AI's answer about the Moon. Four parts are true and three are invented. Read it once and notice that nothing in the writing tells you which is which."
+      }
+    ]
   },
   {
     "id": "keep-it-secret",
@@ -160,6 +202,27 @@
         "bucket": 1,
         "why": "Your school and your teacher's name together tell a stranger where to find you most days of the week. Keep both to yourself."
       }
+    ],
+    "teach": [
+      {
+        "h": "Where your words actually go",
+        "p": "When you type something into a chatbot, it does not stay on your screen. It travels to a company's computers somewhere else entirely, and that is where the answer is worked out."
+      },
+      {
+        "h": "What can happen to it there",
+        "p": "It can be stored. It can be read by a real person checking whether the AI is working properly. Depending on the company and the settings, it can be used to help train future versions. None of that is sinister and none of it is hidden, but all of it means the same thing: what you type is no longer only yours."
+      },
+      {
+        "h": "So here is the whole rule",
+        "p": "Do not type anything you would not be happy seeing printed and stuck on the wall outside your classroom. That is the test. It is easy to remember and it gets the right answer almost every time."
+      },
+      {
+        "h": "And the trick that lets you still get help",
+        "p": "You almost never need to include the private part. If you want your essay checked, delete your name from it first and paste the rest. Same help, nothing given away. Taking the personal details out before you ask is a habit worth building now, because you will be doing it for the rest of your life."
+      },
+      {
+        "try": "Eight things below. For each one, picture it printed on that wall."
+      }
     ]
   },
   {
@@ -206,6 +269,51 @@
         ],
         "answer": 1,
         "why": "Asking an AI whether it is sure is almost useless, because it will usually just agree with you either way. A different source is the only real check."
+      }
+    ],
+    "teach": [
+      {
+        "h": "Why the wording changes the answer so much",
+        "p": "An AI knows nothing about you. It cannot see your worksheet, it does not know what you already understand, and it has no idea what you are actually trying to do. All it has is the words you typed. So a vague question gets a vague answer, every time, and that is not the AI being unhelpful."
+      },
+      {
+        "h": "A good question has four parts",
+        "p": "You do not need all four every time, but the more you include the better the answer gets."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "I get how fractions work",
+              "k": 0
+            },
+            {
+              "t": " but I get stuck adding ones with different bottom numbers",
+              "k": 1
+            },
+            {
+              "t": ". Show me one example",
+              "k": 2
+            },
+            {
+              "t": ", slowly, like I am ten",
+              "k": 3
+            }
+          ],
+          "keys": [
+            "What you already know. Stops it explaining things you understand and wasting your time.",
+            "Where exactly you got stuck. This is the most valuable part and the part people leave out.",
+            "What you want back. An example, a list, a definition, a quiz. Say which.",
+            "How you want it. Short, slow, simple, funny. You are allowed to ask for this."
+          ]
+        }
+      },
+      {
+        "h": "And you are allowed to argue with it",
+        "p": "If the answer loses you halfway, say which part lost you. Do not start again and do not give up. Naming the exact sentence that confused you is the single most useful thing you can type, and it is the thing almost nobody does."
+      },
+      {
+        "try": "Four questions below. Each one is the same request written two ways."
       }
     ]
   },
@@ -254,6 +362,27 @@
         ],
         "answer": 1,
         "why": "This is the whole trick. Ask it to quiz you, to find your weak spots, to explain why something is wrong. Use it as a coach and you get stronger. Use it as a vending machine and you do not."
+      }
+    ],
+    "teach": [
+      {
+        "h": "Why effort is the point, not the obstacle",
+        "p": "Here is the thing nobody explains properly, and once it clicks the whole AI argument gets simple."
+      },
+      {
+        "h": "Your brain changes when it struggles",
+        "p": "Working something out that is slightly too hard is what physically builds the connection in your head. That is why it feels uncomfortable, and the discomfort is not a sign you are bad at it. It is the sensation of learning happening. Watching someone else solve it feels much nicer and builds almost nothing, which is why you can watch a hundred videos and still not be able to do the thing."
+      },
+      {
+        "h": "Which is why skipping the work is not a shortcut",
+        "p": "Nobody on earth needs your book report. It is not useful to anyone. It exists for one reason: to make you better at reading and explaining. If a machine produces it, the report still appears and the point of it quietly does not happen. You did not save time, you just bought nothing."
+      },
+      {
+        "h": "The kids who use AI the most and still get better",
+        "p": "They exist, and they are not cheating. They use it as a coach rather than a vending machine: quiz me, tell me what I got wrong, explain why this is wrong, ask me a harder one. Every one of those keeps the hard part on their side of the table. That is the whole trick, and it is available to you today."
+      },
+      {
+        "try": "Four questions below. The test is always the same: who did the hard part?"
       }
     ]
   }

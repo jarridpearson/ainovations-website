@@ -55,10 +55,11 @@ h1 .hl{color:var(--purple)}
 
 .card{border:3px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;background:#fff}
 .card .q{font-weight:700;margin:0 0 12px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.opt{appearance:none;font-family:inherit;font-weight:800;font-size:15px;border-radius:14px;
-  padding:12px 16px;min-height:50px;cursor:pointer;border:3px solid transparent;color:#fff;transition:transform .12s}
-.opt:hover:not(:disabled){transform:translateY(-2px)}
+.btns{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;font-family:inherit;font-weight:800;font-size:16px;border-radius:14px;
+  padding:14px 18px;min-height:54px;cursor:pointer;border:3px solid transparent;color:#fff;
+  width:100%;text-align:left;line-height:1.35;white-space:normal;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateX(3px)}
 .opt:disabled{cursor:default;opacity:.55}
 .opt.b0{background:var(--green)} .opt.b1{background:var(--orange)} .opt.b2{background:var(--red)}
 .opt.b3{background:var(--teal)} .opt.b4{background:var(--purple)}
@@ -75,6 +76,30 @@ h1 .hl{color:var(--purple)}
 .tok:hover{background:#f3edff}
 .tok.hit{background:#ffe0e6;border-bottom:3px solid var(--red);cursor:default}
 .tok.miss{background:#e7f8ee;border-bottom:3px solid var(--green);cursor:default}
+
+/* the lesson that comes before the lab */
+.lesson{margin:0 0 6px}
+.lesson h3{font-size:clamp(19px,2.6vw,24px);margin:22px 0 8px;font-weight:800;color:var(--purple-dark)}
+.lesson h3:first-child{margin-top:0}
+.lesson p{margin:0 0 4px;font-size:17px;line-height:1.55}
+.anatomy{background:#1b1536;border-radius:18px;padding:18px 16px;margin:18px 0 6px;overflow-x:auto}
+.anat-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(14px,2.2vw,18px);
+  white-space:nowrap;display:flex;flex-wrap:wrap;gap:2px 0;padding-bottom:6px}
+.anat-part{position:relative;color:#fff;padding:4px 1px 8px;border-bottom:4px solid transparent}
+.anat-part sup{font-family:inherit;font-size:11px;font-weight:800;padding-left:3px;vertical-align:super}
+.anat-keys{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.anat-keys li{display:flex;gap:11px;align-items:flex-start;color:#efeafd;font-size:15.5px;line-height:1.45;font-weight:600}
+.anat-keys .dot{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:800;color:#1b1536}
+.k0{border-color:#6fd0ff} .k0dot{background:#6fd0ff}
+.k1{border-color:#ffd166} .k1dot{background:#ffd166}
+.k2{border-color:#ff8fb1} .k2dot{background:#ff8fb1}
+.k3{border-color:#7ef0b8} .k3dot{background:#7ef0b8}
+.k4{border-color:#c4a6ff} .k4dot{background:#c4a6ff}
+.trybox{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#fff6e3;
+  border:3px solid var(--yellow);font-weight:700}
+.trybox b{display:block;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#8a6200;margin-bottom:3px}
+.divider{height:3px;background:var(--line);border:none;border-radius:3px;margin:26px 0 22px}
 
 /* code lab */
 .lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}

@@ -96,6 +96,44 @@
     });
   }
 
+  /* Labelled diagram: pieces of an example are underlined in a color and
+     numbered, and the numbers are explained underneath. */
+  function anatomy(a){
+    var box = document.createElement("div");
+    box.className = "anatomy";
+    var line = document.createElement("div");
+    line.className = "anat-code";
+    var shown = {};
+    a.code.forEach(function(piece){
+      var sp = document.createElement("span");
+      sp.className = "anat-part k" + piece.k;
+      sp.textContent = piece.t;
+      if(!shown[piece.k]){
+        shown[piece.k] = true;
+        var sup = document.createElement("sup");
+        sup.textContent = piece.k + 1;
+        sp.appendChild(sup);
+      }
+      line.appendChild(sp);
+    });
+    box.appendChild(line);
+    var keys = document.createElement("ol");
+    keys.className = "anat-keys";
+    a.keys.forEach(function(text, i){
+      var li = document.createElement("li");
+      var dot = document.createElement("span");
+      dot.className = "dot k" + i + "dot";
+      dot.textContent = i + 1;
+      li.appendChild(dot);
+      var span = document.createElement("span");
+      span.textContent = text;
+      li.appendChild(span);
+      keys.appendChild(li);
+    });
+    box.appendChild(keys);
+    return box;
+  }
+
   function panel(it){
     var p = document.createElement("section");
     p.className = "panel";
@@ -105,6 +143,39 @@
     bl.className = "blurb";
     bl.textContent = it.blurb;
     p.appendChild(h); p.appendChild(bl);
+
+    /* THE LESSON, before the activity. You learn the idea first, then
+       practise it. The activity checks understanding, it does not supply it. */
+    if(it.teach && it.teach.length){
+      var lesson = document.createElement("div");
+      lesson.className = "lesson";
+      it.teach.forEach(function(block){
+        if(block.h){
+          var hh = document.createElement("h3");
+          hh.textContent = block.h;
+          lesson.appendChild(hh);
+        }
+        if(block.p){
+          var pp = document.createElement("p");
+          pp.textContent = block.p;
+          lesson.appendChild(pp);
+        }
+        if(block.anatomy){ lesson.appendChild(anatomy(block.anatomy)); }
+        if(block.try){
+          var t = document.createElement("div");
+          t.className = "trybox";
+          var tb = document.createElement("b");
+          tb.textContent = "Now you try";
+          t.appendChild(tb);
+          t.appendChild(document.createTextNode(block.try));
+          lesson.appendChild(t);
+        }
+      });
+      p.appendChild(lesson);
+      var hr = document.createElement("hr");
+      hr.className = "divider";
+      p.appendChild(hr);
+    }
     return p;
   }
 
