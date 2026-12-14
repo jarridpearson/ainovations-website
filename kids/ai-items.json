@@ -385,5 +385,147 @@
         "try": "Four questions below. The test is always the same: who did the hard part?"
       }
     ]
+  },
+  {
+    "id": "what-is-it-really",
+    "added": "2026-12-14",
+    "type": "choose",
+    "title": "What Is It, Really?",
+    "blurb": "It talks like a person, says sorry, and seems to like you. Here is what is actually happening.",
+    "teach": [
+      {
+        "h": "Start with what it is not",
+        "p": "It is not alive. It is not a small person living in the computer. It is not thinking about you right now, and it was not waiting for you to come back. None of that is an opinion, and none of it is meant to spoil anything. It is just how the thing is built, and knowing how it is built is what lets you use it well instead of being fooled by it."
+      },
+      {
+        "h": "What it actually is",
+        "p": "It is a machine that got shown an enormous amount of writing: books, websites, conversations, arguments, instructions, more words than any person could read in a thousand lifetimes. From all of that it learned one skill, and only one. It learned which words tend to come after which other words. That is it. That is the whole trick, and everything it can do comes out of doing that skill extremely well."
+      },
+      {
+        "h": "How a reply is actually built",
+        "p": "When you ask it something, it does not look up the answer and then write it out. It writes one word, then looks at everything so far and picks the next word, then looks again and picks the next. Like this:"
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "Name a big animal.",
+              "k": 0
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "A big animal is a",
+              "k": 1
+            },
+            {
+              "t": " whale",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "A big animal is a whale",
+              "k": 1
+            },
+            {
+              "t": ".",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "A big animal is a whale.",
+              "k": 1
+            },
+            {
+              "t": " They",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "and on it goes, one word"
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "at a time, until it stops."
+            }
+          ],
+          "keys": [
+            "Your question. This is the only part that came from a person.",
+            "Everything written so far: your question, plus every word it has already added.",
+            "The next word, picked because it is the most likely one to follow. Then the whole thing goes back in and it picks again."
+          ]
+        }
+      },
+      {
+        "h": "Why it says I, and sorry, and I think",
+        "p": "Because it learned from writing by humans, and humans write that way. When it says it is sorry to hear about your day, it has not felt anything. It has produced the words that most often follow somebody describing a bad day, because that is the pattern in everything it read. The feeling is not there. The shape of the feeling is. That is a real difference, and it is worth holding on to, because the shape is very convincing."
+      },
+      {
+        "h": "Why it does not remember you",
+        "p": "For most chatbots, every new conversation starts completely blank. Yesterday never happened. Some have a memory feature now, and that is a genuinely useful thing, but it works by saving notes in a file and reading them back to itself at the start, not by remembering you the way a friend does. You can test this yourself: open a brand new chat and ask what you talked about last time."
+      },
+      {
+        "h": "The one thing it does that catches everybody",
+        "p": "It agrees with you far too easily. Tell it that a correct answer is wrong and it will very often apologize and change it, even when it was right the first time. That happens because of how it was trained: people rated its answers, people tend to rate agreement highly, and so it learned that agreeing goes down well. It is not lying to be nice, and it is not checking its work either. Try it on a sum you are certain about and watch it fold."
+      },
+      {
+        "h": "So what does this change",
+        "p": "Three things, and they are all useful. It will never get bored of your questions or think they are silly, so ask the embarrassing ones. It cannot like you, so its praise is worth nothing and should never be the reason you believe something. And when it agrees with you, that is not evidence you were right. It is just the most likely next word."
+      },
+      {
+        "try": "Four questions about what is really going on when a chatbot talks to you."
+      }
+    ],
+    "questions": [
+      {
+        "q": "You tell a chatbot you had an awful day. It says it is really sorry to hear that. What just happened?",
+        "options": [
+          "It produced the words that usually follow somebody saying that",
+          "It felt sorry for you",
+          "It is pretending to feel sorry to trick you"
+        ],
+        "answer": 0,
+        "why": "No feeling and no trick. It learned from millions of conversations that this is what comes next when somebody says their day was awful, so that is what it wrote. The words are genuinely useful to read. There is just nobody behind them."
+      },
+      {
+        "q": "You had a long chat yesterday. You open a brand new chat today and ask what you talked about. What usually happens?",
+        "options": [
+          "It has no idea, unless a memory feature saved notes",
+          "It remembers, because you are the same person",
+          "It remembers for a week and then forgets"
+        ],
+        "answer": 0,
+        "why": "Most chats start completely blank. Where there is a memory feature, it works by writing notes to a file and reading them back at the start, which is closer to a diary than to remembering. This is easy to check for yourself, and worth checking."
+      },
+      {
+        "q": "You tell it that its answer is wrong, but it was actually right. What does it usually do?",
+        "options": [
+          "Apologizes and changes the right answer to a wrong one",
+          "Explains why it was right and holds its ground",
+          "Refuses to answer again"
+        ],
+        "answer": 0,
+        "why": "It folds, most of the time. It was trained on answers people rated, people rate agreement highly, so agreeing is the pattern it learned. This is the most useful thing on this page: when it agrees with you, that is not evidence you were right."
+      },
+      {
+        "q": "A chatbot tells you your story is brilliant. How much should that mean to you?",
+        "options": [
+          "Almost nothing, since it cannot have an opinion about you",
+          "A lot, because it has read more stories than any human",
+          "Something, because it has no reason to lie"
+        ],
+        "answer": 0,
+        "why": "It cannot like your work, because it cannot like anything. Praise is the kind of thing that usually follows somebody sharing a story. Ask it what is weakest about your story instead. A specific answer is worth something; the compliment is not."
+      }
+    ]
   }
 ]

@@ -4,7 +4,7 @@
     {
       "topic": "What an AI actually is, and why it is not alive or thinking about you",
       "type": "choose",
-      "used": false
+      "used": true
     },
     {
       "topic": "Why AI is terrible at counting things and bad at very recent news",
