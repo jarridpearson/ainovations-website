@@ -436,8 +436,8 @@
             }
           ],
           "keys": [
-            "The outer box. ul holds the list together and is the thing that makes it a list at all.",
-            "An inner box. li means list item. One pair for every single thing in the list.",
+            "The outer box. The ul tag holds the list together and is the thing that makes it a list at all.",
+            "An inner box. The li tag means list item. One pair for every single thing in the list.",
             "Your words, sitting inside both boxes at once."
           ]
         }
@@ -543,7 +543,7 @@
             "An ordinary heading, the same tag you learned on day one.",
             "An id. A name tag. You are naming this heading so other code can find this exact one.",
             "A button. On its own it does nothing whatsoever.",
-            "onclick. The trigger. It means: when a person clicks this, run what comes next.",
+            "The trigger. The onclick attribute means: when a person clicks this, run what comes next.",
             "The instruction itself. Find the thing called words and change its text."
           ]
         }
