@@ -154,6 +154,14 @@
     line.className = "anat-code";
     var shown = {};
     a.code.forEach(function(piece){
+      /* A piece marked br is a line break, so a diagram can show real
+         nesting and indentation instead of one flat row. */
+      if(piece.br){
+        var brk = document.createElement("span");
+        brk.className = "anat-br";
+        line.appendChild(brk);
+        return;
+      }
       var sp = document.createElement("span");
       var keyed = piece.k !== undefined && piece.k !== null;
       /* A piece with no k is plain punctuation: no color, no number. */
@@ -247,11 +255,28 @@
 
     var right = document.createElement("div"); right.className = "side";
     var rl = document.createElement("p"); rl.className = "label"; rl.textContent = "It happens here";
+    right.appendChild(rl);
+
+    /* On a full-page challenge the kid writes <title>, which in a real browser
+       shows in the tab and nowhere on the page. So the preview gets a pretend
+       tab, otherwise they would be told to write something they never see. */
+    var tabName = null;
+    if(it.fullpage){
+      var bar = document.createElement("div"); bar.className = "fakebar";
+      var tab = document.createElement("span"); tab.className = "faketab";
+      tabName = document.createElement("span");
+      tabName.textContent = "Untitled";
+      tab.appendChild(tabName);
+      bar.appendChild(tab);
+      right.appendChild(bar);
+    }
+
     var frame = document.createElement("iframe");
     frame.className = "preview";
+    if(it.fullpage){ frame.className += " attached"; }
     frame.setAttribute("sandbox", "allow-scripts");
     frame.setAttribute("title", "Live preview of your code");
-    right.appendChild(rl); right.appendChild(frame);
+    right.appendChild(frame);
 
     lab.appendChild(left); lab.appendChild(right);
     p.appendChild(lab);
@@ -288,9 +313,21 @@
 
     var timer = null;
     function paint(){
-      frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
-        '<style>body{font-family:system-ui,sans-serif;padding:14px;margin:0}</style>' +
-        '</head><body>' + ta.value + '</body></html>';
+      if(it.fullpage){
+        /* Rendered exactly as typed, nothing added. The whole point of this
+           challenge is that the kid is writing the entire document, so the
+           page must not quietly supply the parts they are learning to write. */
+        frame.srcdoc = ta.value;
+        if(tabName){
+          var m = ta.value.match(/<title>([\s\S]*?)<\/title>/i);
+          var got = m ? m[1].trim() : "";
+          tabName.textContent = got || "Untitled";
+        }
+      } else {
+        frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+          '<style>body{font-family:system-ui,sans-serif;padding:14px;margin:0}</style>' +
+          '</head><body>' + ta.value + '</body></html>';
+      }
     }
     ta.addEventListener("input", function(){
       clearTimeout(timer);

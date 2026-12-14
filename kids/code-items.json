@@ -1,10 +1,172 @@
 [
   {
+    "id": "the-page-skeleton",
+    "added": "2026-12-14",
+    "type": "code",
+    "fullpage": true,
+    "title": "The Skeleton Of A Page",
+    "blurb": "Before anything else: what a web page actually is, and the frame every single one of them is built on.",
+    "teach": [
+      {
+        "h": "A website is a file. That is the whole secret.",
+        "p": "Not an app you install, not something only a company can make. A web page is one text file sitting on a computer somewhere, and a browser is a program that reads that file and draws what it says. You could write one in Notepad right now, save it ending in .html instead of .txt, double click it, and your browser would open it as a real page. That is genuinely all a website is. Everything after this is detail."
+      },
+      {
+        "h": "Why a page needs a frame at all",
+        "p": "A browser opening your file knows nothing about it. It does not know what language it is in, which part is the page and which part is information about the page, or where your content starts. So every page begins with a small set of lines that answer those questions before any of your actual words appear. It is the same reason a letter starts with an address and a date instead of jumping into the first sentence. Here is the whole frame, and there is less of it than you would think."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "<!DOCTYPE html>",
+              "k": 0
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "<html>",
+              "k": 1
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  <head>",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "    <title>",
+              "k": 3
+            },
+            {
+              "t": "Sharks"
+            },
+            {
+              "t": "</title>",
+              "k": 3
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  </head>",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  <body>",
+              "k": 4
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "    <h1>Sharks</h1>"
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  </body>",
+              "k": 4
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "</html>",
+              "k": 1
+            }
+          ],
+          "keys": [
+            "Tells the browser this is modern HTML. Not really a tag. It goes first, always, and never has a closing partner.",
+            "Wraps the entire page. Everything else lives inside it, and it closes on the very last line of your file.",
+            "Information ABOUT the page. Nothing in here is drawn on the screen.",
+            "The page's name. It shows in the browser tab, which is why you never see it on the page itself.",
+            "Everything a person actually sees. Your headings, your words, your pictures, your buttons."
+          ]
+        }
+      },
+      {
+        "h": "The split that confuses everyone at first",
+        "p": "The head and the body are the two halves of every page, and the difference is simple once you hear it said plainly: the head is what the page IS, the body is what the page SHOWS. The head holds the title, the link to your stylesheet, a description for search engines, the little icon in the tab. A person reading your page never sees any of it, but the browser, Google and a screen reader all read it first and use it to decide how to treat everything that follows."
+      },
+      {
+        "h": "Why the title is not just a label",
+        "p": "The title is the single most reused piece of text you will write. It names the browser tab, so a person with twenty tabs open finds you by it. It is the blue line Google shows in search results. It is the name used when someone bookmarks you or shares the link in a message. Leave it out and your page is called Untitled everywhere it goes. The preview on the right has a pretend browser tab above it, so you can watch yours appear as you type it."
+      },
+      {
+        "h": "How the pieces sit inside each other",
+        "p": "Look at the indenting in the frame above. The html tag contains the head and the body. The head contains the title. Nothing crosses over, nothing overlaps, every box sits fully inside its parent box, and each one closes in the opposite order to how it opened. That shape is not a style choice, it is the rule, and the entire rest of this course is you putting more boxes inside the body."
+      },
+      {
+        "h": "What happens when you skip it",
+        "p": "Here is the irritating truth: leave most of this out and the page will usually still show up. Browsers were built to be forgiving, so they patch up a broken file and display something anyway. That is why you will meet people who insist none of this matters. What actually happens is that the browser starts guessing. Miss the doctype and it can drop into an old compatibility mode where sizes and spacing quietly behave differently, and you end up fighting a layout bug with no cause you can see. Your page working is not the same as your page being right."
+      },
+      {
+        "try": "Write the frame yourself, then put your own words in the body. From the next challenge on, you are only ever filling in the body of this exact shape."
+      }
+    ],
+    "goal": "Build a complete web page from nothing: the doctype, the html tag, a head with your own title in it, and a body with something to read.",
+    "starter": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Change this title</title>\n  </head>\n  <body>\n    <h1>Change this heading</h1>\n    <p>And change this sentence too.</p>\n  </body>\n</html>",
+    "hint": "Keep all four parts and change only the words inside them. The title goes between <title> and </title>, and watch the tab above the preview change as you type it.",
+    "requires": [
+      {
+        "label": "The file starts with the doctype line",
+        "test": "<!DOCTYPE html",
+        "regex": false
+      },
+      {
+        "label": "Everything is wrapped in <html> and </html>",
+        "test": "<html>[\\s\\S]*</html>",
+        "regex": true
+      },
+      {
+        "label": "There is a <head> section",
+        "test": "<head>[\\s\\S]*</head>",
+        "regex": true
+      },
+      {
+        "label": "There is a <title> with your own words in it",
+        "test": "<title>[^<]*[a-zA-Z][^<]*</title>",
+        "regex": true
+      },
+      {
+        "label": "You replaced the starter title",
+        "test": "Change this title",
+        "absent": true
+      },
+      {
+        "label": "There is a <body> section",
+        "test": "<body>[\\s\\S]*</body>",
+        "regex": true
+      },
+      {
+        "label": "The body has something to read in it",
+        "test": "<body>[\\s\\S]*[a-zA-Z][\\s\\S]*</body>",
+        "regex": true
+      },
+      {
+        "label": "You replaced the starter heading",
+        "test": "Change this heading",
+        "absent": true
+      }
+    ],
+    "win": "That is a complete web page. Save that text in a file ending in .html and it opens in any browser on earth. Every other challenge here is you filling in the body."
+  },
+  {
     "id": "your-name-enormous",
     "added": "2026-12-13",
     "type": "code",
     "title": "Your Name, Enormous",
-    "blurb": "Every website you have ever used is made of little labels called tags. Here is your first one.",
+    "blurb": "You have the frame. Now the thing that goes inside it: tags, and what they really mean.",
     "goal": "Put your own name on the screen as a big heading, then add one sentence under it.",
     "starter": "<h1>Type your name here</h1>\n<p>And something true about you here.</p>",
     "hint": "<h1> means big heading. <p> means paragraph. Every tag you open with <h1> you close with </h1>. The text goes in the middle.",
@@ -35,7 +197,7 @@
     "teach": [
       {
         "h": "What you are actually writing",
-        "p": "HTML stands for HyperText Markup Language, and the word that matters there is markup. Before computers, an editor would go through a writer's pages with a red pen and mark them up: this line is the title, this bit is a quote, start a new section here. They were not changing the words. They were labelling what each part WAS, so the person setting the type knew what to do with it. That is exactly what you are about to do, except your editor is a browser."
+        "p": "You just built the frame of a page. Everything from here goes inside its body, and all of it is made of tags, so it is worth knowing where they came from. HTML stands for HyperText Markup Language, and the word that matters is markup. Before computers, an editor would go through a writer's pages with a red pen and mark them up: this line is the title, this bit is a quote, start a new section here. They were not changing the words. They were labelling what each part WAS, so the person setting the type knew what to do with it. That is exactly what you are doing, except your editor is a browser."
       },
       {
         "h": "Why angle brackets, of all things",

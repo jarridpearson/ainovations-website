@@ -85,7 +85,8 @@ h1 .hl{color:var(--purple)}
 .anatomy{background:#1b1536;border-radius:18px;padding:18px 16px;margin:18px 0 6px;overflow-x:auto}
 .anat-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(14px,2.2vw,18px);
   white-space:nowrap;display:flex;flex-wrap:wrap;gap:2px 0;padding-bottom:6px}
-.anat-part{position:relative;color:#fff;padding:4px 1px 8px;border-bottom:4px solid transparent}
+.anat-part{position:relative;color:#fff;padding:4px 1px 8px;border-bottom:4px solid transparent;white-space:pre}
+.anat-br{flex-basis:100%;height:0}
 .anat-part sup{font-family:inherit;font-size:11px;font-weight:800;padding-left:3px;vertical-align:super}
 .anat-keys{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .anat-keys li{display:flex;gap:11px;align-items:flex-start;color:#efeafd;font-size:15.5px;line-height:1.45;font-weight:600}
@@ -112,6 +113,10 @@ textarea.code{width:100%;height:280px;border:3px solid var(--line);border-radius
   resize:vertical;background:#fdfcff;color:#141a2e}
 textarea.code:focus{outline:none;border-color:var(--purple)}
 iframe.preview{width:100%;height:280px;border:3px solid var(--line);border-radius:16px;background:#fff}
+/* pretend browser chrome, so a kid writing <title> can see where it lands */
+.fakebar{display:flex;align-items:flex-end;gap:6px;padding:7px 10px 0;background:#dfd8ef;border:3px solid var(--line);border-bottom:none;border-radius:16px 16px 0 0}
+.faketab{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border-radius:9px 9px 0 0;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+iframe.preview.attached{border-radius:0 0 16px 16px}
 .labbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .go{appearance:none;font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:16px;
   padding:14px 22px;min-height:54px;cursor:pointer;color:#fff;background:var(--purple);
