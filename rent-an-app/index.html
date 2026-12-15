@@ -470,6 +470,42 @@ background:radial-gradient(circle at 12% 0%,rgba(255,209,102,.14),transparent 42
       </form>
     </section>
   </main>
+<script>
+/* A reader who picked a tier on ainovations.net/pricing arrives with it in the
+   URL. Without this the form reset them to "Not sure yet" and the pick was
+   thrown away. */
+(function(){
+  var sel=document.getElementById('tier');
+  if(!sel)return;
+  var q=new URLSearchParams(location.search).get('plan');
+  if(!q)return;
+  for(var i=0;i<sel.options.length;i++){
+    if(sel.options[i].text===q){sel.selectedIndex=i;break}
+  }
+  /* Arriving from another page, the #inquire jump does not survive this
+  page's smooth scrolling and its lazy images, so the reader landed at the
+  top of a very long page. Put them on the form they asked for, once the
+  images have stopped moving it, and never once they have scrolled. */
+  var moved=false;
+  addEventListener('wheel',function(){moved=true},{passive:true,once:true});
+  addEventListener('touchstart',function(){moved=true},{passive:true,once:true});
+  addEventListener('keydown',function(){moved=true},{once:true});
+  function jump(){
+    var f=document.getElementById('inquire');
+    if(!f||moved)return;
+    /* The page sets scroll-behavior:smooth, which turns a 9,000 pixel jump into
+       a long animation that the next layout shift cancels. Turn it off for the
+       jump, then hand it back. */
+    var h=document.documentElement, was=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto';
+    f.scrollIntoView({block:'start'});
+    h.style.scrollBehavior=was;
+  }
+  if(document.readyState==='complete')setTimeout(jump,50);
+  else addEventListener('load',function(){setTimeout(jump,50)});
+  setTimeout(jump,1000);
+})();
+</script>
 
   <footer class="footer">
     <div class="footer-cols">

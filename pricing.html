@@ -264,6 +264,36 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
 .panchor a{color:var(--teal-soft);text-decoration:underline;text-underline-offset:3px}
 .allplans a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--border);border-radius:999px;color:#dceaf3;text-decoration:none;font-weight:900}
 .allplans a:hover,.allplans a:focus-visible{border-color:var(--teal);background:rgba(29,200,198,.12)}
+/* Side-by-side comparison. Readers were stalling on the cards: three feature
+   lists are not a comparison, so the differences now sit on one row each. */
+.pcompare{margin:28px 0 0}
+.pcompare .pch{margin:0 0 12px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-soft)}
+.pcwrap{overflow-x:auto;border:1px solid var(--border);border-radius:18px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.pcompare table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+.pcompare th,.pcompare td{padding:12px 14px;text-align:left;vertical-align:top;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.08)}
+.pcompare thead th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#dceaf3;white-space:nowrap}
+.pcompare th:first-child{position:sticky;left:0;z-index:1;background:#0c1c2b;min-width:172px;font-weight:700;color:#9fb6c6}
+.pcompare thead th:first-child{color:#8aa2b2}
+.pcompare td{color:#dcebf2}
+.pcompare .rec{background:rgba(255,209,102,.09)}
+.pcompare thead .rec{color:#ffe3a1}
+.pcompare .recnote{display:block;margin-top:4px;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--gold)}
+.pcompare .no{color:#6f8694}
+.pcompare tbody tr:last-child th,.pcompare tbody tr:last-child td{border-bottom:0}
+.pcstart td{padding-top:16px;padding-bottom:18px}
+.pcstart a{display:block;text-align:center;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#e9f6fa;text-decoration:none;font-weight:900;font-size:14px}
+.pcstart a:hover,.pcstart a:focus-visible{border-color:var(--teal);background:rgba(29,200,198,.12)}
+.pcstart .rec a{background:var(--gold);border-color:var(--gold);color:#05121f}
+.pcscroll{margin:9px 0 0;font-size:13px;color:#9fb6c6}
+@media(min-width:760px){.pcscroll{display:none}}
+/* On a phone the label column was eating half the visible width, which left
+   the numbers you came to compare in a sliver. */
+@media(max-width:600px){
+  .pcompare table{min-width:560px;font-size:14px;table-layout:fixed}
+  .pcompare th,.pcompare td{padding:10px 11px;overflow-wrap:anywhere}
+  .pcompare th:first-child{width:140px;min-width:140px;font-size:13px}
+  .pcstart a{padding:10px 8px;font-size:13px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -977,6 +1007,18 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
         label: (a.innerText || '').trim().slice(0, 60)
       });
     }, true);
+    /* The comparison tables are where a reader picks a tier. Picking one is
+       the same win the product pages report, so it reports under the same
+       name instead of being lost as an ordinary link click. */
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a[data-plan]');
+      if (!a) return;
+      analytics.trackEvent('plan_selected', {
+        plan: a.getAttribute('data-plan') || '',
+        page: location.pathname,
+        source: 'pricing_comparison'
+      });
+    }, true);
   }
 </script>
 <script type="application/ld+json">
@@ -1100,6 +1142,30 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
           <div class="pfoot">Up to 100 products or services</div>
         </div>
       </div>
+      <div class="pcompare">
+        <p class="pch">The three side by side</p>
+        <div class="pcwrap" tabindex="0" role="group" aria-label="Rent-a-Site plans compared">
+          <table>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">Presence</th><th scope="col" class="rec">Growth<span class="recnote">Best value</span></th><th scope="col">Commerce</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Per month, 3-year</th><td>$100</td><td class="rec">$150</td><td>$300</td></tr>
+            <tr><th scope="row">Per month, 1-year</th><td>$125</td><td class="rec">$200</td><td>$350</td></tr>
+            <tr><th scope="row">Setup fee</th><td>None</td><td class="rec">None</td><td>None</td></tr>
+            <tr><th scope="row">Pages</th><td>Up to 5</td><td class="rec">Up to 15</td><td>Up to 40</td></tr>
+            <tr><th scope="row">Work each month</th><td>2 hours</td><td class="rec">5 hours</td><td>10 hours</td></tr>
+            <tr><th scope="row">Editor logins</th><td>1</td><td class="rec">3</td><td>5</td></tr>
+            <tr><th scope="row">AI Chat Agent</th><td>Add for $50/mo</td><td class="rec">Included</td><td>Included</td></tr>
+            <tr><th scope="row">Article written and published each month</th><td><span class="no">Not included</span></td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Online booking, Google Business Profile kept current, automatic review requests</th><td><span class="no">Not included</span></td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Online store or paid booking</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Abandoned-cart email and quarterly strategy note</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Takes customer payments</th><td>No</td><td class="rec">No</td><td>Yes, through your own Stripe, Square or PayPal</td></tr>
+            <tr class="pcstart"><th scope="row">Start here</th><td><a href="/rent-a-site?plan=Presence#inquire" data-plan="Presence" onclick="gtag('event','pricing_plan_start',{plan:'Presence'})">Start with Presence &rarr;</a></td><td class="rec"><a href="/rent-a-site?plan=Growth#inquire" data-plan="Growth" onclick="gtag('event','pricing_plan_start',{plan:'Growth'})">Start with Growth &rarr;</a></td><td><a href="/rent-a-site?plan=Commerce#inquire" data-plan="Commerce" onclick="gtag('event','pricing_plan_start',{plan:'Commerce'})">Start with Commerce &rarr;</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pcscroll">Scroll the table sideways to see all three.</p>
+      </div>
       <p class="panchor">For scale: <a href="/how-much-does-a-website-cost-for-a-small-business">two hours of agency time bills $150&ndash;$300 almost anywhere</a>. <strong>Presence includes 2 hours of real work every month</strong> &mdash; plus the build, hosting, monitoring and the domain.</p>
       <p class="psafe"><strong>Where the money goes:</strong> nothing is charged up front on any tier &mdash; the build is in the monthly price. Presence and Growth don&rsquo;t take payments at all. Commerce does, through <strong>your own</strong> Stripe, Square or PayPal account, so it never passes through us.</p>
       <div class="hero-cta" style="margin-top:22px">
@@ -1141,6 +1207,32 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
           <div class="pfoot">Up to 2,500 AI chats a month</div>
         </div>
       </div>
+      <div class="pcompare">
+        <p class="pch">The three side by side</p>
+        <div class="pcwrap" tabindex="0" role="group" aria-label="Rent-an-App tiers compared">
+          <table>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">Presence</th><th scope="col" class="rec">Mid<span class="recnote">Best value</span></th><th scope="col">Pro</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Per month, 3-year</th><td>$125</td><td class="rec">$200</td><td>$275</td></tr>
+            <tr><th scope="row">Per month, 1-year</th><td>$150</td><td class="rec">$225</td><td>$325</td></tr>
+            <tr><th scope="row">Setup fee</th><td>$500 on a 1-year, waived on a 3-year</td><td class="rec">$500 on a 1-year, waived on a 3-year</td><td>$500 on a 1-year, waived on a 3-year</td></tr>
+            <tr><th scope="row">Your app on both stores, in your name</th><td>Yes</td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Business info, services, hours, location</th><td>Yes</td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Contact forms with instant lead alerts</th><td>Yes</td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Book-a-meeting scheduling</th><td>Yes</td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Staff logins</th><td>Up to 3</td><td class="rec">Up to 5</td><td>Up to 10</td></tr>
+            <tr><th scope="row">AI chat agent trained on your business</th><td>Add for $50/mo</td><td class="rec">Included</td><td>Included</td></tr>
+            <tr><th scope="row">AI chats a month</th><td><span class="no">Not included</span></td><td class="rec">Up to 1,000</td><td>Up to 2,500</td></tr>
+            <tr><th scope="row">Sell inside your app: products, services, checkout</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Subscriptions and recurring billing</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Products</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Up to 100</td></tr>
+            <tr><th scope="row">Our cut of what you sell</th><td>None</td><td class="rec">None</td><td>None, it runs through your own Stripe, Square or PayPal</td></tr>
+            <tr class="pcstart"><th scope="row">Start here</th><td><a href="https://rent-an-app.ainovations.net/?plan=Presence#inquire" data-plan="Presence" onclick="gtag('event','pricing_plan_start',{plan:'Presence'})">Start with Presence &rarr;</a></td><td class="rec"><a href="https://rent-an-app.ainovations.net/?plan=Mid#inquire" data-plan="Mid" onclick="gtag('event','pricing_plan_start',{plan:'Mid'})">Start with Mid &rarr;</a></td><td><a href="https://rent-an-app.ainovations.net/?plan=Pro#inquire" data-plan="Pro" onclick="gtag('event','pricing_plan_start',{plan:'Pro'})">Start with Pro &rarr;</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pcscroll">Scroll the table sideways to see all three.</p>
+      </div>
       <p class="psafe"><strong>Where the money goes:</strong> the $500 setup is one-time and waived on a 3-year. Pro is the tier that sells inside your app, through <strong>your own</strong> Stripe, Square or PayPal account &mdash; we take 0% of what you sell and the money never passes through us.</p>
       <p class="allplans"><a href="https://rent-an-app.ainovations.net/">See everything in Rent-an-App &rarr;</a></p>
     </section>
@@ -1177,6 +1269,26 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
           <ul><li><p>Up to 25 users</p></li><li><p>Designed around your business from scratch, plus integrations</p></li><li><p>Free read-only accountant login</p></li></ul>
           <div class="pfoot">The most tailored tier</div>
         </div>
+      </div>
+      <div class="pcompare">
+        <p class="pch">The three side by side</p>
+        <div class="pcwrap" tabindex="0" role="group" aria-label="Small-Business CRM tiers compared">
+          <table>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">Essentials</th><th scope="col" class="rec">Tailored<span class="recnote">Best value</span></th><th scope="col">Built-for-you</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Per month, 3-year</th><td>$100</td><td class="rec">$200</td><td>$300</td></tr>
+            <tr><th scope="row">Per month, 1-year</th><td>$125</td><td class="rec">$250</td><td>$350</td></tr>
+            <tr><th scope="row">Setup fee</th><td>$500 on a 1-year, waived on a 3-year</td><td class="rec">$500 on a 1-year, waived on a 3-year</td><td>$500 on a 1-year, waived on a 3-year</td></tr>
+            <tr><th scope="row">Users</th><td>Up to 10</td><td class="rec">Up to 15</td><td>Up to 25</td></tr>
+            <tr><th scope="row">Screens</th><td>Six fixed: customers, money in, money out, processing fees, mileage, year-end</td><td class="rec">Built to your trade: your job types, your fields, your reports</td><td>Designed around your business from scratch</td></tr>
+            <tr><th scope="row">Integrations with what you already use</th><td><span class="no">Not included</span></td><td class="rec"><span class="no">Not included</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Free read-only accountant login that does not use a seat</th><td>Yes</td><td class="rec">Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Can it charge a customer or move money</th><td>No, it is read-only on money</td><td class="rec">No, it is read-only on money</td><td>No, it is read-only on money</td></tr>
+            <tr class="pcstart"><th scope="row">Start here</th><td><a href="/small-business-crm?plan=Essentials#inquire" data-plan="Essentials" onclick="gtag('event','pricing_plan_start',{plan:'Essentials'})">Start with Essentials &rarr;</a></td><td class="rec"><a href="/small-business-crm?plan=Tailored#inquire" data-plan="Tailored" onclick="gtag('event','pricing_plan_start',{plan:'Tailored'})">Start with Tailored &rarr;</a></td><td><a href="/small-business-crm?plan=Built-for-you#inquire" data-plan="Built-for-you" onclick="gtag('event','pricing_plan_start',{plan:'Built-for-you'})">Start with Built-for-you &rarr;</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pcscroll">Scroll the table sideways to see all three.</p>
       </div>
       <p class="psafe"><strong>Where the money goes:</strong> nowhere near the CRM. It is read-only on money &mdash; it mirrors what your processor already recorded and cannot charge a customer, send an invoice, or change anything in your payment account. That is why it is safe to hand your bookkeeper a login.</p>
       <p class="allplans"><a href="/small-business-crm">See everything in the CRM &rarr;</a></p>

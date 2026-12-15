@@ -714,6 +714,14 @@ img{max-width:100%;display:block}
           <div class="field"><label for="business">Business name *</label><input id="business" name="business_name" type="text" required autocomplete="organization" /></div>
           <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
           <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="field full"><label for="tier">Which tier are you interested in?</label>
+            <select id="tier" name="tier_interest">
+              <option value="">Not sure yet</option>
+              <option>Essentials</option>
+              <option>Tailored</option>
+              <option>Built-for-you</option>
+            </select>
+          </div>
           <div class="field full"><label for="people">How many people would use it?</label>
             <select id="people" name="people">
               <option value="">Just me</option>
@@ -749,6 +757,41 @@ img{max-width:100%;display:block}
         </div>
       </form>
     </section>
+<script>
+/* A reader who picked a tier on /pricing arrives with it in the URL. Without
+   this the form reset them to "Not sure yet" and the pick was thrown away. */
+(function(){
+  var sel=document.getElementById('tier');
+  if(!sel)return;
+  var q=new URLSearchParams(location.search).get('plan');
+  if(!q)return;
+  for(var i=0;i<sel.options.length;i++){
+    if(sel.options[i].text===q){sel.selectedIndex=i;break}
+  }
+  /* Arriving from another page, the #inquire jump does not survive this
+  page's smooth scrolling and its lazy images, so the reader landed at the
+  top of a very long page. Put them on the form they asked for, once the
+  images have stopped moving it, and never once they have scrolled. */
+  var moved=false;
+  addEventListener('wheel',function(){moved=true},{passive:true,once:true});
+  addEventListener('touchstart',function(){moved=true},{passive:true,once:true});
+  addEventListener('keydown',function(){moved=true},{once:true});
+  function jump(){
+    var f=document.getElementById('inquire');
+    if(!f||moved)return;
+    /* The page sets scroll-behavior:smooth, which turns a 9,000 pixel jump into
+       a long animation that the next layout shift cancels. Turn it off for the
+       jump, then hand it back. */
+    var h=document.documentElement, was=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto';
+    f.scrollIntoView({block:'start'});
+    h.style.scrollBehavior=was;
+  }
+  if(document.readyState==='complete')setTimeout(jump,50);
+  else addEventListener('load',function(){setTimeout(jump,50)});
+  setTimeout(jump,1000);
+})();
+</script>
 
   </main>
 
