@@ -9,7 +9,7 @@
     {
       "topic": "Why AI is terrible at counting things and bad at very recent news",
       "type": "choose",
-      "used": false
+      "used": true
     },
     {
       "topic": "Telling a real photo from an AI-made one",
@@ -105,7 +105,7 @@
   "code": [
     {
       "topic": "Links: send somebody somewhere else",
-      "used": false
+      "used": true
     },
     {
       "topic": "Pictures: putting an image on your page",

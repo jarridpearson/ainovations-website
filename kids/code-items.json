@@ -677,5 +677,158 @@
         "try": "Build something nobody asked for. That is the actual job."
       }
     ]
+  },
+  {
+    "id": "send-them-somewhere",
+    "added": "2026-12-18",
+    "type": "code",
+    "title": "Send Them Somewhere",
+    "blurb": "The one tag the whole web is built on. Without it, every page would be an island.",
+    "teach": [
+      {
+        "h": "The word in HTML nobody explains",
+        "p": "HTML stands for HyperText Markup Language. You already know what markup means. Hypertext is the other half, and it is the reason the web exists at all. Hypertext just means text with links in it: words you can click that take you somewhere else. Almost every page you have ever visited, you got to by following a link, or by typing an address a link could have carried."
+      },
+      {
+        "h": "What the web replaced",
+        "p": "In 1989 a scientist named Tim Berners-Lee was working at CERN, a physics lab in Switzerland, where thousands of people kept information on different computers. Finding something meant knowing which machine it lived on and how to open it. His idea was to let any document point straight at any other document, wherever it was stored, using one standard kind of address. That proposal became the World Wide Web. The link is not a feature of the web. It is the web."
+      },
+      {
+        "h": "Tags can carry extra information",
+        "p": "A link needs two pieces of information: what words to show, and where to go. The words go between the tags, as always. The destination goes inside the opening tag, as an attribute. An attribute is a name, an equals sign, then a value in quotes. You have already used two without being told the word for them: style in Paint It, and onclick in A Button That Talks."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "<a",
+              "k": 0
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "href",
+              "k": 1
+            },
+            {
+              "t": "=\"",
+              "k": 2
+            },
+            {
+              "t": "https://en.wikipedia.org/wiki/Octopus",
+              "k": 3
+            },
+            {
+              "t": "\"",
+              "k": 2
+            },
+            {
+              "t": ">",
+              "k": 0
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  Octopus facts",
+              "k": 4
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "</a>",
+              "k": 0
+            }
+          ],
+          "keys": [
+            "The tag itself. The a stands for anchor, and it opens and closes like every other tag.",
+            "The attribute name. It stands for hypertext reference, which means: where this link points.",
+            "The equals sign and the quotes. The quotes mark exactly where the address starts and stops.",
+            "The value: the full address of the page you are sending people to.",
+            "The words people see and click. Everything else in the tag is invisible on the page."
+          ]
+        }
+      },
+      {
+        "h": "Why the names are so odd, and why the quotes matter",
+        "p": "The names are short because people type them millions of times a day, not because they explain themselves. The quotes matter more than they look. They are the only thing telling the browser where the address ends. Forget the closing one and the browser keeps reading, swallowing the rest of the tag into the address, so the link vanishes or points at nonsense."
+      },
+      {
+        "h": "What an address is made of",
+        "p": "Every web address follows the same pattern, read left to right, from the most general part to the most specific."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "https://",
+              "k": 0
+            },
+            {
+              "t": "en.wikipedia.org",
+              "k": 1
+            },
+            {
+              "t": "/wiki/Octopus",
+              "k": 2
+            }
+          ],
+          "keys": [
+            "The scheme: how to fetch the page. The s means the trip is encrypted, so nobody in between can read it.",
+            "The domain: which computer on the internet to ask.",
+            "The path: which page on that computer."
+          ]
+        }
+      },
+      {
+        "h": "The mistake almost everyone makes",
+        "p": "Leaving off the https:// part. You type www.wikipedia.org, the way you would in the address bar, and the link breaks. Without a scheme at the front, the browser does not treat it as an address on the internet at all. It treats it as the name of a file on your own site, sitting in the same folder, and goes looking for a file called www.wikipedia.org there. There is no such file, so the visitor lands on a page-not-found error. The symptom is a link that looks perfect and fails only when somebody clicks it. The fix is always the same: start with https://."
+      },
+      {
+        "h": "Why the words you link matter",
+        "p": "People using screen readers can pull up a list of every link on a page and jump straight to one. On a page where every link says click here, that list is ten identical lines. Search engines also read your link words to learn what the page at the other end is about. So the words should describe the destination: Octopus facts on Wikipedia, not here."
+      },
+      {
+        "h": "About this preview",
+        "p": "Click your link inside the preview and one of two things happens. The other page squeezes into the little box, or the box shows an error instead, because plenty of sites refuse to be shown inside a box on somebody else's page. Either way, your link is fine. To watch it work properly, use the trick from the first challenge: save your code in a file ending in .html and open it in your browser."
+      },
+      {
+        "try": "Point the link at a real page you like, and make the words say where it goes."
+      }
+    ],
+    "goal": "Make a link to a real website you like, with words that say where it goes.",
+    "starter": "<h2>A website I like</h2>\n<p>\n  <a href=\"https://example.com\">Change this link text</a>\n</p>",
+    "hint": "The address goes inside the quotes after href=, and it must start with https://. The words people click go between <a href=\"...\"> and </a>. Copy an address straight out of your browser's address bar to be sure it is right.",
+    "requires": [
+      {
+        "label": "Your link is built with the <a> tag and an href",
+        "test": "<a\\s[^>]*href\\s*=\\s*\"[^\"]+\"",
+        "regex": true
+      },
+      {
+        "label": "The address starts with https://",
+        "test": "href\\s*=\\s*\"https?://[^\"\\s]+\\.[^\"\\s]+\"",
+        "regex": true
+      },
+      {
+        "label": "The address is not the starter example.com",
+        "test": "href\\s*=\\s*\"https?://(www\\.)?example\\.com",
+        "regex": true,
+        "absent": true
+      },
+      {
+        "label": "Your link has its own words between <a> and </a>",
+        "test": "<a\\s[^>]*>[^<]*[a-zA-Z][^<]*</a>",
+        "regex": true
+      },
+      {
+        "label": "You replaced the starter link text",
+        "test": "Change this link text",
+        "absent": true
+      }
+    ],
+    "win": "That is the H in HTML. Every page you have ever visited reached you through a tag shaped exactly like that one."
   }
 ]

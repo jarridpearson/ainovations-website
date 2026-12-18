@@ -839,5 +839,180 @@
         "why": "It cannot like your work, because it cannot like anything. Praise is the kind of thing that usually follows somebody sharing a story. Ask it what is weakest about your story instead. A specific answer is worth something; the compliment is not."
       }
     ]
+  },
+  {
+    "id": "why-it-cannot-count",
+    "added": "2026-12-18",
+    "type": "choose",
+    "title": "Why It Cannot Count",
+    "blurb": "It can write a sonnet about a sandwich and still miscount the letters in a word. There is a reason, and it also explains why it is bad at news.",
+    "teach": [
+      {
+        "h": "A genius that cannot count",
+        "p": "Here is a strange thing. A chatbot can write a poem about the moon in the voice of a pirate, then get the number of r's in strawberry wrong. Plenty of them have fumbled exactly that question, and people noticed. It looks like a joke, but it is a clue about how the thing works underneath. Once you see the clue, you will know when to trust it and when to check."
+      },
+      {
+        "h": "It never sees letters",
+        "p": "You read a word as a row of letters. The AI never sees letters at all. Before your message reaches it, the text is chopped into chunks called tokens, and each chunk is swapped for a number. Common words are usually one chunk. Longer or rarer words get cut into pieces. The machine only ever handles those numbers. That is far faster than working letter by letter, and speed is the reason it was built that way."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "How many r's in strawberry?",
+              "k": 0
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "str",
+              "k": 1
+            },
+            {
+              "t": " | "
+            },
+            {
+              "t": "aw",
+              "k": 1
+            },
+            {
+              "t": " | "
+            },
+            {
+              "t": "berry",
+              "k": 1
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "496",
+              "k": 2
+            },
+            {
+              "t": " | "
+            },
+            {
+              "t": "675",
+              "k": 2
+            },
+            {
+              "t": " | "
+            },
+            {
+              "t": "15717",
+              "k": 2
+            }
+          ],
+          "keys": [
+            "What you typed, as you see it: a row of letters.",
+            "Roughly how the word arrives: in chunks. Every model cuts words a little differently, so treat this split as an example, not the exact one.",
+            "What the machine actually works with: one number per chunk. These numbers are made up for the example. The letters inside each chunk are not visible to it."
+          ]
+        }
+      },
+      {
+        "h": "Why that breaks counting",
+        "p": "So when you ask how many r's are in strawberry, it is being asked about letters it was never shown. It cannot look inside the berry chunk. All it can do is what it always does: write the most likely next word. If the writing it learned from rarely spelled out that exact count, its best guess can be wrong, and it will say it just as calmly as anything else."
+      },
+      {
+        "h": "Long lists go wrong too, for a different reason",
+        "p": "When you count a list, you keep a running total in your head: one, two, three. A chatbot keeps no tally. It writes one token at a time and, at the end, produces a number that looks about right for a list that long. For five things that usually works. For forty-seven, it often lands near the answer instead of on it. Some newer tools fix this by quietly writing and running a small program to do the counting, and that genuinely works, because a program really does count."
+      },
+      {
+        "h": "Now the news problem",
+        "p": "The AI learned from an enormous pile of writing, and somebody had to stop adding to that pile on a particular day so training could begin. That day is called the cutoff. Training and testing then take months, so by the time you are chatting with it, the cutoff is already well in the past. Anything that happened after it is not in there. Not hidden, not forgotten. Never seen."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "writing collected",
+              "k": 0
+            },
+            {
+              "t": " ... "
+            },
+            {
+              "t": "cutoff",
+              "k": 1
+            },
+            {
+              "t": " ... "
+            },
+            {
+              "t": "training and testing",
+              "k": 2
+            },
+            {
+              "t": " ... "
+            },
+            {
+              "t": "you, today",
+              "k": 3
+            }
+          ],
+          "keys": [
+            "Everything it learned from comes from this stretch.",
+            "The last day of writing it ever saw.",
+            "Months of work before anybody can use it. Nothing new goes in during this time.",
+            "The gap between the cutoff and now. The world kept happening. It does not know that."
+          ]
+        }
+      },
+      {
+        "h": "Why it does not just say it does not know",
+        "p": "You would hope it would warn you. Often it does not, because nothing inside it notices a gap. Ask who won last week's game and it produces the kind of answer that usually follows that question, which might be the winner of an older game or a confident invention. Some chatbots can search the web, which helps a lot. Even then it is skimming search results quickly, and it can still mix up dates or grab an old page."
+      },
+      {
+        "h": "The mistake, and what it looks like",
+        "p": "The mistake is asking it for a count or a recent fact and copying down whatever comes back. The symptom is an answer that sounds fine and is slightly off: a total that is one or two out, or news that is a year stale. The fix takes seconds. Count small things yourself. Check anything recent on a real news page and look at the date on it. And if it hands you a number, ask it to number every item it counted, because mistakes are much easier to spot once they are laid out in a row."
+      },
+      {
+        "try": "Four questions about counting, cutoffs and what to do instead of trusting the number."
+      }
+    ],
+    "questions": [
+      {
+        "q": "You ask a chatbot how many letter e's are in a long word, and it gets the number wrong. Why?",
+        "options": [
+          "It got bored of spelling questions",
+          "It sees the word as chunks, not as separate letters",
+          "It rushed because the question was easy"
+        ],
+        "answer": 1,
+        "why": "The word is chopped into tokens before the AI ever sees it, and each token becomes a number. The letters inside a chunk are invisible to it, so it is guessing at a count of things it was never shown. Boredom and rushing are human things, and it has neither."
+      },
+      {
+        "q": "You paste in a list of 60 names and ask how many there are. It says 57. What is the smart next step?",
+        "options": [
+          "Trust it, because computers are good with numbers",
+          "Ask the same question again until two answers match",
+          "Ask it to number every name, then check the list yourself"
+        ],
+        "answer": 2,
+        "why": "A chatbot keeps no running tally, so 57 is a guess that looks the right size. Asking again just produces another guess, and two matching guesses can both be wrong. A numbered list shows the working, so you can see exactly where it skipped one."
+      },
+      {
+        "q": "Why does a chatbot have a cutoff date at all?",
+        "options": [
+          "Somebody had to stop collecting writing so training could begin",
+          "The company wants to keep recent news away from you",
+          "It gets tired after reading for a long time"
+        ],
+        "answer": 0,
+        "why": "Training needs a finished pile of writing to learn from, so collection stops on a set day. Then come months of training and testing before release. That is why there is always a gap between what it learned and today."
+      },
+      {
+        "q": "You ask who won a big game two days ago. It names a winner instantly, and it does not say it searched anywhere. What is most likely going on?",
+        "options": [
+          "It is guessing, because the game happened after its cutoff",
+          "It looked up the score while you were typing"
+        ],
+        "answer": 0,
+        "why": "Two days ago is almost certainly after its cutoff, and nothing inside it notices the gap. It wrote the kind of answer that usually follows that question. If it really had searched, it would usually say so and show where it looked. Check a real sports page and look at the date."
+      }
+    ]
   }
 ]
