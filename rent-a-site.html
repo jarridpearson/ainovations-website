@@ -124,6 +124,9 @@ img{max-width:100%;display:block}
 .inquire-form .submit:hover{background:#0aa3a9}
 .inquire-form .note{color:var(--light-muted);font-size:.85rem;line-height:1.5}
 .inquire-form .note a{color:var(--teal-dark);font-weight:800}
+.quick-capture{margin-top:34px}
+.quick-capture .qc-h{margin:0 0 6px;font-size:1.15rem;font-weight:900;color:var(--ink)}
+.quick-capture .qc-sub{margin:0 0 18px;color:var(--light-muted);font-size:.95rem;line-height:1.5}
 .footer{margin-top:100px;padding:44px 0 60px;border-top:1px solid var(--border)}
 .footer-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
 .footer h5{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8ea6b5}
@@ -471,6 +474,23 @@ img{max-width:100%;display:block}
 
       </div>
       <p class="tiers-note"><strong>Every plan includes the website build</strong> — there is no setup fee on Rent-a-Site, ever. Plans are one-year agreements, or three-year at the lower rate shown. The monthly hours are a real cap and don't roll over — bigger projects get quoted separately or queued to the next month, so your price never moves. Want a native mobile app instead of a website? That's <a href="https://rent-an-app.ainovations.net/">Rent-an-App</a>.</p>
+      <!-- LEAD CAPTURE: a short version of the sign-up form, so a reader who is
+           not ready for the full form can leave an email before they go. Posts
+           to the same Netlify form as #inquire. -->
+      <form class="inquire-form quick-capture" name="rent-a-site-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/rent-a-site-thanks">
+        <input type="hidden" name="form-name" value="rent-a-site-inquiry" />
+        <input type="hidden" name="business_description" value="Quick capture under the plans on /rent-a-site." />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <p class="qc-h">Not ready to pick a plan? Leave your email.</p>
+        <p class="qc-sub">We'll reply with questions and a plan for your business, usually within one business day.</p>
+        <div class="fg">
+          <div class="field"><label for="qc-email">Email *</label><input id="qc-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="qc-business">Business name</label><input id="qc-business" name="business_name" type="text" autocomplete="organization" /></div>
+        </div>
+        <div class="actions">
+          <button class="submit" type="submit" onclick="gtag('event','ras_quick_capture_submit',{})">Send Me the Details</button>
+        </div>
+      </form>
     </section>
 
     <!-- INCLUDED -->
