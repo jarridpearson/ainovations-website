@@ -216,6 +216,21 @@ const editorNode = {
   url: `${SITE}/author/jarrid-pearson`
 };
 
+/* A reader who finishes an article and is not ready to pick a plan can leave an
+   email here. It posts to the rent-a-site-inquiry Netlify form declared on
+   /rent-a-site, so it lands exactly where those leads already land. The slug
+   goes along so the lead says which article it came from. */
+const leadCapture = (slug) => `      <form class="lead-capture" name="rent-a-site-inquiry" method="POST" action="/rent-a-site-thanks" style="margin-top:28px;padding:22px;border:1px solid rgba(128,128,128,.35);border-radius:14px">
+        <input type="hidden" name="form-name" value="rent-a-site-inquiry" />
+        <input type="hidden" name="business_description" value="Article email capture: /articles/${esc(slug)}" />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <p style="margin:0 0 6px;font-weight:700">Want this handled for your business? Leave your email.</p>
+        <p style="margin:0 0 14px">We reply with questions and a plan for your business, usually within one business day.</p>
+        <p style="margin:0 0 12px"><label for="lc-email">Email *</label><br /><input id="lc-email" name="email" type="email" required autocomplete="email" style="width:100%;max-width:420px;box-sizing:border-box;padding:12px;font:inherit;color:#0b1b24;background:#fff;border:1px solid #8aa;border-radius:8px" /></p>
+        <p style="margin:0 0 16px"><label for="lc-business">Business name</label><br /><input id="lc-business" name="business_name" type="text" autocomplete="organization" style="width:100%;max-width:420px;box-sizing:border-box;padding:12px;font:inherit;color:#0b1b24;background:#fff;border:1px solid #8aa;border-radius:8px" /></p>
+        <button type="submit" onclick="if(window.gtag)gtag('event','article_lead_capture_submit',{})" style="padding:12px 22px;font:inherit;font-weight:700;color:#06231f;background:#5eead4;border:0;border-radius:999px;cursor:pointer">Send Me the Details</button>
+      </form>`;
+
 const DISCLOSURE = `      <p class="byline">Written with AI assistance. Every piece here is reviewed and approved before publication by <a href="/author/jarrid-pearson">Jarrid Pearson</a>, owner of AInovations LLC, who is accountable for what appears on this site. Spot something wrong? Email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>`;
 
 const publisherNode = {
@@ -295,7 +310,8 @@ ${DISCLOSURE}
 ${bodyOf(a)}
       <div class="final-cta">
         <p>If answering this yourself is the part you keep putting off, that is what we do: we build the site, we run it, you never touch it. <a href="/rent-a-site">See Rent-a-Site</a> or email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>
-      </div>`;
+      </div>
+${leadCapture(slug)}`;
 
   return page({
     title,
