@@ -309,7 +309,9 @@ function renderArticle(a) {
 ${DISCLOSURE}
 ${bodyOf(a)}
       <div class="final-cta">
-        <p>If answering this yourself is the part you keep putting off, that is what we do: we build the site, we run it, you never touch it. <a href="/rent-a-site">See Rent-a-Site</a> or email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>
+${/crm|bookkeeping/i.test(slug)
+    ? '        <p>If keeping the books and the customer list yourself is the part you keep putting off, that is what our small-business CRM is for: we build it around how you work, and we run it. <a href="/small-business-crm">See the CRM</a> or <a href="/pricing#crm">compare the CRM tiers</a>.</p>'
+    : '        <p>If answering this yourself is the part you keep putting off, that is what we do: we build the site, we run it, you never touch it. <a href="/rent-a-site">See Rent-a-Site</a> or email <a href="mailto:jp@ainovations.net">jp@ainovations.net</a>.</p>'}
       </div>
 ${leadCapture(slug)}`;
 

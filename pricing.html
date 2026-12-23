@@ -1324,6 +1324,18 @@ background:radial-gradient(circle at 10% 0%,rgba(255,209,102,.13),transparent 40
         <a class="btn btn-primary" href="mailto:jp@ainovations.net">Email jp@ainovations.net</a>
         <a class="btn btn-ghost" href="/about">Who you&rsquo;re dealing with</a>
       </div>
+      <!-- LEAD CAPTURE: posts to the rent-a-site-inquiry Netlify form declared on
+           /rent-a-site, so a reader who is still comparing can leave an email. -->
+      <form name="rent-a-site-inquiry" method="POST" action="/rent-a-site-thanks" style="max-width:460px;margin:34px auto 0;text-align:left">
+        <input type="hidden" name="form-name" value="rent-a-site-inquiry" />
+        <input type="hidden" name="business_description" value="Email capture at the bottom of /pricing." />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <p style="margin:0 0 6px;font-weight:900;color:inherit">Still comparing? Leave your email.</p>
+        <p style="margin:0 0 16px;font-size:15px">We&rsquo;ll reply with questions and a plan for your business, usually within one business day.</p>
+        <p style="margin:0 0 12px;font-size:15px"><label for="pc-email">Email *</label><input id="pc-email" name="email" type="email" required autocomplete="email" style="width:100%;box-sizing:border-box;min-height:48px;padding:12px;font:inherit;color:#0b1b24;background:#fff;border:1px solid #8aa;border-radius:10px" /></p>
+        <p style="margin:0 0 18px;font-size:15px"><label for="pc-business">Business name</label><input id="pc-business" name="business_name" type="text" autocomplete="organization" style="width:100%;box-sizing:border-box;min-height:48px;padding:12px;font:inherit;color:#0b1b24;background:#fff;border:1px solid #8aa;border-radius:10px" /></p>
+        <button class="btn btn-primary" type="submit" onclick="gtag('event','pricing_quick_capture_submit',{})" style="border:0;cursor:pointer;font-family:inherit">Send Me the Details</button>
+      </form>
       <p class="exitline"><strong>Where the money goes:</strong> we never hold it. Where a product takes payments they run through your own Stripe, Square or PayPal account, and the CRM can only read what your processor already recorded.</p>
       <p class="exitline"><strong>Leaving:</strong> your domain transfers to you at cost, your content and data export with you, and the exit terms are in the agreement you read before signing.</p>
     </section>
