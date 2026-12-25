@@ -830,5 +830,131 @@
       }
     ],
     "win": "That is the H in HTML. Every page you have ever visited reached you through a tag shaped exactly like that one."
+  },
+  {
+    "id": "put-a-picture-on-it",
+    "added": "2026-12-25",
+    "type": "code",
+    "title": "Put A Picture On It",
+    "blurb": "A web page is a text file, and a picture is not text. So how does one end up inside the other? It does not, and that is the trick.",
+    "teach": [
+      {
+        "h": "A page cannot hold a picture",
+        "p": "Everything you have written so far has been text, because a web page is a text file. A picture is not text. It is a separate file, a grid of colored dots. So HTML does something sneaky. It does not contain the picture at all. It contains the address of the picture. When the browser reads your page and reaches a picture tag, it leaves a gap, keeps going, and makes a second trip across the internet to fetch the picture file. When the file arrives, it paints it into the gap. That is why, on a slow connection, the words of a page show up first and the pictures pop in afterward. They were never in the same file."
+      },
+      {
+        "h": "Where the tag came from",
+        "p": "The earliest web pages were words and links and nothing else. In 1993 a programmer named Marc Andreessen, who was building a browser called Mosaic, proposed a new tag called img that would let a page point at a picture file. Other people argued for different designs. Mosaic shipped his, people loved seeing pictures next to words, and the tag has been part of HTML ever since. It is short for image."
+      },
+      {
+        "h": "The tag that breaks the rule you learned",
+        "p": "In Your Name, Enormous you learned that the closing tag is the only thing telling the browser where something ends. The img tag has no closing tag. That is not sloppiness. A closing tag marks the end of the words in the middle, and a picture has no words in the middle. There is nothing to wrap. So everything the tag needs goes inside it as attributes: the name, equals sign and quoted value you met in Send Them Somewhere. With three attributes the tag gets long, so each one can sit on its own line. The browser treats a line break inside a tag exactly like a space."
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "<img",
+              "k": 0
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  src=\"https://ainovations.net/favicon-192.png\"",
+              "k": 1
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  alt=\"A teal ring with an arrow shooting up through it\"",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "  width=\"120\"",
+              "k": 3
+            },
+            {
+              "br": true
+            },
+            {
+              "t": ">",
+              "k": 0
+            }
+          ],
+          "keys": [
+            "The tag. It opens with <img and ends at the >. There is no closing tag, because nothing goes in the middle.",
+            "The src attribute, short for source. This is the address the browser fetches the picture from, built like the addresses in Send Them Somewhere.",
+            "The alt attribute, short for alternative. These are the words that stand in for the picture whenever the picture cannot be seen.",
+            "The width, in pixels, which are the tiny dots a screen is made of. No unit is written. Just the number."
+          ]
+        }
+      },
+      {
+        "h": "Why alt is not optional",
+        "p": "Three kinds of visitors never see your picture. A person who is blind uses a screen reader, the program from Send Them Somewhere that reads pages out loud, and it reads the alt words in place of the picture. A search engine leans on the alt words to work out what the picture shows. And anyone whose picture fails to load gets the alt words in the gap instead. So write what the picture shows, as if describing it over the phone. A teal ring with an arrow through it. Not picture, and not image1."
+      },
+      {
+        "h": "Why you set only the width",
+        "p": "Give a picture a width and the browser works out the height by itself, keeping the shape. Set both and get one wrong, and the picture comes out squashed or stretched, like a face on the back of a spoon. One honest detail: shrinking a picture on the page does not shrink the file. The browser still downloads the whole thing and then draws it small, which is why real sites save their pictures at close to the size they need."
+      },
+      {
+        "h": "The mistake, and how to catch it",
+        "p": "One wrong character in the address. The browser asks for a file that is not there and has nothing to paint, so the gap shows your alt words where the picture should be, often next to a small broken-picture icon. That symptom almost always means the address is wrong, not the tag. To be sure, paste the address into the browser's address bar all by itself. A correct picture address shows the picture alone on an empty page. Try it: delete one letter of the address in the starter and watch the preview."
+      },
+      {
+        "h": "Whose picture is it",
+        "p": "You can copy the address of nearly any picture on the web by right-clicking it and choosing the option that copies the image address, and it will usually work in your src. Two warnings a professional would give you. The picture still lives on somebody else's computer, so the day they move or delete it, yours breaks. And a picture somebody else made is theirs, so a real site needs permission to use it. The grown-up way is to save your own picture file in the same folder as your page and write just its name: src=\"cat.png\". That is the same-folder rule that broke a link in Send Them Somewhere, this time working in your favor."
+      },
+      {
+        "try": "The starter shows this site's own icon. Describe it properly in the alt, give it a different width, and write your own sentence under it."
+      }
+    ],
+    "goal": "Put a picture on the page, describe it in the alt so nobody misses out, change its size, and write a sentence under it.",
+    "starter": "<h2>A picture on my page</h2>\n<img\n  src=\"https://ainovations.net/favicon-192.png\"\n  alt=\"Change this description\"\n  width=\"120\"\n>\n<p>Say something about the picture here.</p>",
+    "hint": "The alt words go inside the quotes after alt=. Describe what you can see: the shape, the color, what it is doing. To resize the picture, change the number in width=\"120\" to something bigger or smaller, and keep it a plain number with no letters after it. There is no </img> to add. The <img tag simply ends at the >.",
+    "requires": [
+      {
+        "label": "Your picture uses the <img> tag and has a src address",
+        "test": "<img\\s[^>]*src\\s*=\\s*\"[^\"\\s]+\"",
+        "regex": true
+      },
+      {
+        "label": "The alt describes the picture in words",
+        "test": "<img\\s[^>]*alt\\s*=\\s*\"[^\"]*[a-zA-Z]{3}[^\"]*\"",
+        "regex": true
+      },
+      {
+        "label": "You replaced the starter description",
+        "test": "Change this description",
+        "absent": true
+      },
+      {
+        "label": "The picture has a width, written as a plain number",
+        "test": "<img\\s[^>]*width\\s*=\\s*\"\\d+\"",
+        "regex": true
+      },
+      {
+        "label": "The width is not the starter 120",
+        "test": "width\\s*=\\s*\"120\"",
+        "regex": true,
+        "absent": true
+      },
+      {
+        "label": "There is a paragraph in the <p> tag",
+        "test": "<p>[^<]*[a-zA-Z][^<]*</p>",
+        "regex": true
+      },
+      {
+        "label": "You replaced the starter sentence",
+        "test": "Say something about the picture here",
+        "absent": true
+      }
+    ],
+    "win": "A browser opening that page makes one trip for your words and a second one for the picture. And anybody who cannot see the picture still gets your description of it."
   }
 ]

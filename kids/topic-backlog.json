@@ -14,7 +14,7 @@
     {
       "topic": "Telling a real photo from an AI-made one",
       "type": "spot",
-      "used": false
+      "used": true
     },
     {
       "topic": "Somebody online is probably not who they say they are",
@@ -109,7 +109,7 @@
     },
     {
       "topic": "Pictures: putting an image on your page",
-      "used": false
+      "used": true
     },
     {
       "topic": "Making text bold, italic and crossed out",

@@ -1014,5 +1014,129 @@
         "why": "Two days ago is almost certainly after its cutoff, and nothing inside it notices the gap. It wrote the kind of answer that usually follows that question. If it really had searched, it would usually say so and show where it looked. Check a real sports page and look at the date."
       }
     ]
+  },
+  {
+    "id": "real-photo-or-ai",
+    "added": "2026-12-25",
+    "type": "spot",
+    "title": "Real Photo Or AI?",
+    "blurb": "Counting fingers used to work. It mostly does not any more. Here is what these pictures are actually made of, and the check that still holds up.",
+    "teach": [
+      {
+        "h": "What a photo used to promise",
+        "p": "A camera lets light in through a lens and records where it lands. So a photo has always carried a quiet promise: something was really in front of the lens. Light bounced off a real dog, and that is why there is a dog in the picture. An AI picture makes no such promise. Nothing was in front of anything. It is a picture of a dog that never existed, standing in a yard that is not anywhere."
+      },
+      {
+        "h": "Fake pictures are not new",
+        "p": "In 1917 two cousins in England, Elsie Wright and Frances Griffiths, took photos of themselves with fairies. The fairies were paper drawings held up with hatpins. The photos fooled plenty of grown-ups, including Arthur Conan Doyle, the man who invented Sherlock Holmes. So pictures have been able to lie for over a hundred years. What changed is the effort. A convincing fake used to take skill and time. Now it takes one typed sentence and a few seconds, so there are far more of them."
+      },
+      {
+        "h": "How a machine makes a picture, and why it slips",
+        "p": "An image generator was trained on an enormous pile of pictures, each paired with words describing it. From those it learned which patterns of colored dots tend to go with which words. Ask for a dog on a beach and most generators start with random speckle, like TV static, then nudge it a little at a time toward dots that match your words. It has no idea what a dog is. It only knows what dog pictures look like. That explains the famous slips. It does not know a hand has five fingers, only what the area around a hand usually looks like, so it sometimes paints six. It paints the look of a sign without spelling anything, so writing comes out as scribble shaped like letters."
+      },
+      {
+        "h": "Why you cannot rely on those clues",
+        "p": "Here is the catch, and it is the most important part. Each of those slips is a known problem the companies are working to fix, and every new version makes fewer of them. Plenty of AI pictures now have perfect hands. Meanwhile real photos can look odd too: blurry, strangely lit, heavily edited. So a clue can make you suspicious, but no clue is proof in either direction. The same goes for the two shortcuts people reach for. Some AI pictures carry a label saying so, which helps when it is there. A missing label tells you nothing, because labels are not required everywhere and can be cropped off. And websites that claim to detect AI pictures get it wrong both ways, calling real photos fake and fake ones real."
+      },
+      {
+        "h": "So look around the picture, not just at it",
+        "p": "The strong method does not depend on your eyes at all. It asks where the picture came from. A post has more parts than the picture, and most of them are easier to check:"
+      },
+      {
+        "anatomy": {
+          "code": [
+            {
+              "t": "@storm_watcher_4471",
+              "k": 0
+            },
+            {
+              "t": "  "
+            },
+            {
+              "t": "2 hours ago",
+              "k": 1
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "Shark swimming down a flooded highway",
+              "k": 2
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "[ the picture ]",
+              "k": 3
+            },
+            {
+              "br": true
+            },
+            {
+              "t": "No photographer. No place. No link.",
+              "k": 4
+            }
+          ],
+          "keys": [
+            "Who posted it. A person or news outlet with a history, or an account nobody has heard of?",
+            "When. A real event gets photographed by many people. If hours have passed and only one picture exists, that is odd.",
+            "The claim. The more surprising it is, the more checking it deserves before you believe it or share it.",
+            "The picture. It feels like the strongest evidence. It is the weakest part of the post, because it is the easiest part to make.",
+            "What is missing. Real news photos usually come with a name, a place and a date. Nothing at all is a reason to slow down."
+          ]
+        }
+      },
+      {
+        "h": "The ten-second check",
+        "p": "Search for the picture itself. In the Chrome browser, right-click a picture, or press and hold it on a phone, and choose the option that searches Google for it. A site called TinEye does the same job in any browser. This is a reverse image search, and it shows you other places the same picture appears. If it turns up on an art account or a joke page, you have your answer. And if something big really happened, trustworthy news sites will be reporting it too."
+      },
+      {
+        "h": "The mistake, and what it feels like",
+        "p": "The mistake is not being fooled. Everybody gets fooled sometimes, including people whose whole job is checking pictures. The mistake is passing a picture on before checking it. The symptom is a feeling: a picture makes you gasp, or laugh, or get angry, and your thumb is already heading for the share button. That rush is the signal to stop for ten seconds. Most pictures do not need checking at all. The surprising ones you are about to share do."
+      },
+      {
+        "try": "Below are seven tips for spotting AI pictures, the kind you might find online. Four hold up and three do not. Tap the three that are wrong."
+      }
+    ],
+    "intro": "Here is a list of tips for telling a real photo from an AI picture. Three of the tips are wrong. Tap them.",
+    "tokens": [
+      {
+        "text": "An AI picture is built by a computer out of patterns it learned. No camera was ever pointed at anything.",
+        "bad": false,
+        "why": "True, and it is the real difference. A photo records light that bounced off something. An AI picture records nothing, which is why it can show things that never happened."
+      },
+      {
+        "text": "You can always spot one by counting the fingers.",
+        "bad": true,
+        "why": "Wrong, because of the word always. Extra fingers were a common slip in older generators, and newer ones mostly get hands right. A clue that keeps getting fixed cannot be a rule."
+      },
+      {
+        "text": "Zoom in on any writing in the background. Scribble that only looks like letters is a reason to be suspicious.",
+        "bad": false,
+        "why": "This holds up, as a clue. Generators paint the look of writing without spelling it, so signs and labels still go wrong sometimes. Suspicious is the right word, though. Clear writing proves nothing either way."
+      },
+      {
+        "text": "If a picture has no AI label on it, it is a real photo.",
+        "bad": true,
+        "why": "Wrong. A label helps when it is there, but labels are not required everywhere and disappear when a picture is cropped. A missing label tells you nothing at all."
+      },
+      {
+        "text": "Searching for the picture itself can show you where else it has appeared.",
+        "bad": false,
+        "why": "True. That is a reverse image search, and it works because it ignores how the picture looks and checks where it has been. An art account or a joke page at the other end settles it quickly."
+      },
+      {
+        "text": "AI detector websites are right every time, so whatever they say settles it.",
+        "bad": true,
+        "why": "Wrong. Detectors make mistakes in both directions, calling real photos fake and fake ones real. Their answer is one more clue. It never settles anything alone."
+      },
+      {
+        "text": "If something big really happened, more than one trustworthy source will be showing it.",
+        "bad": false,
+        "why": "True, and it is the strongest check on the list. Real events get photographed by lots of people and reported by news outlets. One amazing picture from one unknown account, with nobody else mentioning it, is the pattern to notice."
+      }
+    ],
+    "closer": "Look at the three wrong tips again. Always. It is a real photo. Right every time. Each one promised certainty, and certainty is the one thing you cannot get from staring at a picture. The four good tips all say something quieter: collect clues, then check where it came from."
   }
 ]
